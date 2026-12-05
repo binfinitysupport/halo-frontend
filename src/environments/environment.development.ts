@@ -4,4 +4,7 @@
 export const environment = {
   production: false,
   apiUrl: '/api',
+  // Journey API (register, login, journey calls). The browser calls the backend directly; it allows the
+  // Angular dev origin (CORS), so no proxy is needed.
+  journeyApiUrl: 'http://localhost:8888/api',
 };

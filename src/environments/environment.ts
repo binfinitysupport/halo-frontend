@@ -5,4 +5,6 @@
 export const environment = {
   production: true,
   apiUrl: 'https://halo-backend-otqu.onrender.com/api',
+  // Journey API address (must end in /api).
+  journeyApiUrl: 'https://halo-backend-prod.onrender.com/api',
 };

@@ -50,6 +50,11 @@ export class AdminAuthService {
     return this.token !== null;
   }
 
+  /** Uses the token from a journey-API admin login as the admin session, so the /admin guard lets the admin in. */
+  startSessionWithToken(token: string, expiresAt: number): void {
+    this.saveSession({ token, expiresAt });
+  }
+
   private saveSession(session: AdminSession): void {
     try {
       localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));

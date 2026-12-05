@@ -38,7 +38,13 @@ let logic = prototypeLogic
     this.state = Object.assign({}, this.state, patch);
     this.version++;
   }
-  forceUpdate(): void { this.version++; }`)
+  forceUpdate(): void { this.version++; }
+  // The deposit tabs. The base keeps the prototype's list; UserAppComponent overrides this with the deposits API's networks.
+  depositNetworks(prototypeNetworks: any[]): any[] { return prototypeNetworks; }
+  // Claims the free trial (plan 0) or buys a plan. UserAppComponent overrides this with the purchaseNow API.
+  purchasePlan(planIndex: number): void { void planIndex; }
+  // Order now on the Strategy screen. UserAppComponent overrides this with the activateGame API.
+  placeOrder(order: any, task: any): void { void order; void task; }`)
   .replace(/React\.createElement/g, 'h')
   .replace(/React\.createRef\(\)/g, 'ref()')
   .replace(/\bsuper\(props\);/, 'this.props = props;');
@@ -90,14 +96,76 @@ patchRange("depContinue: () => { if (!depOk)", "exp: Date.now() + 30 * 60e3}}));
 patchOnce("depLeft = DP.qr ? Math.max(0, DP.exp - Date.now()) : 0;", "depLeft = DP.qr ? Math.max(0, DP.exp - Date.now()) : 0, liveAddr = DP.live ? DP.live.addr : NET.addr;");
 patchOnce("chainLabel: NET.chain, addr: NET.addr,", "chainLabel: NET.chain, addr: liveAddr,");
 patchOnce("path: qrPath(NET.addr)", "path: qrPath(liveAddr)");
+// The QR popup shows the QR image from the confirm API (qr_code) when there is one; the drawn code is the fallback.
+patchOnce("path: qrPath(liveAddr)", "path: qrPath(liveAddr), qrImage: DP.live ? DP.live.qrImage : ''");
+// Subscription screen (game avengers API, see UserAppComponent.go): the balance condition uses the API's amount,
+// the partner-invitation condition uses the API's invites (s.gameInfo is set when the screen opens).
+patchOnce("const uBal = totalAssets,", "const uBal = s.gameInfo ? s.gameInfo.amount : totalAssets,");
+patchOnce("uGen = gens[0].v;", "uGen = s.gameInfo ? s.gameInfo.invites : gens[0].v;");
+// B3 has no partner-invitation condition; B4 needs at most 4 partner invitations.
+patchOnce("gen:3, tx:'480'", "gen:0, tx:'480'");
+patchOnce("gen:10, tx:'1,100'", "gen:4, tx:'1,100'");
+// The Bi Core free trial card shows Active while the API says the free trial is available.
+patchOnce("const st = isOwned(i) ? (p.trial && OA[i] ? 'Completed' : 'Active') : eligible(i) ? 'Ready to buy' : 'Locked';", "const st = p.trial ? ((s.gameInfo ? s.gameInfo.freeTrialAvailable : !OA[i]) ? 'Active' : 'Completed') : isOwned(i) ? 'Active' : eligible(i) ? 'Ready to buy' : 'Locked';");
+patchOnce("if (!eligible(pi)) {", "if (eligible(pi) && !isOwned(pi) && pi !== curLevel + 1) return this.toast('Please buy previous level');\n                if (!eligible(pi)) {");
+// Free trial plan (BI Core) button: while the API says the free trial is available, it is not activated yet, so the
+// button reads "Complete free trial" in white with black text (not "Free trial completed").
+patchOnce("planCtaLabel: isOwned(pi) ? (sp.trial && OA[pi] ? 'Free trial completed' : 'Active · Go to Strategy')", "planCtaLabel: isOwned(pi) ? (sp.trial ? (s.gameInfo ? (s.gameInfo.freeTrialAvailable ? 'Complete free trial' : 'Free trial completed') : (OA[pi] ? 'Free trial completed' : 'Active · Go to Strategy')) : 'Active · Go to Strategy')");
+patchOnce("planCtaBg: isOwned(pi) ? 'transparent' :", "planCtaBg: isOwned(pi) ? (sp.trial && s.gameInfo && s.gameInfo.freeTrialAvailable ? '#fff' : 'transparent') :");
+patchOnce("planCtaColor: pi === curLevel + 1 && eligible(pi) ? '#fff' : '#fff'", "planCtaColor: sp.trial && s.gameInfo && s.gameInfo.freeTrialAvailable ? '#0A0A0A' : '#fff'");
+// Subscription purchases go through the purchaseNow API (UserAppComponent.purchasePlan), not a local change.
+// The free trial's button claims the free level while the API says the trial is still available.
+patchOnce("planCta: () => { if (isOwned(pi)) return this.go('markets');", "planCta: () => { if (sp.trial && s.gameInfo && s.gameInfo.freeTrialAvailable) return this.purchasePlan(pi); if (isOwned(pi)) return this.go('markets');");
+patchOnce("'Confirm purchase', () => { this.setState(st => ({owned: [...new Set([...(st.owned || [0]), pi])].sort((x, y) => x - y), ownedLevel: Math.max(st.ownedLevel || 0, pi), sheet: null})); this.toast(VL(pi) + ' activated'); });", "'Confirm purchase', () => this.purchasePlan(pi));");
+// Strategy "Order now" (servers sheet): the order goes to the activateGame API (UserAppComponent.placeOrder). The local
+// profit animation and the local wallet/bill changes are replaced by the server's result.
+patchRange("orderNow: () => { if (!TS.server || !tc) return this.toast('Select a server first');", "id: 'HT' + String(Date.now()).slice(-9), time: new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'})}); },", "orderNow: () => this.placeOrder(tc, TS),");
+// Strategy screen (the "markets" tab, see UserAppComponent.go and applyStrategyInfo): "Recent orders" shows the rows
+// from the strategy API (s.strategyOrders); before that data arrives it shows the local strategy bills, as the prototype.
+patchOnce("taskHistory: s.bills.filter(b => b.type === 'Strategy Income').slice(0, 4).map(b => ({title: b.title, date: b.date, amt: '+' + this.fmt(b.amt) + ' USDT'})),", "taskHistory: s.strategyOrders || s.bills.filter(b => b.type === 'Strategy Income').slice(0, 4).map(b => ({title: b.title, date: b.date, amt: '+' + this.fmt(b.amt) + ' USDT'})),");
+// Assets screen (see UserAppComponent.applyAssetsHistory): the income calendar, the composition and today's note use the
+// history API's data (s.assetsView). Before the Assets screen has loaded, the calendar and composition are empty.
+patchRange("const cr = this.rng(2026), calAmt = {};", "pick: () => d <= 22 && this.setState({calDay: d})});", `const CAL = (s.assetsView && s.assetsView.calendar) || {label: '', lead: 0, days: 0, today: 0, amounts: {}}, calAmt = CAL.amounts;
+    const todayMix = (s.assetsView && s.assetsView.today) || {strategy: 0, team: 0, admin: 0};
+    const calCells = [...Array(CAL.lead).fill(null), ...Array.from({length: CAL.days}, (_, i) => i + 1)].map((d, i) => d == null
+      ? {d:'', amt:'', bg:'transparent', color:'#fff', op:1, amtColor:'transparent', pick: () => {}}
+      : {d: String(d), amt: d <= CAL.today ? '+' + (calAmt[d] >= 1 ? Math.round(calAmt[d]) : calAmt[d] > 0 ? calAmt[d].toFixed(2) : 0) : '',op: d > CAL.today ? .35 : 1,
+         bg: s.calDay === d ? 'var(--acc,#6B7280)' : d === CAL.today ? '#1B1C1F' : 'transparent', color: '#fff', amtColor: s.calDay === d ? '#fff' : '#16C784',
+         pick: () => d <= CAL.today && this.setState({calDay: d})});`);
+patchOnce("calSelLabel: `Oct ${s.calDay} earnings`", "calMonth: CAL.title || '', calSelLabel: `${CAL.label} ${s.calDay} earnings`");
+patchOnce("adminNote: \"Today's earnings include 24.10 USDT from tasks, 12.32 USDT team commission and a 2.00 USDT admin bonus (Weekend reward).\",", "adminNote: \"Today's earnings include \" + this.fmt(todayMix.strategy) + \" USDT from strategy, \" + this.fmt(todayMix.team) + \" USDT team commission and \" + this.fmt(todayMix.admin) + \" USDT admin rewards.\",");
+patchOnce("const compData = {Week:[168.4, 82.1, 6], Month:[612.3, 298.7, 18], All:[1845.2, 920.9, 80]}[s.comp], compSum = compData.reduce((a, b) => a + b, 0), C = 2 * Math.PI * 54;", "const compData = ((s.assetsView && s.assetsView.compSums) || {Week: [0, 0, 0], Month: [0, 0, 0], All: [0, 0, 0]})[s.comp], compSum = compData.reduce((a, b) => a + b, 0), denom = compSum || 1, C = 2 * Math.PI * 54;");
+patchOnce("const len = compData[i] / compSum * C;", "const len = compData[i] / denom * C;");
+patchOnce("pct: (compData[i] / compSum * 100).toFixed(1) + '%'", "pct: (compData[i] / denom * 100).toFixed(1) + '%'");
+// Billing history: rewards from admins have their own category and filter tab.
+patchOnce("const billIcon = {'Strategy Income': [I.mission, 'var(--acc-l,#A3A9B3)'], 'Team commission': [I.team, 'var(--acc-l,#A3A9B3)'],", "const billIcon = {'Strategy Income': [I.mission, 'var(--acc-l,#A3A9B3)'], 'Team commission': [I.team, 'var(--acc-l,#A3A9B3)'], 'Admin rewards': [I.team, 'var(--acc-l,#A3A9B3)'],");
+patchOnce("billTabs: ['All','Recharge','Withdrawal','Strategy Income','Team commission','Transfer'].map(l =>", "billTabs: ['All','Recharge','Withdrawal','Strategy Income','Team commission','Admin rewards','Transfer'].map(l =>");
+// Partners screen (see UserAppComponent.teamViewOf): the statistics, generations and team list come from the teams API (s.teamView).
+// Before the screen has loaded, the statistics are zero. The team list is only shown for the generation the API sent it for.
+patchOnce("const gens = [{n:1,t:10,v:5,vol:6820,r:18.40},{n:2,t:18,v:9,vol:9140,r:12.10},{n:3,t:26,v:11,vol:7210,r:6.85},{n:4,t:14,v:6,vol:3480,r:2.20},{n:5,t:8,v:3,vol:1190,r:.65},{n:6,t:4,v:1,vol:420,r:.12}];", "const TV = s.teamView || {todayMembers: 0, todayDepositors: 0, personalCommission: 0, totalDeposits: 0, members: []};\n    const gens = s.teamView ? s.teamView.gens : [{n:1,t:0,v:0,vol:0,r:0},{n:2,t:0,v:0,vol:0,r:0},{n:3,t:0,v:0,vol:0,r:0},{n:4,t:0,v:0,vol:0,r:0},{n:5,t:0,v:0,vol:0,r:0},{n:6,t:0,v:0,vol:0,r:0}];");
+patchRange("const rr = this.rng(s.gen * 97), dials = ['+1','+44','+91','+971','+63','+234'];", "team: String(Math.floor(rr() * (7 - s.gen) * 3))}; });", "const members = (TV.members && TV.members[s.gen - 1]) || [];");
+patchOnce(`{k:"Today's new members", v:'3'}, {k:"Today's new depositors", v:'2'}, {k:'Total partner personal commission', v:'412.80 USDT'}, {k:'Total partner deposits', v: this.fmt(gens.reduce((a, b) => a + b.vol, 0)) + ' USDT'}`, `{k:"Today's new members", v: String(TV.todayMembers)}, {k:"Today's new depositors", v: String(TV.todayDepositors)}, {k:'Total partner personal commission', v: this.fmt(TV.personalCommission) + ' USDT'}, {k:'Total partner deposits', v: this.fmt(TV.totalDeposits) + ' USDT'}`);
+// The Strategy screen's countdowns ("Next order available in") tick every second while the screen is open, also after
+// the data came from the API (the prototype only ticks after a local order).
+patchOnce("(this.state.screen === 'markets' && this.state.lastOrderAt) ||", "(this.state.screen === 'markets') ||");
+// Withdraw review screen: the network is the one the address format implies (BEP20 for 0x, otherwise TRC20).
+patchOnce("row('Network', 'USDT TRC20')", "row('Network', t.network || 'USDT TRC20')");
+// Withdraw sheet: "Available" shows the balance from the withdrawal API (withdrawBalance in state), not the flexible wallet.
+// The minimum withdrawal comes from the withdrawal API (withdrawMinimum in state), shown in the sheet's instructions.
+patchOnce("wd: WD, onWdAddr:", "wd: WD, withdrawBalanceStr: s.withdrawBalance === undefined ? '' : this.fmt(s.withdrawBalance) + ' USDT', withdrawMinStr: s.withdrawMinimum ? String(s.withdrawMinimum) : '—', onWdAddr:");
 patchOnce("depCopy: () => this.copy(NET.addr,", "depCopy: () => this.copy(liveAddr,");
 patchOnce("copyAddress: () => this.copy(NET.addr,", "copyAddress: () => this.copy(liveAddr,");
 patchRange("depPaid: () => { if (depLeft <= 0)", "null), 3200); },", "depPaid: () => this.confirmDepositPayment(DP, NET, depLeft),");
+// The deposit tabs come from the deposits API (see UserAppComponent.depositNetworks): the prototype list is passed in as the fallback.
+patchOnce("const NETS = [\n", "const NETS = this.depositNetworks([\n");
+patchOnce("    ];\n    const maintActive", "    ]);\n    const maintActive");
 
 // Withdrawal and KYC.
 patchRange("submitWithdraw: () => { const a = parseFloat(WD.amt) || 0;", "st.bills]})); },", "submitWithdraw: () => this.requestWithdrawal(WD),");
 patchOnce("if (f) this.upd('kyc', {[key]: URL.createObjectURL(f)}); };", "if (f) this.readImageFile(f, (url) => this.upd('kyc', {[key]: url})); };");
-patchOnce("kycSubmit: () => { if (!K.front || !K.back) return this.toast('Upload both photos to continue'); this.upd('kyc', {status: 'pending'}); this.toast('Submitted for review'); },", "kycSubmit: () => { if (!K.front || !K.back) return this.toast('Upload both photos to continue'); this.submitKyc(K); },");
+patchOnce("kycSubmit: () => { if (!K.front || !K.back) return this.toast('Upload both photos to continue'); this.upd('kyc', {status: 'pending'}); this.toast('Submitted for review'); },", "kycSubmit: () => { if (!K.front || !K.back) return this.toast('Upload both photos to continue'); this.submitKyc(K, kycC); },");
+// The submitted KYC's nationality as the API sends it (e.g. "Indian"); before a submission it is the picked country's name.
+patchOnce("{k:'Nationality', v: kycC.name}", "{k:'Nationality', v: K.nationality || kycC.name}");
 
 // Screens that need a signed-in user go to the login screen instead of using a demo account.
 patchOnce("const authed = (fn) => () => { if (!s.user) this.setState({user: s.accounts[0]}); fn(); };", "const authed = (fn) => () => { if (!s.user) return this.go('auth'); fn(); };");
@@ -120,11 +188,21 @@ patchOnce("go(screen, extra) {", "go(screen: string, extra?: any) {");
 
 // Register: the invite code comes only from a referral link (?tid=...). Without one the field is empty.
 patchRange("let invite = 'QXP8L9';", "catch (e) {}", "let invite = '';\n    try { invite = new URLSearchParams(location.search).get('tid') || ''; } catch (e) {}");
+// The invitation code can be typed or changed on the register screen (it is not locked): the value is kept in state.invite.
+patchOnce("reg: R, invite: s.invite, regIso: R.iso,", "reg: R, invite: s.invite, inviteLocked: s.inviteLocked, onInvite: (e) => this.setState({invite: e.target.value}), regIso: R.iso,");
+// The invitation code is locked (the lock icon and "Auto-filled from invite link") only when it came from a referral link.
+patchOnce("captcha: this.genCaptcha(), invite,", "captcha: this.genCaptcha(), invite, inviteLocked: !!invite,");
+// The login form starts empty (the prototype's demo phone number is not shown).
+patchOnce("login: {by:'phone', iso:'us', phone:'2025550147', email:'', pwd:'', showPwd:false, remember:true},", "login: {by:'phone', iso:'us', phone:'', email:'', pwd:'', showPwd:false, remember:true},");
 // Register: Submit is grey and does nothing until the Privacy Policy box is ticked (it is ticked by default).
 patchOnce("agreeBg: R.agree ? 'var(--acc,#6B7280)' : 'transparent',", "submitBg: R.agree ? 'var(--acc,#6B7280)' : '#26272B', submitColor: R.agree ? '#fff' : 'rgba(255,255,255,.5)', submitCursor: R.agree ? 'pointer' : 'default', agreeBg: R.agree ? 'var(--acc,#6B7280)' : 'transparent',");
 patchOnce("if (!R.agree) return this.toast('Please agree to the Privacy Policy');", "if (!R.agree) return;");
 patchOnce("const items = ['Welcome to B-Infinity", "const items = this.tickerItems(['Welcome to B-Infinity");
 patchOnce("'Airdrop event: 100,000 USDT giveback is live'];", "'Airdrop event: 100,000 USDT giveback is live']);");
+// Referral: the refer-a-friend popup and "copy link" use the referral link from the avengers API (refferalLink).
+patchOnce("const referral = `https://binfinity.app/reg?tid=${user.code}`;", "const referral = user.referralLink || `https://binfinity.app/reg?tid=${user.code}`;");
+// Airdrop popup slides: the view model gets the four slide texts (see popupSlides() in user-app.component.ts).
+patchOnce("}), popup,", "}), popup, popupSlides: this.popupSlides(),");
 if (/DCLogic/.test(logic)) throw new Error('DCLogic left');
 // The header every generated logic file starts with (@ts-nocheck: the prototype code is plain JavaScript).
 logic = `// @ts-nocheck
@@ -325,8 +403,22 @@ function patchHtmlOnce(from, to) {
   if (html.split(from).length !== 2) throw new Error('expected one template match for: ' + from);
   html = html.replace(from, () => to);
 }
+// Deposit QR popup: the QR image from the confirm API replaces the drawn code (the drawn one stays as the fallback).
+patchHtmlOnce('<svg width="172" height="172" viewBox="0 0 29 29" shape-rendering="crispEdges"><path [attr.d]="vm.depQr.path" fill="#0A0A0A"></path></svg>', '@if (vm.depQr.qrImage) {<img [src]="vm.depQr.qrImage" alt="Deposit QR code" width="172" height="172" style="display:block;width:172px;height:172px"/>} @else {<svg width="172" height="172" viewBox="0 0 29 29" shape-rendering="crispEdges"><path [attr.d]="vm.depQr.path" fill="#0A0A0A"></path></svg>}');
+patchHtmlOnce('<span style="color:rgba(255,255,255,.5)">Available @if (uShow(vm.flexStr)) {<span class="sc-interp">{{ vm.flexStr }}</span>}</span></div><div style="height:50px;border-radius:14px;background:#18191C;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center"><input [value]="vm.wd.amt"', '<span style="color:rgba(255,255,255,.5)">Available @if (uShow(vm.withdrawBalanceStr)) {<span class="sc-interp">{{ vm.withdrawBalanceStr }}</span>}</span></div><div style="height:50px;border-radius:14px;background:#18191C;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center"><input [value]="vm.wd.amt"');
+// Deposit sheet: the minimum in the instructions comes from the deposits API (vm.depMin), not the prototype's fixed "70 USDT".
+patchHtmlOnce('The minimum recharge amount is 70 USDT. Deposits require', 'The minimum recharge amount is {{ vm.depMin }}. Deposits require');
+// Withdraw sheet: the minimum in the instructions comes from the withdrawal API (vm.withdrawMinStr), not the prototype's "20 USDT".
+patchHtmlOnce('The minimum withdrawal amount per transaction is 20 USDT to 50,000 USDT.', 'The minimum withdrawal amount per transaction is {{ vm.withdrawMinStr }} USDT to 50,000 USDT.');
 // Register screen: the "Auto-filled from invite link" label only shows when a referral code is present.
-patchHtmlOnce('<span style="color:var(--acc-l,#A3A9B3)">Auto-filled from invite link</span>', '@if (vm.invite) {<span style="color:var(--acc-l,#A3A9B3)">Auto-filled from invite link</span>}');
+// The calendar header is the current month (it was the prototype's "October 2026").
+patchHtmlOnce('>October 2026</div>', '>{{ vm.calMonth }}</div>');
+patchHtmlOnce('<span style="color:var(--acc-l,#A3A9B3)">Auto-filled from invite link</span>','@if (vm.inviteLocked) {<span style="color:var(--acc-l,#A3A9B3)">Auto-filled from invite link</span>}');
+// The invitation field looks like the other fields (not the blue box); the lock icon shows only with a referral-link code.
+patchHtmlOnce('height:52px;border-radius:14px;background:rgba(var(--acc-rgb,107,114,128),.1);border:1px solid rgba(var(--acc-rgb,107,114,128),.45);display:flex;align-items:center;padding:0 14px;gap:10px', 'height:52px;border-radius:14px;background:#141517;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;padding:0 14px;gap:10px');
+patchHtmlOnce('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--acc-l,#A3A9B3)"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>', '@if (vm.inviteLocked) {<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--acc-l,#A3A9B3)"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>}');
+// The invitation code box is an input (it was a read-only text box): typing updates state.invite, which the register call sends.
+patchHtmlOnce('<div style="flex:1;font-size:16px;font-weight:800;letter-spacing:.12em">@if (uShow(vm.invite)) {<span class="sc-interp">{{ vm.invite }}</span>}</div>', '<input [value]="vm.invite" (input)="vm.onInvite($event); uSync()" placeholder="Enter invitation code" autocomplete="off" style="flex:1;min-width:0;height:100%;padding:0;background:none;border:none;outline:none;color:#fff;font:600 15px \'Manrope\',sans-serif">');
 // Replaces the converted template text from `startText` through `endText` (inclusive). Both must match once, in order.
 function patchHtmlRange(startText, endText, to) {
   if (html.split(startText).length !== 2) throw new Error('expected one template match for: ' + startText);
@@ -344,6 +436,30 @@ patchHtmlRange(
   '<video src="/assets/videos/how-b-infinity-works.mp4" controls playsinline preload="metadata" ' +
   'style="width:100%;height:100%;object-fit:contain;display:block"></video></div>'
 );
+// Home screen: the "Markets" section is removed (everything from its heading up to "Trusted partners").
+// The stop text is kept. patchHtmlRemove fails loudly if the template changes.
+function patchHtmlRemove(startText, stopText) {
+  if (html.split(startText).length !== 2) throw new Error('expected one template match for: ' + startText);
+  const start = html.indexOf(startText);
+  const stopAt = html.indexOf(stopText, start);
+  if (stopAt < 0) throw new Error('stop text not found for: ' + startText);
+  html = html.slice(0, start) + html.slice(stopAt);
+}
+patchHtmlRemove(
+  '<div style="font-size:19px;font-weight:800;margin:28px 0 0">Markets</div>',
+  '<div style="font-size:19px;font-weight:800;margin:28px 0 14px">Trusted partners</div>'
+);
+
+// Airdrop popup: each slide's title and subtitle come from vm.popupSlides (the API's popup texts). The tags and
+// buttons stay as in the prototype.
+patchHtmlOnce('>100,000 USDT giveback<', '>{{ vm.popupSlides[0].title }}<');
+patchHtmlOnce('>Complete KYC and make one deposit to share the pool.<', '>{{ vm.popupSlides[0].sub }}<');
+patchHtmlOnce('>Up to 3.2% daily yield<', '>{{ vm.popupSlides[1].title }}<');
+patchHtmlOnce('>Unlock QS-2 servers with 60-minute faster cycles.<', '>{{ vm.popupSlides[1].sub }}<');
+patchHtmlOnce('>Invite friends, earn 10%<', '>{{ vm.popupSlides[2].title }}<');
+patchHtmlOnce('>Get commission on every level-1 deposit your partners make.<', '>{{ vm.popupSlides[2].sub }}<');
+patchHtmlOnce('>One order. Daily profit.<', '>{{ vm.popupSlides[3].title }}<');
+patchHtmlOnce('>Create your strategy order every 24 hours from Strategy.<', '>{{ vm.popupSlides[3].sub }}<');
 // Register screen: Submit colour follows the Privacy Policy box.
 patchHtmlOnce('(click)="vm.submitRegister($event)" style="height:56px;border-radius:999px;background:var(--acc,#6B7280);', '(click)="vm.submitRegister($event)" style="height:56px;border-radius:999px;background:{{ vm.submitBg }};color:{{ vm.submitColor }};');
 patchHtmlOnce('cursor:pointer;margin-top:4px" style-hover="background:var(--acc-h,#7C838E)">Submit</div>', 'cursor:{{ vm.submitCursor }};margin-top:4px" style-hover="background:var(--acc-h,#7C838E)">Submit</div>');
@@ -417,7 +533,13 @@ const GENERATED_HTML_HEADER = `<!--
   To change it, change the converter or the prototype and regenerate (see client/README.md).
 -->
 `;
+// The shell also shows the loader for every API call: the same top bar and spinner the admin uses.
+// <app-progress-bar> reads LoadingService; the overlay appears while a call is running.
 const template = GENERATED_HTML_HEADER + `<div class="u-root" data-ref="rootRef">
+  <app-progress-bar />
+  @if (loading.busy()) {
+    <div class="u-loading"><app-loader [compact]="true" /></div>
+  }
   <div class="u-screen" data-ref="screenRef">
     <div style="${screenStyle}">${html}</div>
   </div>
@@ -459,6 +581,12 @@ ${scopedAppCss}
    leave room above it for the coin, scroll its content, and keep "View bills / Done" pinned to its bottom. */
 .u-screen .u-res-card.u-res-fit { max-height: calc(100% - 22px - 92px); overflow-y: auto; }
 .u-screen .u-res-fit .u-res-actions { position: sticky; bottom: -16px; align-self: stretch; margin-top: 0 !important; margin-bottom: -16px; padding: 12px 0 16px; background: #111214; }
+/* Loader for every API call: covers the screen while a request runs (the top bar is in app-progress-bar). */
+.u-loading { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+/* The admin's loader is a card; in the overlay it is just the spinner and its text, with no card or minimum height. */
+.u-loading .loader { min-height: 0; background: transparent; border: 0; animation: none; }
+/* The top bar shows at once while a call runs (no fade, which can stay at 0 in a background tab). Scoped to the user app. */
+.u-root .progress-bar.on { opacity: 1; transition: none; }
 `);
 
 // Font files the CSS references; copy these into src/assets/fonts/ if the prototype's fonts change.

@@ -1,12 +1,25 @@
 // Admin "Banners & announcements" page: edit the banners and the scrolling announcement shown in the user app.
-// Data comes from GET /api/content. Each banner row saves itself (PATCH /api/content/banners/:id);
-// the announcement is saved with PUT /api/content/announcement.
+// The banners come from POST {journeyApiUrl}/adminAvengers {screen: "getAdminBanners"} (grouped by kind: home / popup),
+// and each banner is saved with {screen: "updateAdminBanner"}.
+// The announcement has no API yet: it is the prototype's dummy text, and Save and the toggle only change the page.
 import { LoaderComponent } from '../components/loader.component';
 import { Component, OnChanges, SimpleChanges, inject, input, output, signal } from '@angular/core';
 import { ApiService, errorMessage } from '../core/api.service';
 import { UiStore } from '../core/ui.store';
-import { Banner, ContentData } from '../core/models';
+import { AdminBanner, Announcement, Banner } from '../core/models';
 import { ToggleComponent } from '../components/toggle.component';
+
+// The two banner groups the page shows.
+interface BannerGroups {
+  home: Banner[];
+  popup: Banner[];
+}
+
+// The announcement as the prototype shows it (dummy until its API is connected).
+const PROTOTYPE_ANNOUNCEMENT: Announcement = {
+  text: 'VIP 4 is now live with QS-2 servers. Scheduled maintenance on Nov 10, 02:00 UTC.',
+  isLive: true,
+};
 
 // One editable banner row: title, subtitle, Live/Hidden toggle and Save button.
 // Tells the parent page to reload (the `changed` output) after a successful save or toggle.
@@ -20,8 +33,8 @@ import { ToggleComponent } from '../components/toggle.component';
       <input class="field" style="height:36px;font-weight:700" [value]="title" (input)="title = $any($event.target).value" />
       <input class="field" style="height:36px;font-weight:600" [value]="subtitle" (input)="subtitle = $any($event.target).value" />
       <div class="row gap8">
-        <app-toggle [on]="item().isLive" (changed)="toggle()" />
-        <div class="toggle-label">{{ item().isLive ? 'Live' : 'Hidden' }}</div>
+        <app-toggle [on]="live" (changed)="live = !live" />
+        <div class="toggle-label">{{ live ? 'Live' : 'Hidden' }}</div>
       </div>
       <button class="btn outline full" (click)="save()">Save</button>
     </div>
@@ -36,36 +49,38 @@ export class BannerRowComponent implements OnChanges {
   label = input.required<string>(); // "Popup" or "Home", used in the toast text
   changed = output<void>();
 
-  // Edited values; reset from the banner whenever it reloads.
+  // Edited values; reset from the banner whenever it reloads. Nothing is sent until Save is clicked.
   title = '';
   subtitle = '';
+  live = false; // the Live/Hidden toggle as shown on the row
 
-  // Runs when the parent passes a new banner (e.g. after a reload): copy its texts into the inputs.
+  // Runs when the parent passes a new banner (e.g. after a reload): copy its values into the row.
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['item']) {
       this.title = this.item().title;
       this.subtitle = this.item().subtitle;
+      this.live = this.item().isLive;
     }
   }
 
-  // Saves the edited title and subtitle.
+  // Saves the title, subtitle and Live/Hidden state shown on the row.
   save(): void {
-    const changes = { title: this.title, subtitle: this.subtitle };
-    this.api.patch(`/content/banners/${this.item().id}`, changes).subscribe({
-      next: () => {
-        this.ui.toast(`${this.label()} banner ${this.index() + 1} saved`);
-        this.changed.emit();
-      },
-      error: (error) => this.ui.toast(errorMessage(error)),
-    });
+    this.update({ title: this.title, subtitle: this.subtitle, isLive: this.live }, `${this.label()} banner ${this.index() + 1} saved`);
   }
 
-  // Switches the banner between Live and Hidden.
-  toggle(): void {
-    const wasLive = this.item().isLive;
-    this.api.patch(`/content/banners/${this.item().id}`, { isLive: !wasLive }).subscribe({
+  // Sends the whole banner to adminAvengers {screen: "updateAdminBanner"}, then tells the page to reload.
+  private update(values: { title: string; subtitle: string; isLive: boolean }, message: string): void {
+    const banner = this.item();
+    this.api.adminAvengers('updateAdminBanner', {
+      id: banner.id,
+      kind: banner.kind,
+      title: values.title,
+      subtitle: values.subtitle,
+      is_live: values.isLive,
+      sort_order: banner.sortOrder,
+    }).subscribe({
       next: () => {
-        this.ui.toast(`${this.label()} banner ${this.index() + 1}${wasLive ? ' hidden' : ' is live'}`);
+        this.ui.toast(message);
         this.changed.emit();
       },
       error: (error) => this.ui.toast(errorMessage(error)),
@@ -79,12 +94,12 @@ export class BannerRowComponent implements OnChanges {
   standalone: true,
   imports: [LoaderComponent, BannerRowComponent, ToggleComponent],
   template: `
-    <!-- Error / loading states -->
+    <!-- Banner loading / error states -->
     @if (error(); as errorText) { <div class="empty">{{ errorText }}</div> }
-    @if (!data() && !error()) { <app-loader label="Loading banners…" /> }
-    @if (data(); as content) {
-      <!-- Banner groups: popup banners and home page banners -->
-      @for (section of sections(content); track section.title) {
+    @if (!groups() && !error()) { <app-loader label="Loading banners…" /> }
+    <!-- Banner groups: popup banners and home page banners -->
+    @if (groups(); as bannerGroups) {
+      @for (section of sections(bannerGroups); track section.title) {
         <div class="card sm">
           <div class="card-title">{{ section.title }}</div>
           <div class="g thead bannerhead" style="--cols:60px minmax(0,1.2fr) minmax(0,1.6fr) 110px 80px;--gap:12px">
@@ -95,10 +110,12 @@ export class BannerRowComponent implements OnChanges {
           }
         </div>
       }
+    }
 
-      <!-- Announcement (scrolling text on the user app's home screen) -->
-      <div class="card sm">
-        <div class="card-title">Announcement (running ticker)</div>
+    <!-- Announcement (scrolling text on the user app's home screen) -->
+    <div class="card sm">
+      <div class="card-title">Announcement (running ticker)</div>
+      @if (announcement(); as content) {
         <div class="g thead bannerhead" style="--cols:minmax(0,1fr) 110px 80px;--gap:12px">
           <div>Text</div><div>Live</div><div></div>
         </div>
@@ -106,54 +123,62 @@ export class BannerRowComponent implements OnChanges {
           <input class="field" style="height:36px;font-weight:600" placeholder="Announcement text"
                  [value]="announcementText" (input)="announcementText = $any($event.target).value" />
           <div class="row gap8">
-            <app-toggle [on]="content.announcement.isLive" (changed)="saveAnnouncement(!content.announcement.isLive, false)" />
-            <div class="toggle-label">{{ content.announcement.isLive ? 'Live' : 'Hidden' }}</div>
+            <app-toggle [on]="content.isLive" (changed)="saveAnnouncement(!content.isLive, false)" />
+            <div class="toggle-label">{{ content.isLive ? 'Live' : 'Hidden' }}</div>
           </div>
-          <button class="btn outline full" (click)="saveAnnouncement(content.announcement.isLive, true)">Save</button>
+          <button class="btn outline full" (click)="saveAnnouncement(content.isLive, true)">Save</button>
         </div>
-      </div>
-    }
+      }
+    </div>
   `,
 })
 export class ContentComponent {
   private api = inject(ApiService);
   private ui = inject(UiStore);
 
-  data = signal<ContentData | null>(null); // null until the first load finishes
-  error = signal<string | null>(null);
-  announcementText = ''; // what is typed in the announcement box
+  groups = signal<BannerGroups | null>(null); // null until the banners load
+  error = signal<string | null>(null); // banner loading error
+  announcement = signal<Announcement>(PROTOTYPE_ANNOUNCEMENT); // dummy until the announcement API is connected
+  announcementText = PROTOTYPE_ANNOUNCEMENT.text; // what is typed in the announcement box
 
   constructor() {
     this.reload();
   }
 
-  // Fetches all banners and the announcement. Also called after any banner is saved.
+  // Fetches the banners. Also called after any banner is saved.
   reload(): void {
-    this.api.get<ContentData>('/content').subscribe({
-      next: (content) => {
-        this.data.set(content);
-        this.announcementText = content.announcement.text;
+    this.api.adminAvengers<AdminBanner[]>('getAdminBanners').subscribe({
+      next: (banners) => {
+        this.groups.set({ home: this.bannersOfKind(banners, 'home'), popup: this.bannersOfKind(banners, 'popup') });
+        this.error.set(null);
       },
       error: (error) => this.error.set(errorMessage(error)),
     });
   }
 
+  // The banners of one kind, in sort_order, in the shape the rows use.
+  private bannersOfKind(banners: AdminBanner[], kind: AdminBanner['kind']): Banner[] {
+    return banners
+      .filter((banner) => banner.kind === kind)
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map((banner) => ({
+        id: banner.id, title: banner.title, subtitle: banner.subtitle, isLive: banner.is_live,
+        kind: banner.kind, sortOrder: banner.sort_order,
+      }));
+  }
+
   // The two banner groups, in the order they are shown.
-  sections(content: ContentData) {
+  sections(groups: BannerGroups) {
     return [
-      { title: 'Home popup banners', label: 'Popup', items: content.popup },
-      { title: 'Home page banners', label: 'Home', items: content.home },
+      { title: 'Home popup banners', label: 'Popup', items: groups.popup },
+      { title: 'Home page banners', label: 'Home', items: groups.home },
     ];
   }
 
-  // Saves the announcement text and Live state. The toggle saves silently; the Save button shows a toast.
+  // Applies the announcement text and Live state on the page (no API yet). The toggle changes silently;
+  // the Save button shows the prototype's toast.
   saveAnnouncement(isLive: boolean, showMessage: boolean): void {
-    this.api.put('/content/announcement', { text: this.announcementText, isLive }).subscribe({
-      next: () => {
-        if (showMessage) this.ui.toast('Announcement saved');
-        this.reload();
-      },
-      error: (error) => this.ui.toast(errorMessage(error)),
-    });
+    this.announcement.set({ text: this.announcementText, isLive });
+    if (showMessage) this.ui.toast('Announcement saved');
   }
 }

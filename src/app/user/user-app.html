@@ -4,6 +4,10 @@
   To change it, change the converter or the prototype and regenerate (see client/README.md).
 -->
 <div class="u-root" data-ref="rootRef">
+  <app-progress-bar />
+  @if (loading.busy()) {
+    <div class="u-loading"><app-loader [compact]="true" /></div>
+  }
   <div class="u-screen" data-ref="screenRef">
     <div style="width:100%;height:100%;position:relative;background:#0A0A0A;overflow:hidden;font-family:'Manrope',system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums">
       <div data-ref="scrollRef" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden">
@@ -52,10 +56,10 @@
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span style="color:rgba(255,255,255,.65)">Invitation code</span>@if (vm.invite) {<span style="color:var(--acc-l,#A3A9B3)">Auto-filled from invite link</span>}</div>
-          <div style="height:52px;border-radius:14px;background:rgba(var(--acc-rgb,107,114,128),.1);border:1px solid rgba(var(--acc-rgb,107,114,128),.45);display:flex;align-items:center;padding:0 14px;gap:10px">
-            <div style="flex:1;font-size:16px;font-weight:800;letter-spacing:.12em">@if (uShow(vm.invite)) {<span class="sc-interp">{{ vm.invite }}</span>}</div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--acc-l,#A3A9B3)"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span style="color:rgba(255,255,255,.65)">Invitation code</span>@if (vm.inviteLocked) {<span style="color:var(--acc-l,#A3A9B3)">Auto-filled from invite link</span>}</div>
+          <div style="height:52px;border-radius:14px;background:#141517;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;padding:0 14px;gap:10px">
+            <input [value]="vm.invite" (input)="vm.onInvite($event); uSync()" placeholder="Enter invitation code" autocomplete="off" style="flex:1;min-width:0;height:100%;padding:0;background:none;border:none;outline:none;color:#fff;font:600 15px 'Manrope',sans-serif">
+            @if (vm.inviteLocked) {<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--acc-l,#A3A9B3)"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>}
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
@@ -190,36 +194,6 @@
         </div>
       }
     </div>
-
-    <div style="font-size:19px;font-weight:800;margin:28px 0 0">Markets</div>
-    
-    <div style="display:flex;gap:24px;margin-top:20px;border-bottom:1px solid rgba(255,255,255,.08)">
-      @for (t of vm.listTabs; track $index) {
-        <div (click)="t.pick($event)" style="padding-bottom:10px;font-size:17px;font-weight:700;cursor:pointer;color:{{ t.color }};border-bottom:3px solid {{ t.line }};margin-bottom:-1px">@if (uShow(t.label)) {<span class="sc-interp">{{ t.label }}</span>}</div>
-      }
-    </div>
-    <div style="display:grid;grid-template-columns:minmax(0,1fr) 112px 92px;gap:10px;padding:16px 0 6px;font-size:13px;color:rgba(255,255,255,.55);font-weight:600">
-      <div (click)="vm.sortSym($event)" style="cursor:pointer">Currency @if (uShow(vm.arSym)) {<span class="sc-interp">{{ vm.arSym }}</span>}</div>
-      <div (click)="vm.sortPrice($event)" style="cursor:pointer;text-align:right">Latest price @if (uShow(vm.arPrice)) {<span class="sc-interp">{{ vm.arPrice }}</span>}</div>
-      <div (click)="vm.sortChg($event)" style="cursor:pointer;text-align:right">24h change @if (uShow(vm.arChg)) {<span class="sc-interp">{{ vm.arChg }}</span>}</div>
-    </div>
-    @for (c of vm.marketList; track $index) {
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) 112px 92px;gap:10px;align-items:center;padding:14px 0">
-        <div style="display:flex;align-items:center;gap:10px;min-width:0">
-          <div style="width:34px;height:34px;flex:none;border-radius:50%;background:#1B1C1F;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">@if (uShow(c.glyph)) {<span class="sc-interp">{{ c.glyph }}</span>}</div>
-          <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
-            <div style="font-size:16px;font-weight:700">@if (uShow(c.sym)) {<span class="sc-interp">{{ c.sym }}</span>}<span style="font-size:13px;font-weight:500;color:rgba(255,255,255,.5)"> /USDT</span></div>
-            <div style="font-size:13px;color:rgba(255,255,255,.5)">@if (uShow(c.vol)) {<span class="sc-interp">{{ c.vol }}</span>}</div>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
-          <div style="font-size:16px;font-weight:700">@if (uShow(c.priceStr)) {<span class="sc-interp">{{ c.priceStr }}</span>}</div>
-          <div style="font-size:13px;color:rgba(255,255,255,.5)">@if (uShow(c.cap)) {<span class="sc-interp">{{ c.cap }}</span>}</div>
-        </div>
-        <div style="height:36px;border-radius:8px;background:{{ c.pillBg }};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">@if (uShow(c.chgStr)) {<span class="sc-interp">{{ c.chgStr }}</span>}</div>
-      </div>
-    }
-    @if (vm.marketEmpty) {<div style="padding:40px 0;text-align:center;font-size:14px;color:rgba(255,255,255,.55)">No coins match.</div>}
 
     <div style="font-size:19px;font-weight:800;margin:28px 0 14px">Trusted partners</div>
     <div style="margin:0 -20px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)"><span style="display:contents" [uMorph]="vm.partnersMarquee"></span></div>
@@ -635,7 +609,7 @@
       <span>@if (uShow(vm.adminNote)) {<span class="sc-interp">{{ vm.adminNote }}</span>}</span>
     </div>
     <div style="margin-top:22px;padding:18px;border-radius:24px;background:#111214;border:1px solid rgba(255,255,255,.09)">
-      <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:15px;font-weight:800">Income calendar</div><div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.7)">October 2026</div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:15px;font-weight:800">Income calendar</div><div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.7)">{{ vm.calMonth }}</div></div>
       <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px;font-size:11px;font-weight:700;color:rgba(255,255,255,.45);text-align:center">
         <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
       </div>
@@ -1246,7 +1220,7 @@
           <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">1</div><div>The deposit address only supports the currently selected chain and currency.</div></div>
           <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">2</div><div>Please copy the address or scan the provided address and initiate the deposit using the correct chain and currency.</div></div>
           <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">3</div><div>After you recharge to the above address, it needs to be confirmed by the entire network node before the funds are credited to your account.</div></div>
-          <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">4</div><div>The minimum recharge amount is 70 USDT. Deposits require confirmation through the blockchain network and are typically credited within 3-5 minutes.</div></div>
+          <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">4</div><div>The minimum recharge amount is {{ vm.depMin }}. Deposits require confirmation through the blockchain network and are typically credited within 3-5 minutes.</div></div>
         </div>
       </div>
       <div (click)="vm.depContinue($event)" style="margin-top:16px;height:54px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;cursor:pointer;background:{{ vm.depBtnBg }};color:{{ vm.depBtnColor }}">Continue</div>
@@ -1368,14 +1342,14 @@
     @if (vm.sheetWithdraw) {
       <div style="display:flex;flex-direction:column;gap:12px">
         <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.65)">Wallet address ·&nbsp; USDT, USDC via BEP20&nbsp; &amp; TRC20&nbsp;</div><div style="height:50px;border-radius:14px;background:#18191C;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center"><input [value]="vm.wd.addr" (input)="vm.onWdAddr($event); uSync()" placeholder="Paste address" style="flex:1;min-width:0;height:100%;padding:0 14px;background:none;border:none;outline:none;color:#fff;font:600 15px 'Manrope',sans-serif"></div></div>
-        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span style="color:rgba(255,255,255,.65)">Amount (USDT)</span><span style="color:rgba(255,255,255,.5)">Available @if (uShow(vm.flexStr)) {<span class="sc-interp">{{ vm.flexStr }}</span>}</span></div><div style="height:50px;border-radius:14px;background:#18191C;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center"><input [value]="vm.wd.amt" (input)="vm.onWdAmt($event); uSync()" inputmode="decimal" placeholder="0.00" style="flex:1;min-width:0;height:100%;padding:0 14px;background:none;border:none;outline:none;color:#fff;font:600 15px 'Manrope',sans-serif"></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span style="color:rgba(255,255,255,.65)">Amount (USDT)</span><span style="color:rgba(255,255,255,.5)">Available @if (uShow(vm.withdrawBalanceStr)) {<span class="sc-interp">{{ vm.withdrawBalanceStr }}</span>}</span></div><div style="height:50px;border-radius:14px;background:#18191C;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center"><input [value]="vm.wd.amt" (input)="vm.onWdAmt($event); uSync()" inputmode="decimal" placeholder="0.00" style="flex:1;min-width:0;height:100%;padding:0 14px;background:none;border:none;outline:none;color:#fff;font:600 15px 'Manrope',sans-serif"></div></div>
         <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.65)">Fund password</div><div style="height:50px;border-radius:14px;background:#18191C;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center"><input [value]="vm.wd.fund" (input)="vm.onWdFund($event); uSync()" type="password" inputmode="numeric" placeholder="Numbers only" style="flex:1;min-width:0;height:100%;padding:0 14px;background:none;border:none;outline:none;color:#fff;font:600 15px 'Manrope',sans-serif"></div></div>
         <div (click)="vm.submitWithdraw($event)" style="margin-top:4px;height:54px;border-radius:999px;background:var(--acc,#6B7280);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;cursor:pointer">Withdraw</div>
       </div>
       <div style="margin-top:16px;padding:14px;border-radius:16px;background:#18191C;border:1px solid rgba(255,255,255,.08)">
         <div style="font-size:13px;font-weight:800">Withdrawal Instructions (Digital Assets)</div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
-          <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">1</div><div>The minimum withdrawal amount per transaction is 20 USDT to 50,000 USDT.</div></div>
+          <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">1</div><div>The minimum withdrawal amount per transaction is {{ vm.withdrawMinStr }} USDT to 50,000 USDT.</div></div>
           <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">2</div><div>The platform charges a 6% withdrawal GAS fee.</div></div>
           <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">3</div><div>Withdrawals are normally processed within 12 - 24 hours.</div></div>
           <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">4</div><div>Customer Service: If you encounter any problems during the withdrawal process, please contact the customer service center. We provide 24/7 online support.</div></div>
@@ -1401,8 +1375,8 @@
           <div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(5,6,10,0),rgba(5,6,10,.85) 55%)"></div>
           <div style="position:absolute;left:22px;top:22px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);display:flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em">AIRDROP EVENT</div>
           <div style="position:absolute;left:22px;right:22px;bottom:24px;display:flex;flex-direction:column;gap:6px">
-            <div style="font-size:32px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;text-wrap:pretty">100,000 USDT giveback</div>
-            <div style="font-size:14px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.78)">Complete KYC and make one deposit to share the pool.</div>
+            <div style="font-size:32px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;text-wrap:pretty">{{ vm.popupSlides[0].title }}</div>
+            <div style="font-size:14px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.78)">{{ vm.popupSlides[0].sub }}</div>
             <div style="align-self:flex-start;margin-top:8px;height:30px;padding:0 12px;border-radius:999px;background:#fff;color:#0A0A0A;display:flex;align-items:center;font-size:12px;font-weight:800">Join now</div>
           </div>
         </div>
@@ -1412,8 +1386,8 @@
           <div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(5,6,10,0),rgba(5,6,10,.85) 55%)"></div>
           <div style="position:absolute;left:22px;top:22px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);display:flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em">NEW · BI Ace</div>
           <div style="position:absolute;left:22px;right:22px;bottom:24px;display:flex;flex-direction:column;gap:6px">
-            <div style="font-size:32px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;text-wrap:pretty">Up to 3.2% daily yield</div>
-            <div style="font-size:14px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.78)">Unlock QS-2 servers with 60-minute faster cycles.</div>
+            <div style="font-size:32px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;text-wrap:pretty">{{ vm.popupSlides[1].title }}</div>
+            <div style="font-size:14px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.78)">{{ vm.popupSlides[1].sub }}</div>
             <div style="align-self:flex-start;margin-top:8px;height:30px;padding:0 12px;border-radius:999px;background:#fff;color:#0A0A0A;display:flex;align-items:center;font-size:12px;font-weight:800">View subscriptions</div>
           </div>
         </div>
@@ -1423,8 +1397,8 @@
           <div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(5,6,10,0),rgba(5,6,10,.85) 55%)"></div>
           <div style="position:absolute;left:22px;top:22px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);display:flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em">REFERRAL</div>
           <div style="position:absolute;left:22px;right:22px;bottom:24px;display:flex;flex-direction:column;gap:6px">
-            <div style="font-size:32px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;text-wrap:pretty">Invite friends, earn 10%</div>
-            <div style="font-size:14px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.78)">Get commission on every level-1 deposit your partners make.</div>
+            <div style="font-size:32px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;text-wrap:pretty">{{ vm.popupSlides[2].title }}</div>
+            <div style="font-size:14px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.78)">{{ vm.popupSlides[2].sub }}</div>
             <div style="align-self:flex-start;margin-top:8px;height:30px;padding:0 12px;border-radius:999px;background:#fff;color:#0A0A0A;display:flex;align-items:center;font-size:12px;font-weight:800">Invite now</div>
           </div>
         </div>
@@ -1434,8 +1408,8 @@
           <div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(5,6,10,0),rgba(5,6,10,.85) 55%)"></div>
           <div style="position:absolute;left:22px;top:22px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);display:flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em">DAILY STRATEGY</div>
           <div style="position:absolute;left:22px;right:22px;bottom:24px;display:flex;flex-direction:column;gap:6px">
-            <div style="font-size:32px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;text-wrap:pretty">One order. Daily profit.</div>
-            <div style="font-size:14px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.78)">Create your strategy order every 24 hours from Strategy.</div>
+            <div style="font-size:32px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;text-wrap:pretty">{{ vm.popupSlides[3].title }}</div>
+            <div style="font-size:14px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.78)">{{ vm.popupSlides[3].sub }}</div>
             <div style="align-self:flex-start;margin-top:8px;height:30px;padding:0 12px;border-radius:999px;background:#fff;color:#0A0A0A;display:flex;align-items:center;font-size:12px;font-weight:800">Start strategy</div>
           </div>
         </div>
@@ -1519,7 +1493,7 @@
       </div>
     </div>
     <div style="margin:14px auto 0;width:196px;height:196px;padding:12px;border-radius:18px;background:#fff;box-sizing:border-box;position:relative;opacity:{{ vm.depQr.qrOp }}">
-      <svg width="172" height="172" viewBox="0 0 29 29" shape-rendering="crispEdges"><path [attr.d]="vm.depQr.path" fill="#0A0A0A"></path></svg>
+      @if (vm.depQr.qrImage) {<img [src]="vm.depQr.qrImage" alt="Deposit QR code" width="172" height="172" style="display:block;width:172px;height:172px"/>} @else {<svg width="172" height="172" viewBox="0 0 29 29" shape-rendering="crispEdges"><path [attr.d]="vm.depQr.path" fill="#0A0A0A"></path></svg>}
       <div style="position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;background:{{ vm.depQr.color }}">@if (uShow(vm.depQr.glyph)) {<span class="sc-interp">{{ vm.depQr.glyph }}</span>}</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:center;margin-top:14px;gap:2px">

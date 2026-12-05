@@ -107,3 +107,9 @@
    leave room above it for the coin, scroll its content, and keep "View bills / Done" pinned to its bottom. */
 .u-screen .u-res-card.u-res-fit { max-height: calc(100% - 22px - 92px); overflow-y: auto; }
 .u-screen .u-res-fit .u-res-actions { position: sticky; bottom: -16px; align-self: stretch; margin-top: 0 !important; margin-bottom: -16px; padding: 12px 0 16px; background: #111214; }
+/* Loader for every API call: covers the screen while a request runs (the top bar is in app-progress-bar). */
+.u-loading { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+/* The admin's loader is a card; in the overlay it is just the spinner and its text, with no card or minimum height. */
+.u-loading .loader { min-height: 0; background: transparent; border: 0; animation: none; }
+/* The top bar shows at once while a call runs (no fade, which can stay at 0 in a background tab). Scoped to the user app. */
+.u-root .progress-bar.on { opacity: 1; transition: none; }

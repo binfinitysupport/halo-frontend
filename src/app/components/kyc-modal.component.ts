@@ -3,7 +3,7 @@
 // Approve/Reject emit `decided` (true/false); the KYC page sends the decision to the backend.
 import { Component, computed, input, output } from '@angular/core';
 import { KycItem } from '../core/models';
-import { minutesAgo } from '../core/format';
+import { timeAgo } from '../core/format';
 import { IconComponent } from './icon.component';
 
 @Component({
@@ -74,8 +74,8 @@ export class KycModalComponent {
   closed = output<void>(); // close without deciding
   decided = output<boolean>(); // true = approve, false = reject
 
-  // e.g. "12 min ago"
-  submittedAgo = computed(() => minutesAgo(this.item().submittedAt));
+  // e.g. "12 min ago", "2 hr ago", "3 days ago"
+  submittedAgo = computed(() => timeAgo(this.item().submittedAt));
   // Machine-readable zone line drawn on the back of the ID card (same as the prototype).
   mrz = computed(() => `<<${this.item().num}<<${this.item().name.toUpperCase().replace(' ', '<')}<<<<`);
 }

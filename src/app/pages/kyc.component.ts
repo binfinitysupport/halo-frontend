@@ -1,12 +1,13 @@
-// Admin "KYC review" page: identity checks waiting for a decision (GET /api/kyc).
-// Approve/Reject on a row (or in the review modal) sends POST /api/kyc/:id/decision, then reloads the list
-// and the sidebar badge count.
+// Admin "KYC review" page: identity checks waiting for a decision.
+// The list comes from POST {journeyApiUrl}/adminAvengers with {screen: "getKycReview"}.
+// Approve/Reject on a row (or in the review modal) sends {screen: "updateKycStatus", userId, status}, then reloads
+// the list and the sidebar badge count.
 import { LoaderComponent } from '../components/loader.component';
 import { Component, inject, signal } from '@angular/core';
 import { ApiService, errorMessage } from '../core/api.service';
 import { UiStore } from '../core/ui.store';
-import { KycItem } from '../core/models';
-import { initials, minutesAgo } from '../core/format';
+import { KycItem, KycReviewRow } from '../core/models';
+import { initials, timeAgo } from '../core/format';
 import { KycModalComponent } from '../components/kyc-modal.component';
 
 @Component({
@@ -64,7 +65,7 @@ export class KycComponent {
 
   // Helpers made available to the template.
   readonly initials = initials;
-  readonly ago = minutesAgo;
+  readonly ago = timeAgo;
 
   rows = signal<KycItem[] | null>(null); // null until the first load finishes
   openedRequest = signal<KycItem | null>(null); // request shown in the review modal
@@ -76,15 +77,30 @@ export class KycComponent {
 
   // Fetches the pending requests.
   reload(): void {
-    this.api.get<KycItem[]>('/kyc').subscribe({
-      next: (requests) => this.rows.set(requests),
+    this.api.adminAvengers<KycReviewRow[]>('getKycReview').subscribe({
+      next: (requests) => this.rows.set(requests.map((row) => this.toKycItem(row))),
       error: (error) => this.error.set(errorMessage(error)),
     });
   }
 
+  // Maps one API row to the names the page and the review modal use.
+  private toKycItem(row: KycReviewRow): KycItem {
+    return {
+      id: row.id,
+      userId: row.userId,
+      name: row.name,
+      phone: row.phone,
+      country: row.country,
+      doc: row.document,
+      num: row.number,
+      submittedAt: row.submitted,
+    };
+  }
+
   // Approves or rejects one request, then refreshes the list and the sidebar badge.
   decide(item: KycItem, approve: boolean): void {
-    this.api.post(`/kyc/${item.id}/decision`, { approve }).subscribe({
+    const status = approve ? 'approved' : 'rejected';
+    this.api.adminAvengers('updateKycStatus', { userId: item.userId, status }).subscribe({
       next: () => {
         this.ui.toast(`${item.name} ${approve ? 'verified' : 'rejected'}`);
         this.openedRequest.set(null);

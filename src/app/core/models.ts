@@ -12,68 +12,118 @@ export interface Meta {
   withdrawalsPending: number;
 }
 
-/** One row of GET /api/users. */
-export interface UserRow {
-  id: string;
-  uuid: string;
-  phone: string;
-  name: string;
-  vip: number;
-  activeBalance: number; // "Active strategy" wallet
-  flexBalance: number; // "Flexible" wallet
-  teamSize: number;
-  kycStatus: KycStatus;
-  status: 'active' | 'frozen';
-  joined: string;
-}
-
-/** A manual balance change made by an admin (shown in the user drawer). */
-export interface Adjustment {
-  wallet: string;
-  note: string;
-  amount: number;
-  createdAt: string;
-}
-
-/** GET /api/users/:id */
-export interface UserDetail {
-  user: UserRow;
-  adjustments: Adjustment[];
-}
-
-/** A person in a user's team (GET /api/users/:id/team). */
-export interface Member {
-  uuid: string;
-  phone: string;
-  vip: number;
-  deposit: number;
-  joined: string;
-  active: boolean;
-}
-
-/** One generation of a user's team. */
-export interface Level {
-  name: string;
-  rate: number;
-  members: Member[];
+/** One team level of a user, as levels[] of the Users response (counts and totals). */
+export interface AdminTeamLevel {
+  level: string; // "L1" … "L6"
+  members: number;
   deposits: number;
   commission: number;
 }
 
-/** GET /api/users/:id/team */
-export interface TeamData {
-  totals: { size: number; direct: number; active: number; inactive: number; deposits: number; commission: number };
-  upline: { phone: string; uuid: string } | null;
-  levels: Level[];
+/** One member of a team level, as genData[].users of the Users response. */
+export interface AdminTeamMember {
+  UUID: string;
+  Phone: string; // digits, not masked
+  VIP: string; // "Level3", "N/A" or "free"
+  Deposited: number;
+  Joined: string; // ISO date-time
+  Status: boolean; // true = active
 }
 
-/** One pending request of GET /api/kyc. */
-export interface KycItem {
-  id: string;
+/** The members of one team level, as genData[] of the Users response. */
+export interface AdminTeamGeneration {
+  level: string;
+  users: AdminTeamMember[];
+}
+
+/** One member of a team level as the user drawer shows it (mapped from AdminTeamMember). */
+export interface TeamMember {
+  uuid: string;
+  phone: string; // masked, e.g. "868****262"
+  vip: string;
+  deposited: number;
+  joined: string;
+  active: boolean;
+}
+
+/** One team level as the user drawer shows it: the totals plus the members of that level. */
+export interface TeamLevel {
+  level: string;
+  members: number;
+  deposits: number;
+  commission: number;
+  memberList: TeamMember[];
+}
+
+/** One user of adminAvengers {screen: "Users"} (the response's `data` array), as the API sends it. */
+export interface AdminUser {
+  id: number;
+  UUID: string;
+  user: string; // display name (sometimes the email)
+  email: string;
+  level: string; // "Level3", "N/A" or "free"
+  balance: number; // shown in the Balance column
+  flexibleWallet: number;
+  activeStrategy: number;
+  team: number; // team size
+  kyc: string; // "approved", "pending" or "not_submitted"
+  status: boolean; // true = active
+  joined: string; // ISO date-time
+  adminBonus: unknown[]; // not shown yet
+  directInvites: number;
+  activeMembers: number;
+  inactiveMembers: number;
+  teamDeposits: number;
+  commissionEarned: number;
+  invitedBy: { phone: string; countryIso: string; UUID: string } | null; // phone is already masked
+  levels: AdminTeamLevel[];
+  genData: AdminTeamGeneration[]; // the members of each level
+}
+
+/** One user as the Users page and its drawer show it (mapped from AdminUser). */
+export interface UserRow {
+  id: string; // the API's numeric id, as text
+  uuid: string;
+  name: string;
+  email: string;
+  level: string; // shown as sent, e.g. "Level3"
+  vip: number; // the number in the level ("Level3" -> 3, otherwise 0); used by the VIP filter
+  balance: number; // "balance" from the API, shown in the Balance column
+  activeBalance: number; // "Active strategy" wallet
+  flexBalance: number; // "Flexible" wallet
+  teamSize: number;
+  directInvites: number;
+  activeMembers: number;
+  inactiveMembers: number;
+  teamDeposits: number;
+  commissionEarned: number;
+  kycStatus: KycStatus;
+  status: 'active' | 'frozen';
+  joined: string;
+  invitedBy: { phone: string; countryIso: string; uuid: string } | null;
+  levels: TeamLevel[];
+}
+
+/** One row of adminAvengers {screen: "getKycReview"} (the response's `data` array). */
+export interface KycReviewRow {
+  id: number;
+  userId: string; // sent back with the decision; not shown
   name: string;
   phone: string;
   country: string;
-  doc: string; // document type, e.g. "ID card"
+  document: string; // e.g. "Aadhaar"
+  number: string; // masked document number
+  submitted: string; // ISO date-time
+}
+
+/** One KYC request as the KYC review page shows it (mapped from KycReviewRow). */
+export interface KycItem {
+  id: number;
+  userId: string; // used for the decision call, not displayed
+  name: string;
+  phone: string;
+  country: string;
+  doc: string; // document type, e.g. "Aadhaar"
   num: string; // document number
   submittedAt: string;
 }
@@ -92,12 +142,84 @@ export interface Tx {
   createdAt: string;
 }
 
+/** One deposit of GET {journeyApiUrl}/adminGetDeposits (the response's data.deposits array). */
+export interface AdminDeposit {
+  userId: string;
+  amount: number;
+  status: string; // "pending" or "paid"
+  countryCode: string;
+  phone: string;
+  transactionId: string;
+  transactionAccount: { id: number; name: string; accountId: string }; // accountId = network, e.g. "TRON", "BSC"
+  track_id: string;
+  depositAddress: string;
+  time: string; // as the server sends it, e.g. "2026-12-05 06:50 AM"
+}
+
+/** The `data` of GET {journeyApiUrl}/adminGetDeposits. */
+export interface AdminDepositsData {
+  deposits: AdminDeposit[];
+}
+
+/** One withdrawal of adminAvengers {screen: "Withdrawals"} (the response's `data` array). */
+export interface AdminWithdrawal {
+  userId: string;
+  amount: number;
+  charge: number; // gas fee
+  total: number; // amount the user receives
+  countryCode: string;
+  phone: string;
+  withdrawAddress: string;
+  withdrawId: string;
+  status: string; // "pending"
+}
+
+/** One withdrawal row as the Withdrawals page shows it (mapped from AdminWithdrawal). */
+export interface WithdrawalRow {
+  id: string; // withdrawId
+  userId: string; // shown in the UUID column
+  phone: string; // shown: dial code and masked number
+  rawPhone: string; // digits only, used by the search box
+  network: string; // "USDT TRC20"
+  address: string;
+  amount: number;
+  charge: number;
+  total: number;
+  status: string; // "Pending", "Paid" or "Rejected"
+}
+
+/** One deposit row as the Deposits page shows it (mapped from AdminDeposit). */
+export interface DepositRow {
+  id: string; // transactionId
+  txId: string;
+  userId: string; // shown in the UUID column
+  phone: string; // shown: dial code and masked number, e.g. "+91 868****261"
+  rawPhone: string; // digits only, used by the search box
+  network: string; // e.g. "USDT TRC20"
+  address: string;
+  amount: number;
+  status: string; // "Pending" or "Credited"
+  time: string;
+}
+
 /** A home or popup banner (GET /api/content). */
 export interface Banner {
   id: string;
   title: string;
   subtitle: string;
   isLive: boolean;
+  kind: 'home' | 'popup'; // sent back when the banner is saved
+  sortOrder: number; // sent back when the banner is saved
+}
+
+/** One banner of adminAvengers {screen: "getAdminBanners"} (the response's `data` array). */
+export interface AdminBanner {
+  id: string;
+  kind: 'home' | 'popup';
+  title: string;
+  subtitle: string;
+  is_live: boolean;
+  sort_order: number;
 }
 
 /** The scrolling announcement text on the user app's home screen. */
@@ -113,23 +235,27 @@ export interface ContentData {
   announcement: Announcement;
 }
 
-/** GET /api/settings */
-export interface Settings {
-  feePercent: number;
-  trialAmount: number;
-  minDeposit: number;
-  minWithdrawal: number;
-  maintenance: { enabled: boolean; hours: number; startedAt: string | null };
-  telegram: { official: string; support: string; community: string };
+/** One settings row of GET {journeyApiUrl}/getAdminData (the response's data[0]). The save call sends the same fields back. */
+export interface AdminSettings {
+  isUnderMaintainance: boolean; // maintenance mode
+  telegramLinkOne: string; // official channel
+  telegramLinkTwo: string; // customer support
+  telegramLinkThree: string; // community group
+  minimumDeposit: string;
+  minimumWithdrawal: string;
+  maintenanceDuration: number; // hours
 }
 
-/** GET /api/dashboard/kpis: the numbers on the dashboard cards. */
-export interface Kpis {
+/** POST /api/adminAvengers with {screen: "Dashboard"}: the `data` object, i.e. the numbers on the dashboard cards. */
+export interface DashboardData {
   totalUsers: number;
-  activeToday: number;
+  thisWeekUsers: number;
   userBalances: number;
   depositsCredited: number;
-  pendingWithdrawals: { count: number; amount: number };
-  feeRevenue: number;
-  feePercent: number;
+  pendingWithdrawals: number;
+  pendingWithdrawalsAmount: number;
+  platformFeeRevenue: number;
+  platformFeePercentage: number;
+  activeTodayUsers: number;
+  activeTodayComparison: string; // e.g. "0.0% vs yesterday"
 }

@@ -1,11 +1,12 @@
 // Admin "Settings" page: deposit/withdrawal minimums, maintenance mode (with a duration) and Telegram links.
-// Loads GET /api/settings. "Save settings" sends PUT /api/settings; the maintenance switch and each
-// Telegram "Save" button save straight away with their own requests.
+// Loads GET {journeyApiUrl}/getAdminData. Every Save (Save settings, or a Telegram row's Save) sends the whole
+// settings object to POST {journeyApiUrl}/adminUpdate as {updates: {...}}. The maintenance switch only changes the
+// page until a Save click.
 import { LoaderComponent } from '../components/loader.component';
 import { Component, inject, signal } from '@angular/core';
 import { ApiService, errorMessage } from '../core/api.service';
 import { UiStore } from '../core/ui.store';
-import { Settings } from '../core/models';
+import { AdminSettings } from '../core/models';
 import { ToggleComponent } from '../components/toggle.component';
 
 // Quick-pick buttons for the maintenance duration.
@@ -24,7 +25,7 @@ const MS_PER_HOUR = 3_600_000;
     <!-- Error / loading states -->
     @if (error(); as errorText) { <div class="empty">{{ errorText }}</div> }
     @if (!data() && !error()) { <app-loader label="Loading settings…" /> }
-    @if (data(); as settings) {
+    @if (data()) {
       <!-- Platform card: minimums and maintenance mode -->
       <div class="card-pad">
         <div class="title">Platform</div>
@@ -41,11 +42,11 @@ const MS_PER_HOUR = 3_600_000;
 
         <div class="setting-row top">
           <div class="grow"><div class="setting-title">Maintenance mode</div><div class="hint">Blocks new orders and deposits in the app</div></div>
-          <app-toggle [on]="settings.maintenance.enabled" [large]="true" onColor="#EA3943" (changed)="toggleMaintenance()" />
+          <app-toggle [on]="maintenanceOn" [large]="true" onColor="#EA3943" (changed)="maintenanceOn = !maintenanceOn" />
         </div>
 
         <!-- Maintenance duration (only while maintenance mode is on) -->
-        @if (settings.maintenance.enabled) {
+        @if (maintenanceOn) {
           <div class="maint-box">
             <div class="setting-row">
               <div class="grow"><div class="setting-title">Duration (hours)</div><div class="hint">The app shows this countdown on the maintenance page</div></div>
@@ -60,7 +61,7 @@ const MS_PER_HOUR = 3_600_000;
                 <button class="chip sm" [class.on]="String(presetHours) === hours" (click)="hours = String(presetHours)">{{ presetHours }} h</button>
               }
             </div>
-            <div class="until">{{ untilText(settings) }}</div>
+            <div class="until">{{ untilText() }}</div>
           </div>
         }
       </div>
@@ -78,7 +79,7 @@ const MS_PER_HOUR = 3_600_000;
         }
       </div>
 
-      <!-- Saves the minimums and the maintenance duration -->
+      <!-- Saves everything on this page -->
       <button class="btn xl white" style="align-self:flex-start" (click)="save()">Save settings</button>
     }
   `,
@@ -95,10 +96,11 @@ export class SettingsComponent {
     { key: 'community', label: 'Community group' },
   ];
 
-  data = signal<Settings | null>(null); // the saved settings; null until loaded
+  data = signal<AdminSettings | null>(null); // the saved settings; null until loaded
   error = signal<string | null>(null);
 
   // Values being edited in the form (as typed). They are sent to the backend only on Save.
+  maintenanceOn = false;
   minDeposit = '';
   minWithdrawal = '';
   hours = '2'; // maintenance duration being edited, as typed
@@ -110,13 +112,19 @@ export class SettingsComponent {
 
   // Loads the saved settings and copies them into the form fields.
   reload(): void {
-    this.api.get<Settings>('/settings').subscribe({
-      next: (settings) => {
+    this.api.adminGet<AdminSettings[]>('/getAdminData').subscribe({
+      next: (rows) => {
+        const settings = rows[0];
+        if (!settings) {
+          this.error.set('No settings found');
+          return;
+        }
         this.data.set(settings);
-        this.minDeposit = String(settings.minDeposit);
-        this.minWithdrawal = String(settings.minWithdrawal);
-        this.hours = String(settings.maintenance.hours);
-        this.links = { ...settings.telegram };
+        this.maintenanceOn = settings.isUnderMaintainance;
+        this.minDeposit = String(settings.minimumDeposit);
+        this.minWithdrawal = String(settings.minimumWithdrawal);
+        this.hours = String(settings.maintenanceDuration);
+        this.links = { official: settings.telegramLinkOne, support: settings.telegramLinkTwo, community: settings.telegramLinkThree };
       },
       error: (error) => this.error.set(errorMessage(error)),
     });
@@ -140,13 +148,11 @@ export class SettingsComponent {
     this.hours = String(clamped);
   }
 
-  // The line under the duration, e.g. "App returns automatically at Nov 20, 09:00 PM".
-  untilText(settings: Settings): string {
+  // The line under the duration, e.g. "App returns automatically at Nov 20, 09:00 PM" (counted from now).
+  untilText(): string {
     const hours = this.hoursAsNumber();
     if (!hours) return 'Set at least 1 hour';
-    // Counted from when maintenance was switched on (or from now, if it has no start time yet).
-    const startedAt = settings.maintenance.startedAt ? new Date(settings.maintenance.startedAt).getTime() : Date.now();
-    const endsAt = new Date(startedAt + hours * MS_PER_HOUR).toLocaleString('en-US', {
+    const endsAt = new Date(Date.now() + hours * MS_PER_HOUR).toLocaleString('en-US', {
       month: 'short',
       day: 'numeric',
       hour: '2-digit',
@@ -155,42 +161,30 @@ export class SettingsComponent {
     return `App returns automatically at ${endsAt}`;
   }
 
-  // "Save settings": sends the minimums and the maintenance duration.
+  // "Save settings": sends the whole settings object.
   save(): void {
-    this.api.put('/settings', {
-      minDeposit: Number(this.minDeposit),
-      minWithdrawal: Number(this.minWithdrawal),
-      maintenanceHours: this.hoursAsNumber(),
-    }).subscribe({
-      next: () => {
-        this.ui.toast('Settings saved');
-        this.reload();
-      },
-      error: (error) => this.ui.toast(errorMessage(error)),
-    });
+    this.saveSettings('Settings saved');
   }
 
-  // The maintenance switch: turns maintenance mode on or off immediately.
-  toggleMaintenance(): void {
-    const settings = this.data();
-    if (!settings) return;
-    const wasEnabled = settings.maintenance.enabled;
-    this.api.post('/settings/maintenance', { enabled: !wasEnabled }).subscribe({
-      next: () => {
-        const message = wasEnabled ? 'Maintenance mode off' : `Maintenance mode on for ${this.hoursAsNumber()} h`;
-        this.ui.toast(message);
-        this.reload();
-      },
-      error: (error) => this.ui.toast(errorMessage(error)),
-    });
-  }
-
-  // A Telegram row's Save button: saves that one link.
+  // A Telegram row's Save button: also sends the whole settings object, with that link as typed.
   saveLink(key: string, label: string): void {
-    const link = (this.links[key] ?? '').trim();
-    this.api.put(`/settings/telegram/${key}`, { value: link }).subscribe({
+    this.saveSettings(`${label} link saved`);
+  }
+
+  // Sends every field of the settings page to adminUpdate, in the same shape the settings API returns.
+  private saveSettings(message: string): void {
+    const updates = {
+      isUnderMaintainance: this.maintenanceOn,
+      telegramLinkOne: (this.links['official'] ?? '').trim(),
+      telegramLinkTwo: (this.links['support'] ?? '').trim(),
+      telegramLinkThree: (this.links['community'] ?? '').trim(),
+      minimumDeposit: this.minDeposit.trim(),
+      minimumWithdrawal: this.minWithdrawal.trim(),
+      maintenanceDuration: this.hoursAsNumber(),
+    };
+    this.api.adminPost('/adminUpdate', { updates }).subscribe({
       next: () => {
-        this.ui.toast(`${label} link saved`);
+        this.ui.toast(message);
         this.reload();
       },
       error: (error) => this.ui.toast(errorMessage(error)),

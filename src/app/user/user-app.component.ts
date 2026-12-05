@@ -12,17 +12,17 @@
 // Map of this file (top to bottom):
 //   1. Sizes and timers             – the numbers at the top (phone width, coin size, refresh times)
 //   2. Fields                       – the variables this component keeps
-//   3. Admin login hand-over        – tryAdminLogin()
-//   4. Backend calls and helpers    – content, account, register/login, deposits, withdrawals, transfers, KYC,
-//                                     password; plus the ticker, banner and popup helpers the template uses
-//   5. Screen rendering             – vm, uShow()/uSync(), Angular lifecycle hooks, placeResultCoin(), fit(), bindRefs()
+//   3. Backend calls and routing    – register/login (an admin role opens the dashboard, a user role continues),
+//                                     deposits, withdrawals, transfers, KYC, password; ticker, banner and popup helpers
+//   4. Screen rendering             – vm, uShow()/uSync(), Angular lifecycle hooks, placeResultCoin(), fit(), bindRefs()
 import { AfterViewChecked, AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnDestroy, ViewEncapsulation, inject } from '@angular/core';
-import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AdminAuthService } from '../core/admin-auth.service';
 import { UserAppLogic } from './user-logic';
 import { UMorphDirective } from './user-morph.directive';
-import { userApi, UserApiError, formatBillDate, toScreenBill, toScreenUser } from './user-api';
+import { ProgressBarComponent, LoaderComponent } from '../components/loader.component';
+import { LoadingService } from '../core/loading';
+import { userApi, journeyApi, AssetsHistory, DepositOption, HistoryTransaction, JourneySession, KycRecord, PayinStatus, StrategyInfo, StrategyOrder, SubscriptionInfo, TeamInfo, TeamUser, connectLoadingIndicator, formatBillDate, toScreenBill, toScreenUser, toScreenUserFromSession } from './user-api';
 
 // The prototype screens are designed 402px wide. On phones (≤ 600px) the screen is zoomed to the phone's width;
 // on wider screens it is shown as a centred 402px column at normal size.
@@ -41,16 +41,61 @@ const COIN_MIN_SCALE = 0.4;               // never shrink the coin below this
 const COIN_VERTICAL_MARGIN = 24;          // total space kept around the coin when sizing it
 const COIN_TOP_MARGIN = 8;                // minimum gap between the coin and the top of the screen
 
-// How often the app asks the server for the latest content, and for a deposit's status while it waits.
-const CONTENT_REFRESH_MS = 60 * 1000;
+// How often the app asks for a deposit's status while it waits.
 const DEPOSIT_POLL_MS = 5 * 1000;
-// The deposit networks in the order the screen lists them (same order as DEPOSIT_OPTIONS on the server).
-const DEPOSIT_OPTION_IDS = ['USDT-TRC20', 'USDT-BEP20', 'USDC-BEP20', 'ETH-BEP20'];
+
+// The four networks the deposit screen can show, in the screen's order (coin-chain labels).
+const DEPOSIT_NETWORK_IDS = ['USDT-TRC20', 'USDT-BEP20', 'USDC-BEP20', 'ETH-BEP20'];
+// The plan names by index (same names as the prototype's VL()).
+const PLAN_NAMES = ['BI Core', 'BI Prime', 'BI Elite', 'BI Apex', 'BI Ace'];
+const DAY_MS = 24 * 60 * 60 * 1000;
+// The KYC status the screens use, from the API's kycStatus: pending shows "under review", approved or verified shows
+// "verified", and anything else (none, rejected, empty) lets the user fill in the form.
+const kycStatusOf = (status: string): 'none' | 'pending' | 'verified' => {
+  const value = status.toLowerCase();
+  if (value === 'pending') return 'pending';
+  if (value === 'approved' || value === 'verified') return 'verified';
+  return 'none';
+};
+// The status shown under a billing row, in the prototype's words: a finished status ("paid", "approved", "completed")
+// shows the row's done word ("Completed" for withdrawals, "Credited" for deposits), "pending" and "rejected" show as they
+// are. When the API sends no status, the row shows the fallback.
+const BILL_PENDING_WORDS: Record<string, string> = { pending: 'Pending', rejected: 'Rejected' };
+const DONE_STATUSES = ['paid', 'approved', 'completed', 'credited'];
+const billStatusOf = (status: string | null, fallback: string, doneWord = 'Completed'): string => {
+  if (!status) return fallback;
+  const key = status.toLowerCase();
+  if (DONE_STATUSES.includes(key)) return doneWord;
+  return BILL_PENDING_WORDS[key] ?? status;
+};
+// The yield rate applied to a strategy order, in percent, per level sent to the activateGame API.
+const YIELD_RATE_BY_LEVEL: Record<string, number> = { free: 0, Level1: 1.6, Level2: 1.8, Level3: 2, Level4: 2.25 };
+// The platform fee per level, in percent of the order's income. Total income = income + platform fee.
+const FEE_RATE_BY_LEVEL: Record<string, number> = { free: 0, Level1: 0.5, Level2: 1, Level3: 1, Level4: 1 };
+// The order amount per level (USDT). It is static for each level, not the account balance.
+const ORDER_AMOUNT_BY_LEVEL: Record<string, number> = { Level1: 70, Level2: 210, Level3: 480, Level4: 1100 };
+
+// The API's currectLevel as a plan index: "free" is 0 (no paid level yet); "Level1" to "Level4" are B1 to B4 (indexes 1 to 4).
+const levelIndexOf = (currentLevel: string): number => {
+  const digits = String(currentLevel || '').match(/\d+/);
+  return digits ? Math.min(4, Number(digits[0])) : 0;
+};
+
+// How long a deposit address stays valid in the QR popup (the prototype's 30 minutes; the API sends no expiry).
+const DEPOSIT_ADDRESS_MS = 30 * 60 * 1000;
+
+// The airdrop popup's four slides: the prototype's text, used only when the API gives no popup text for that slide.
+const PROTOTYPE_POPUP_SLIDES = [
+  { title: '100,000 USDT giveback', sub: 'Complete KYC and make one deposit to share the pool.' },
+  { title: 'Up to 3.2% daily yield', sub: 'Unlock QS-2 servers with 60-minute faster cycles.' },
+  { title: 'Invite friends, earn 10%', sub: 'Get commission on every level-1 deposit your partners make.' },
+  { title: 'One order. Daily profit.', sub: 'Create your strategy order every 24 hours from Strategy.' },
+];
 
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [UMorphDirective],
+  imports: [UMorphDirective, ProgressBarComponent, LoaderComponent],
   templateUrl: './user-app.html',
   styleUrl: './user-app.css',
   encapsulation: ViewEncapsulation.None, // the generated CSS is written for the whole page, like the prototype
@@ -61,6 +106,8 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   private changeDetector = inject(ChangeDetectorRef);
   private router = inject(Router);
   private adminAuth = inject(AdminAuthService);
+  // The same loading counter the admin uses: the top bar and the spinner read it (see the template wrapper in convert.js).
+  readonly loading = inject(LoadingService);
 
   // ---- 2. Fields ----
   // Cache for the view model (vm): it is rebuilt only when the state version changes.
@@ -73,53 +120,70 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   resCoinY: number | undefined;
   resCoinScale: number | undefined;
 
-  // Latest answer from GET /api/app/content: banners, announcement, support links, limits and maintenance.
+  // The home screen data from the avengers API (see loadHome): banner and popup texts.
   apiContent: any = null;
+  // The deposit networks and minimum from the deposits API; set each time a Deposit button opens the sheet.
+  depositOptions: DepositOption[] | null = null;
   private depositTimer: ReturnType<typeof setInterval> | undefined;  // checks a waiting deposit every few seconds
-  private contentTimer: ReturnType<typeof setInterval> | undefined;  // reloads the content every minute
+  private placingOrder = false; // true while an Order now call is running (a second tap is ignored)
+  // True once the profile has been read; the KYC screen then uses the KYC data from it instead of calling the API again.
+  private profileLoaded = false;
+  // The recent orders from the last strategy load. Order logs ("View all") reuses them instead of calling the API again.
+  private strategyOrdersCache: StrategyOrder[] | null = null;
+  // The history data from the last Assets load. Billing history ("View all") reuses it instead of calling the API again.
+  private historyCache: AssetsHistory | null = null;
 
   // Runs once when Angular creates the component.
   constructor() {
     // "?mode=login" (e.g. after being redirected from /admin) skips the splash and opens the login form.
     const opensOnLogin = inject(ActivatedRoute).snapshot.queryParamMap.get('mode') === 'login';
     super({ startScreen: opensOnLogin ? 'login' : 'splash', accent: 'Blue', motion: true, maintenance: false });
+    // Every journey and legacy API call now counts on this loader (shown by the top bar and the spinner).
+    connectLoadingIndicator(this.loading);
   }
 
-  // ---- 3. Admin login hand-over ----
+  // ---- 3. Backend calls and routing after login (they use userApi / journeyApi from user-api.ts) ----
 
-  // Runs when an email login is not a user account: the server checks whether it is the admin login.
-  // Yes → go to /admin. No → show the user's own error message.
-  tryAdminLogin(email: string, password: string, userLoginError: string): void {
-    this.adminAuth.login(email, password).subscribe({
-      next: () => this.router.navigateByUrl('/admin'),
-      error: (error: unknown) => {
-        const isLockedOut = error instanceof HttpErrorResponse && error.status === 429; // too many attempts
-        const serverMessage = error instanceof HttpErrorResponse ? error.error?.message : null;
-        this.toast(isLockedOut && serverMessage ? serverMessage : userLoginError);
-      },
-    });
-  }
-
-  // ---- 4. Backend calls (they use userApi from user-api.ts) ----
-
-  // Runs once the screens exist: loads the public content and restores a saved login.
+  // Runs once the screens exist: restores a saved sign-in and loads its home data.
   private connectToBackend(): void {
-    this.loadPublicContent();
-    this.contentTimer = setInterval(() => this.loadPublicContent(), CONTENT_REFRESH_MS);
-    if (userApi.hasSession()) {
-      this.refreshAccount()
-        .then(() => this.go('home'))
-        .catch(() => userApi.clearSession()); // the saved login is no longer valid
+    // A sign-in saved in sessionStorage brings the user straight back to the home screen.
+    const session = journeyApi.savedSession();
+    if (session?.role === 'admin') {
+      this.router.navigateByUrl('/admin');
+    } else if (session) {
+      this.setState({ user: toScreenUserFromSession(session) });
+      this.loadHome()
+        .then(() => super.go('home'))
+        .catch((error) => this.toast(error.message));
     }
   }
 
-  loadPublicContent(): void {
-    userApi.content()
-      .then((content) => {
-        this.apiContent = content;
-        this.setState({ apiMaintenanceOn: content.maintenance.on, maintEnd: content.maintenance.until ?? undefined });
-      })
-      .catch(() => undefined); // keep the last content if the server can't be reached
+  // Loads the home screen from the avengers API: the balances, the referral link and the banner and popup texts.
+  // Figures the API does not give yet are shown as 0 (not the prototype's demo numbers), and the old demo bills are cleared.
+  loadHome(): Promise<void> {
+    return journeyApi.loadHomeScreen().then((home) => {
+      this.apiContent = {
+        announcement: null, // no ticker text from the API yet: the prototype's lines are shown
+        popupBanners: home.popupBanners,
+        homeBanners: home.homeBanners,
+      };
+      this.setState((state: any) => ({
+        wallet: {
+          ...state.wallet,
+          active: home.activeBalance,          // "Active strategy balance" = totalDeposits
+          today: home.todayCommission,         // "USDT today" = userTodaysCommission
+          flexible: 0,
+          cumulative: 0,
+        },
+        bills: [],
+        user: {
+          ...state.user,
+          email: home.email || state.user?.email,
+          code: home.referralCode,             // refferalCode
+          referralLink: home.referralLink,     // refferalLink: the refer-a-friend popup copies this
+        },
+      }));
+    });
   }
 
   // Loads profile, wallets, bills and KYC status from the server into the screens' state.
@@ -136,18 +200,24 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     }));
   }
 
-  // Register or login succeeded: load the account and open the home screen with the airdrop popup.
+  // Register or login succeeded: call the avengers home API first, then open the home screen with the airdrop popup.
   afterSignIn(): void {
-    this.refreshAccount()
+    const session = journeyApi.savedSession();
+    if (!session) return this.toast('Please log in again');
+    this.setState((state: any) => ({
+      user: toScreenUserFromSession(session),
+      login: { ...state.login, pwd: '' },
+    }));
+    this.loadHome()
       .then(() => {
-        this.setState((state: any) => ({ popupOpen: true, login: { ...state.login, pwd: '' } }));
-        this.go('home');
+        this.setState({ popupOpen: true });
+        super.go('home');
       })
       .catch((error) => this.toast(error.message));
   }
 
   registerAccount(form: any, inviteCode: string): void {
-    userApi.register({
+    journeyApi.register({
       countryIso: form.iso, phone: form.phone, email: String(form.email).trim(),
       password: form.pwd, fundPassword: form.fund,
       inviteCode: inviteCode || '',
@@ -167,23 +237,31 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   }
 
   // Login form: a phone login sends phone + country; an email login sends the email.
-  // An email that is not a user account (401) is also offered to the admin login (tryAdminLogin).
   loginAccount(form: any): void {
     const isEmail = form.by === 'email';
     const email = String(form.email || '').trim();
     const password = String(form.pwd || '');
-    const details = isEmail ? { email } : { phone: String(form.phone || ''), countryIso: form.iso };
-    userApi.login({ ...details, password })
-      .then(() => this.afterSignIn())
-      .catch((error) => {
-        const isWrongDetails = error instanceof UserApiError && error.status === 401;
-        if (isEmail && isWrongDetails) this.tryAdminLogin(email, password, error.message);
-        else this.toast(error.message);
-      });
+    const credentials = isEmail
+      ? { email, password }
+      : { phone: String(form.phone || '').replace(/\D/g, ''), countryIso: form.iso, password };
+    journeyApi.login(credentials)
+      .then((session) => this.openAfterLogin(session))
+      .catch((error) => this.toast(error.message));
+  }
+
+  // The login response's role decides the destination: "admin" opens the admin dashboard,
+  // anything else continues in the normal user journey.
+  private openAfterLogin(session: JourneySession): void {
+    if (session.role === 'admin') {
+      this.adminAuth.startSessionWithToken(session.token, session.expiresAt);
+      this.router.navigateByUrl('/admin');
+      return;
+    }
+    this.afterSignIn();
   }
 
   signOut(): void {
-    userApi.logout().catch(() => undefined);
+    journeyApi.signOut();
     this.stopDepositWatch();
     this.setState({
       user: null, popupOpen: false, tx: null, bills: [], authMode: 'login',
@@ -196,7 +274,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   savePassword(form: any): void {
     if (!form.next) return this.toast('Enter a new password');
     if (form.next !== form.confirm) return this.toast('New passwords do not match');
-    userApi.changePassword(form.cur, form.next)
+    journeyApi.changePassword(form.cur, form.next, form.confirm)
       .then(() => {
         this.setState({ sheet: null, pwdForm: { cur: '', next: '', confirm: '' } });
         this.toast('Login password updated');
@@ -204,23 +282,461 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       .catch((error) => this.toast(error.message));
   }
 
-  // Deposit: ask the server for an address (valid for 30 minutes), then show the QR screen.
+  // Every Deposit button in the journey opens the deposit sheet (the generated code calls sheet('deposit')).
+  // The networks and the minimum come from the deposits API, so the API is called first and the sheet opens after it.
+  override sheet(name: string, ctx?: any): void {
+    if (name === 'withdraw') return this.openWithdrawSheet(ctx);
+    if (name !== 'deposit') return super.sheet(name, ctx);
+    journeyApi.loadDepositOptions()
+      .then((options) => {
+        const known = options.filter((option) => DEPOSIT_NETWORK_IDS.includes(option.optionId));
+        if (!known.length) return this.toast('No deposit networks are available');
+        this.depositOptions = known;
+        super.sheet(name, ctx);
+      })
+      .catch((error) => this.toast(error.message));
+  }
+
+  // Opening the Subscription screen (bottom menu or its buttons) loads the plan data from the game avengers API first.
+  // The current level sets which plans are owned; the amount and invitations feed the plan conditions.
+  // The Strategy screen (the "markets" tab) needs the same plan data plus the strategy data, so it loads both first.
+  override go(screen: string, extra?: any): void {
+    // Home (the bottom Home tab, the Done button and the back arrow) reloads the home data from the avengers API first.
+    if (screen === 'home') {
+      this.loadHome()
+        .then(() => super.go('home', extra))
+        .catch((error) => this.toast(error.message));
+      return;
+    }
+    // Profile (the avatar at the top of Home): the phone, country and UUID, and today's and cumulative earnings come from the
+    // profile API. The earnings figures are the same ones the Home and Assets screens show, so they are updated here too.
+    if (screen === 'profile') {
+      journeyApi.loadProfileInfo()
+        .then((info) => {
+          this.setState((state: any) => ({
+            user: { ...state.user, iso: info.countryIso || state.user?.iso, phone: info.phone || state.user?.phone, uuid: info.userId },
+            wallet: { ...state.wallet, today: info.todayEarnings, cumulative: info.cumulativeIncome },
+            kyc: this.kycFromProfile(state.kyc, info.kyc),
+          }));
+          this.profileLoaded = true;
+          super.go('profile', extra);
+        })
+        .catch((error) => this.toast(error.message));
+      return;
+    }
+    // KYC: the form is shown only when the profile's kycStatus is not pending or verified, so the status is read on open.
+    if (screen === 'kyc') {
+      // The profile was already read on this visit (the Profile screen's KYC row), so its KYC data is used as it is.
+      if (this.profileLoaded) return super.go('kyc', extra);
+      journeyApi.loadProfileInfo()
+        .then((info) => {
+          this.setState((state: any) => ({ kyc: this.kycFromProfile(state.kyc, info.kyc) }));
+          super.go('kyc', extra);
+        })
+        .catch((error) => this.toast(error.message));
+      return;
+    }
+    // Partners: the team statistics, the six generations and the team list come from the teams API.
+    if (screen === 'team') {
+      journeyApi.loadTeamInfo()
+        .then((info) => {
+          this.setState({ teamView: this.teamViewOf(info) });
+          super.go('team', extra);
+        })
+        .catch((error) => this.toast(error.message));
+      return;
+    }
+    // Assets: the balances, the income calendar and composition, today's mix and the billing rows come from the history API.
+    if (screen === 'assets') {
+      journeyApi.loadAssetsHistory()
+        .then((history) => {
+          this.historyCache = history;
+          this.applyAssetsHistory(history);
+          super.go('assets', extra);
+        })
+        .catch((error) => this.toast(error.message));
+      return;
+    }
+    // Billing history ("View all" on Assets) reuses the history data the Assets screen loaded.
+    if (screen === 'txhistory') {
+      const openBilling = (history: AssetsHistory) => {
+        this.setState({ bills: this.billRows(history) });
+        super.go('txhistory', extra);
+      };
+      if (this.historyCache) return openBilling(this.historyCache);
+      journeyApi.loadAssetsHistory()
+        .then((history) => {
+          this.historyCache = history;
+          openBilling(history);
+        })
+        .catch((error) => this.toast(error.message));
+      return;
+    }
+    // Order logs ("View all" on Strategy, and the Assets menu) list every strategy order, so the strategy data is loaded first.
+    if (screen === 'bills') {
+      const showOrderLogs = (orders: StrategyOrder[]) => {
+        // Order logs lists only the signed-in user's orders (Recent orders on Strategy still shows every row).
+        const me = String(journeyApi.savedSession()?.userId ?? '');
+        this.setState({ orders: orders.filter((order) => order.senderUserId === me).map((order) => this.orderLog(order)) });
+        super.go('bills', extra);
+      };
+      if (this.strategyOrdersCache) return showOrderLogs(this.strategyOrdersCache); // already loaded by the Strategy screen
+      journeyApi.loadStrategyInfo()
+        .then((strategy) => {
+          this.strategyOrdersCache = strategy.recentOrders;
+          showOrderLogs(strategy.recentOrders);
+        })
+        .catch((error) => this.toast(error.message));
+      return;
+    }
+    if (screen === 'plans') {
+      journeyApi.loadSubscriptionInfo()
+        .then((info) => {
+          this.applySubscriptionInfo(info);
+          super.go('plans', extra);
+        })
+        .catch((error) => this.toast(error.message));
+      return;
+    }
+    if (screen === 'markets') {
+      Promise.all([journeyApi.loadSubscriptionInfo(), journeyApi.loadStrategyInfo()])
+        .then(([info, strategy]) => {
+          this.applySubscriptionInfo(info);
+          this.applyStrategyInfo(strategy, info.freeTrialAvailable);
+          super.go('markets', extra);
+        })
+        .catch((error) => this.toast(error.message));
+      return;
+    }
+    super.go(screen, extra);
+  }
+
+  // Keeps the Subscription data from the game API: the owned plans follow the current level.
+  private applySubscriptionInfo(info: SubscriptionInfo): void {
+    const level = levelIndexOf(info.currentLevel);
+    this.setState({
+      gameInfo: info,
+      owned: Array.from({ length: level + 1 }, (_, index) => index), // the free trial (0) and every level up to the current one
+    });
+  }
+
+  // Keeps the Strategy data from the strategy API: the active balance, today's profit, the order cycle of each plan and
+  // the recent orders. A level's 24-hour order cycle starts at its activation time; the free trial is only shown as used or not.
+  private applyStrategyInfo(info: StrategyInfo, freeTrialAvailable: boolean): void {
+    // Strategy profit counts only the signed-in user's orders; Recent orders shows every row the API returns.
+    const me = String(journeyApi.savedSession()?.userId ?? '');
+    const today = new Date().toDateString();
+    const profitToday = info.recentOrders
+      .filter((order) => order.senderUserId === me)
+      .filter((order) => new Date(order.timestamp).toDateString() === today)
+      .reduce((sum, order) => sum + order.amount, 0);
+    this.strategyOrdersCache = info.recentOrders; // Order logs reads this, so it is not requested again
+    const orderAt: Record<number, number> = {}; // plan index → time of its last order (the screen's 24-hour rule reads this)
+    if (!freeTrialAvailable) orderAt[0] = Date.now(); // the free trial's order is used; its exact time is not shown
+    for (let level = 1; level <= 4; level++) {
+      const activatedAt = info.levelActivationTimes['Level' + level];
+      if (activatedAt) orderAt[level] = activatedAt;
+    }
+    this.setState((state: any) => ({
+      taskToday: profitToday,
+      orderAt,
+      wallet: { ...state.wallet, active: info.deposits },
+      strategyOrders: info.recentOrders.slice(0, 4).map((order) => this.strategyRow(order)), // Recent orders: the top 4
+    }));
+  }
+
+  // One row of "Recent orders": a level order shows its plan and server; a free-level order is an admin bonus.
+  private strategyRow(order: StrategyOrder): { title: string; date: string; amt: string } {
+    const date = new Date(order.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const amt = '+' + this.fmt(order.amount) + ' USDT';
+    if (order.userLevel === 'free') {
+      return { title: 'Admin bonus' + (order.description ? ' · ' + order.description : ''), date, amt };
+    }
+    const plan = PLAN_NAMES[levelIndexOf(order.userLevel)];
+    const server = order.server ? order.server.split('-').pop() : null; // "SS-1-Server2" shows as "Server2"
+    return { title: 'Strategy order · ' + plan + (server ? ' · ' + server : ''), date, amt };
+  }
+
+  // The Partners screen's data: the statistics, the generations, and the team list rows. The list is only shown for the
+  // generation the API sent it for; the other generations use their statistics only.
+  private teamViewOf(info: TeamInfo): any {
+    return {
+      todayMembers: info.todayMembers,
+      todayDepositors: info.todayDepositors,
+      personalCommission: info.personalCommission,
+      totalDeposits: info.totalDeposits,
+      gens: info.gens,
+      members: info.users.map((users) => users.map((user) => this.teamMemberRow(user))), // per generation
+    };
+  }
+
+  // One row of the team list: the phone masked like the prototype, the registration date, the member's plan (from userLevel),
+  // the deposit and the team count.
+  private teamMemberRow(user: TeamUser): any {
+    const plan = levelIndexOf(user.userLevel || '');
+    const vip = plan > 0;
+    const digits = user.phone.replace(/\D/g, '');
+    const at = new Date(user.registeredAt);
+    const pad = (value: number) => String(value).padStart(2, '0');
+    return {
+      phone: digits.length > 6 ? digits.slice(0, 3) + '****' + digits.slice(-3) : digits,
+      date: at.getFullYear() + '-' + pad(at.getMonth() + 1) + '-' + pad(at.getDate()),
+      level: vip ? PLAN_NAMES[plan] : 'Ordinary User',
+      lvlBg: vip ? 'rgba(var(--acc-rgb,107,114,128),.2)' : '#1B1C1F',
+      lvlColor: vip ? 'var(--acc-l,#A3A9B3)' : 'rgba(255,255,255,.75)',
+      dep: this.fmt(user.depositAmount) + ' USDT',
+      team: String(user.teamCount),
+    };
+  }
+
+  // Keeps the Assets data: the balances, the income calendar of this month, the composition for the Week, Month and All
+  // periods, today's mix of income, and the billing rows.
+  private applyAssetsHistory(history: AssetsHistory): void {
+    const me = String(journeyApi.savedSession()?.userId ?? '');
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const weekStart = todayStart - 6 * DAY_MS;
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+    const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 1).getTime();
+    const rewards = history.transactions.filter((row) => row.type === 'reward');
+    const inRange = (from: number, to: number) => rewards.filter((row) => row.timestamp >= from && row.timestamp < to);
+    // Strategy income is your own orders, admin rewards are the admin's, and anything else is team commission.
+    const totalsOf = (rows: HistoryTransaction[]) => {
+      const totals = [0, 0, 0]; // strategy, team, admin
+      for (const row of rows) {
+        const index = row.adminReward ? 2 : row.senderUserId === me ? 0 : 1;
+        totals[index] += row.amount;
+      }
+      return totals.map((value) => Math.round(value * 100) / 100);
+    };
+    const todayTotals = totalsOf(rewards.filter((row) => new Date(row.timestamp).toDateString() === now.toDateString()));
+    const amounts: Record<number, number> = {}; // day of this month → the rewards added that day
+    for (const row of inRange(monthStart, monthEnd)) {
+      const day = new Date(row.timestamp).getDate();
+      amounts[day] = (amounts[day] || 0) + row.amount;
+    }
+    this.setState((state: any) => ({
+      wallet: {
+        ...state.wallet,
+        active: history.activeStrategy,
+        flexible: history.flexibleWallet,
+        today: history.todaysEarnings,
+        cumulative: history.cumulativeEarnings,
+      },
+      calDay: now.getDate(),
+      bills: this.billRows(history),
+      assetsView: {
+        calendar: {
+          label: now.toLocaleDateString('en-US', { month: 'short' }),
+          title: now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), // the header, e.g. "December 2026"
+          lead: new Date(now.getFullYear(), now.getMonth(), 1).getDay(), // blank cells before day 1 (Sunday first)
+          days: new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(),
+          today: now.getDate(),
+          amounts,
+        },
+        compSums: {
+          Week: totalsOf(inRange(weekStart, Infinity)),
+          Month: totalsOf(inRange(monthStart, monthEnd)),
+          All: totalsOf(rewards),
+        },
+        today: { strategy: todayTotals[0], team: todayTotals[1], admin: todayTotals[2] },
+      },
+    }));
+  }
+
+  // Billing history rows, newest first as the API sends them. Deposits and withdrawals show their amounts; rewards are
+  // admin rewards, your own strategy income, or team commission. All commission from one partner generation is summed
+  // into a single "Gen N partner commission" row, placed where that generation's newest commission is.
+  private billRows(history: AssetsHistory): any[] {
+    const me = String(journeyApi.savedSession()?.userId ?? '');
+    const rows: any[] = [];
+    const generationRows = new Map<number, any>();
+    const seenTransfers = new Set<string>(); // a transfer can be listed twice (once per user); it is shown once
+    for (const row of history.transactions) {
+      const date = formatBillDate(new Date(row.timestamp).toISOString());
+      if (row.type === 'conversion') {
+        rows.push({ type: 'Transfer', title: 'Flexible → Deposit wallet', date, amt: row.amount, status: billStatusOf(row.status, 'Completed') });
+        continue;
+      }
+      if (row.type === 'transfer') {
+        if (row.transactionId) {
+          if (seenTransfers.has(row.transactionId)) continue;
+          seenTransfers.add(row.transactionId);
+        }
+        if (row.senderUserId === me) {
+          rows.push({ type: 'Transfer', title: 'Transfer to UUID ' + row.receiverUserId, date, amt: -row.amount, status: billStatusOf(row.status, 'Completed') });
+        } else {
+          rows.push({ type: 'Transfer', title: 'Received from UUID ' + row.senderUserId, date, amt: row.amount, status: billStatusOf(row.status, 'Completed') });
+        }
+        continue;
+      }
+      if (row.type === 'deposit') {
+        const network = (row.transactionAccount?.name || 'USDT') + ' ' + (row.transactionAccount?.accountId === 'TRON' ? 'TRC20' : 'BEP20');
+        rows.push({ type: 'Recharge', title: 'Deposit · ' + network, date, amt: row.amount, status: billStatusOf(row.status, 'Credited', 'Credited') });
+        continue;
+      }
+      if (row.type === 'withdraw') {
+        rows.push({ type: 'Withdrawal', title: 'Withdrawal', date, amt: -row.amount, status: billStatusOf(row.status, 'Completed') });
+        continue;
+      }
+      if (row.adminReward) {
+        rows.push({ type: 'Admin rewards', title: row.description || 'Admin reward', date, amt: row.amount, status: billStatusOf(row.status, 'Completed') });
+        continue;
+      }
+      if (row.senderUserId === me) {
+        rows.push({ type: 'Strategy Income', title: 'Daily strategy earnings', date, amt: row.amount, status: billStatusOf(row.status, 'Completed') });
+        continue;
+      }
+      const generation = history.genOf[row.senderUserId ?? ''];
+      if (!generation) {
+        rows.push({ type: 'Team commission', title: row.description || 'Team commission', date, amt: row.amount, status: billStatusOf(row.status, 'Completed') });
+        continue;
+      }
+      const existing = generationRows.get(generation);
+      if (existing) {
+        existing.amt = Math.round((existing.amt + row.amount) * 100) / 100;
+      } else {
+        // The generation row adds several commissions together, so it shows the done status.
+        const summed = { type: 'Team commission', title: 'Gen ' + generation + ' partner commission', date, amt: row.amount, status: 'Completed' };
+        generationRows.set(generation, summed);
+        rows.push(summed);
+      }
+    }
+    return rows;
+  }
+
+  // One strategy order as an "Order logs" card. The order amount is the level's static amount. The API gives the income
+  // only, so the platform fee comes from the level (fee = income × the level's fee %) and total income = income + fee.
+  // An admin bonus has no level amount or yield rate, so its amount is 0.
+  private orderLog(order: StrategyOrder): any {
+    const isBonus = order.userLevel === 'free';
+    const feeRate = FEE_RATE_BY_LEVEL[order.userLevel] ?? 0;
+    const yieldRate = YIELD_RATE_BY_LEVEL[order.userLevel] ?? 0;
+    const amount = ORDER_AMOUNT_BY_LEVEL[order.userLevel] ?? 0;
+    const income = order.amount;
+    const fee = +((income * feeRate) / 100).toFixed(4);
+    const total = +(income + fee).toFixed(4);
+    const at = new Date(order.timestamp);
+    const stamp = at.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' | '
+      + at.toLocaleTimeString('en-US', { hour12: false });
+    return {
+      id: '',
+      vip: isBonus ? 'Admin bonus' : PLAN_NAMES[levelIndexOf(order.userLevel)],
+      server: isBonus ? (order.description || 'Admin bonus') : (order.server || ''),
+      amount,
+      rate: yieldRate,
+      lev: 0,
+      start: stamp,
+      end: stamp,
+      total,
+      fee,
+      income,
+    };
+  }
+
+  // Claims the free trial (plan 0, sent as "free") or buys a level (sent as "Level1" to "Level4"). Then the game data is
+  // reloaded, so the plan statuses and buttons follow the server.
+  override purchasePlan(planIndex: number): void {
+    const level = planIndex === 0 ? 'free' : 'Level' + planIndex;
+    this.setState({ sheet: null }); // the confirmation closes at once; the server's message shows when the call succeeds
+    journeyApi.purchaseNow(level)
+      .then(() => {
+        this.toast(PLAN_NAMES[planIndex] + ' activated'); // the prototype's success message; an error shows the API's message instead
+        return journeyApi.loadSubscriptionInfo().then((info) => this.applySubscriptionInfo(info));
+      })
+      .catch((error) => this.toast(error.message));
+  }
+
+  // Order now (Strategy → Create → pick a server → Order now). The level and the server ("GS-0-Server2") go to the
+  // activateGame API. On success the level is locked from its activation time, and the "Profit booked" page shows:
+  // Total income = TotalIncome, profit = userIncome, platform fee = TotalIncome − profit, order ID = orderId.
+  // The wallet is not changed locally; the Strategy data is reloaded from the server afterwards.
+  override placeOrder(order: any, task: any): void {
+    if (this.placingOrder) return;
+    if (!task?.server) return this.toast('Select a server first');
+    const level = order.p.trial ? 'free' : 'Level' + order.i;
+    const serverName = String(task.server).split(' · ')[1];   // "Server2"
+    const server = task.group + '-' + serverName;              // "GS-0-Server2"
+    this.placingOrder = true;
+    journeyApi.activateGame(level, server)
+      .then((result) => {
+        this.placingOrder = false;
+        const lockedFrom = order.p.trial ? Date.now() : (result.levelActivatedAt[level] ?? Date.now());
+        const profit = result.userIncome;
+        const fee = Math.round((result.totalIncome - profit) * 10000) / 10000;
+        this.setState((state: any) => ({
+          sheet: null,
+          orderAt: { ...(state.orderAt || {}), [order.i]: lockedFrom },
+          task: {
+            ...state.task, phase: 'done', lvl: order.i,
+            result: {
+              name: PLAN_NAMES[order.i], group: task.group, server: serverName, ping: task.ping, cycle: task.cycle,
+              amount: ORDER_AMOUNT_BY_LEVEL[level] ?? 0, total: result.totalIncome, fee, rate: YIELD_RATE_BY_LEVEL[level] ?? 0,
+              profit, id: result.orderId,
+            },
+          },
+        }));
+        return Promise.all([journeyApi.loadSubscriptionInfo(), journeyApi.loadStrategyInfo()])
+          .then(([info, strategy]) => {
+            this.applySubscriptionInfo(info);
+            this.applyStrategyInfo(strategy, info.freeTrialAvailable);
+          });
+      })
+      .catch((error) => {
+        this.placingOrder = false;
+        this.toast(error.message);
+      });
+  }
+
+  // Every Withdraw button opens the withdraw sheet. The available balance and the saved address come from the
+  // withdrawal avengers API. The address is prefilled only while the field is empty, so a typed address is kept.
+  private openWithdrawSheet(ctx?: any): void {
+    journeyApi.loadWithdrawalInfo()
+      .then((info) => {
+        this.setState((state: any) => ({
+          withdrawBalance: info.balance,
+          withdrawMinimum: info.minimum,
+          wd: { ...state.wd, addr: state.wd.addr || info.address },
+        }));
+        super.sheet('withdraw', ctx);
+      })
+      .catch((error) => this.toast(error.message));
+  }
+
+  // The deposit tabs: only the networks the API returns, in the screen's order, each with the API's minimum.
+  // The prototype's colour, icon and quick amounts are kept, because the API does not send them.
+  override depositNetworks(prototypeNetworks: any[]): any[] {
+    if (!this.depositOptions) return prototypeNetworks;
+    const options = this.depositOptions;
+    return prototypeNetworks.flatMap((style) => {
+      const option = options.find((item) => item.optionId === `${style.coin}-${style.chain}`);
+      return option ? [{ ...style, optionId: option.optionId, min: option.minimum, account: option.account }] : [];
+    });
+  }
+
+  // Continue on the deposit sheet: the amount must reach the minimum; then the deposit address is requested.
   continueDeposit(DP: any, NET: any, isAmountEnough: boolean): void {
     if (!isAmountEnough) {
       const amount = parseFloat(DP.amt) || 0;
       return this.toast(amount ? 'Minimum deposit is ' + NET.min + ' ' + NET.coin : 'Enter a deposit amount');
     }
-    this.startDeposit(DEPOSIT_OPTION_IDS[DP.net], parseFloat(DP.amt) || 0);
+    if (!NET.account) return this.toast('Deposit options are still loading');
+    this.startDeposit(NET, parseFloat(DP.amt) || 0);
   }
 
-  startDeposit(optionId: string, amount: number): void {
-    userApi.createDeposit(optionId, amount)
+  // Asks the confirm API for the address and QR code of this network and amount, then shows them in the QR popup.
+  // The API gives no expiry, so the address is treated as valid for DEPOSIT_ADDRESS_MS (the prototype's 30 minutes).
+  startDeposit(network: any, amount: number): void {
+    journeyApi.confirmDeposit(amount, network.account)
       .then((deposit) => {
         this.setState((state: any) => ({
           sheet: null,
           dep: {
-            ...state.dep, qr: true, exp: deposit.expiresAt,
-            live: { option: optionId, amount, trackId: deposit.trackId, addr: deposit.address },
+            ...state.dep, qr: true, exp: Date.now() + DEPOSIT_ADDRESS_MS,
+            live: {
+              network, amount, trackId: deposit.trackId, addr: deposit.address, qrImage: deposit.qrCode,
+              memo: deposit.memo, apiNetwork: deposit.network,
+            },
           },
         }));
       })
@@ -231,35 +747,53 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   confirmDepositPayment(DP: any, NET: any, msLeft: number): void {
     const live = DP.live;
     if (!live) return;
-    if (msLeft <= 0) return this.startDeposit(live.option, live.amount); // the address expired: make a new one
+    if (msLeft <= 0) return this.startDeposit(live.network, live.amount); // the address expired: make a new one
     this.setState((state: any) => ({
       dep: { ...state.dep, qr: false, amt: '' },
       sheet: null,
       tx: {
         kind: 'dep', state: 'pending', amt: live.amount, net: NET.coin + ' ' + NET.chain, coin: NET.coin,
-        addr: live.addr, id: live.trackId, time: formatBillDate(new Date().toISOString()),
+        addr: live.addr, id: live.trackId, trackId: live.trackId, time: formatBillDate(new Date().toISOString()),
       },
     }));
     this.watchDeposit(live.trackId);
   }
 
+  // Checks the payment now (with the loader), then every few seconds (silently) until it is confirmed or expires.
   private watchDeposit(trackId: string): void {
     this.stopDepositWatch();
-    this.depositTimer = setInterval(() => {
-      userApi.depositStatus(trackId).then((deposit) => {
-        if (deposit.status === 'Credited') {
-          this.stopDepositWatch();
-          this.setState((state: any) => (state.tx && state.tx.id === trackId
-            ? { tx: { ...state.tx, state: 'done', hash: deposit.txHash || 'Confirmed on the network' } }
-            : {}));
-          this.refreshAccount().catch(() => undefined);
-        } else if (deposit.status === 'Expired') {
-          this.stopDepositWatch();
-          this.setState({ tx: null });
-          this.toast('No payment was received before the address expired');
+    const check = (showLoader: boolean) => journeyApi.payinStatus(trackId, showLoader)
+      .then((payin) => this.applyPayinStatus(trackId, payin))
+      .catch((error) => { if (showLoader) this.toast(error.message); });
+    check(true);
+    this.depositTimer = setInterval(() => check(false), DEPOSIT_POLL_MS);
+  }
+
+  // Shows the right screen for the payment check: pending (the order id is shown), confirmed (the transaction
+  // details are shown), or expired. A payment is confirmed when "txs" has a transaction with status "confirmed".
+  private applyPayinStatus(trackId: string, payin: PayinStatus): void {
+    const isThisDeposit = (state: any) => !!state.tx && state.tx.trackId === trackId;
+    if (payin.confirmedPayment) {
+      const paid = payin.confirmedPayment;
+      this.stopDepositWatch();
+      this.setState((state: any) => (isThisDeposit(state)
+        ? {
+          tx: {
+            ...state.tx, state: 'done', id: payin.orderId || state.tx.id, amt: paid.amount,
+            hash: paid.txHash || 'Confirmed on the network', time: formatBillDate(new Date(paid.date * 1000).toISOString()),
+          },
         }
-      }).catch(() => undefined);
-    }, DEPOSIT_POLL_MS);
+        : {}));
+      this.loadHome().catch(() => undefined); // the active balance now includes this deposit
+    } else if (payin.status === 'expired') {
+      this.stopDepositWatch();
+      this.setState((state: any) => (isThisDeposit(state) ? { tx: null } : {}));
+      this.toast('No payment was received before the address expired');
+    } else if (payin.orderId) {
+      this.setState((state: any) => (isThisDeposit(state) && state.tx.id !== payin.orderId
+        ? { tx: { ...state.tx, id: payin.orderId } }
+        : {}));
+    }
   }
 
   private stopDepositWatch(): void {
@@ -267,39 +801,60 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     this.depositTimer = undefined;
   }
 
-  // Withdrawal: the server holds the amount and takes the 6% fee. The network is chosen from the address format.
+  // Withdraw: the amount, the fund password (as passcode) and the wallet address go to the withdraw API.
+  // Its response fills the review screen (request ID, address, remaining balance). The network is chosen from the address format.
   requestWithdrawal(form: any): void {
     const amount = parseFloat(form.amt) || 0;
     const address = String(form.addr || '').trim();
     if (!address) return this.toast('Enter a valid TRC20 address');
     if (amount <= 0) return this.toast('Enter an amount');
+    const minimum = Number((this.state as any).withdrawMinimum) || 0; // from the withdrawal API when the sheet opened
+    if (minimum > 0 && amount < minimum) return this.toast(`Minimum withdrawal is ${minimum} USDT`);
     if (!form.fund) return this.toast('Enter your fund password');
-    const network = address.startsWith('0x') ? 'BEP20' : 'TRC20';
-    userApi.withdraw({ network, address, amount, fundPassword: form.fund })
-      .then((withdrawal) => {
+    const network = address.startsWith('0x') ? 'USDT BEP20' : 'USDT TRC20';
+    journeyApi.submitWithdrawal({ amount, passcode: form.fund, withdrawAddress: address })
+      .then((result) => {
         this.setState((state: any) => ({
           sheet: null,
           wd: { addr: '', amt: '', fund: '' },
-          tx: { kind: 'wd', state: 'review', amt: amount, addr: address, id: withdrawal.requestId, time: formatBillDate(new Date().toISOString()) },
+          withdrawBalance: result.remainingBalance,
+          tx: {
+            kind: 'wd', state: 'review', amt: amount, network, addr: result.withdrawAddress || address, id: result.withdrawId,
+            time: formatBillDate(new Date().toISOString()),
+          },
         }));
-        return this.refreshAccount();
+        return this.loadHome().catch(() => undefined); // the home balances may have changed
       })
       .catch((error) => this.toast(error.message));
   }
 
+  // Transfer sheet: "To another user" sends isTransfer to the 7-digit UUID; "Between wallets" sends isConverted to the
+  // user's own id. The minimums and the balance are checked first, as in the prototype; the server checks the passcode.
+  // On success the server's message is shown and the Assets data is reloaded so the balances and the list follow.
   sendTransfer(form: any): void {
     const amount = parseFloat(form.amt) || 0;
-    if (amount <= 0) return this.toast('Enter an amount');
+    const toWallet = form.mode === 'wallet';
+    const me = String(journeyApi.savedSession()?.userId ?? '');
+    if (!toWallet && String(form.to || '').length !== 7) return this.toast('Enter a valid 7-digit UUID');
+    if (!toWallet && String(form.to) === me) return this.toast('You cannot transfer to your own account');
+    const minimum = toWallet ? 10 : 70;
+    if (amount < minimum) return this.toast('Minimum transfer amount is ' + minimum + ' USDT');
+    if (amount > this.state.wallet.flexible) return this.toast('Insufficient balance');
     if (!form.fund) return this.toast('Enter your fund password');
-    const request = form.mode === 'wallet'
-      ? { mode: 'wallet' as const, amount, fundPassword: form.fund }
-      : { mode: 'user' as const, recipientUuid: form.to, amount, fundPassword: form.fund };
-    userApi.transfer(request)
-      .then(() => {
+    journeyApi.convertEarnings({
+      type: toWallet ? 'isConverted' : 'isTransfer',
+      amount,
+      receiverUserId: toWallet ? me : String(form.to),
+      passcode: form.fund,
+    })
+      .then((result) => {
         this.setState((state: any) => ({ sheet: null, transfer: { ...state.transfer, amt: '', to: '', fund: '' } }));
-        return this.refreshAccount();
+        this.toast('Transfer successful'); // the prototype's success text
+        return journeyApi.loadAssetsHistory().then((history) => {
+          this.historyCache = history;
+          this.applyAssetsHistory(history);
+        });
       })
-      .then(() => this.toast('Transfer successful'))
       .catch((error) => this.toast(error.message));
   }
 
@@ -310,13 +865,36 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     reader.readAsDataURL(file);
   }
 
-  submitKyc(form: any): void {
-    userApi.submitKyc({
-      nationality: form.iso, fullName: String(form.name || '').trim(), idType: form.type,
-      idNumber: String(form.number || '').trim(), frontImage: form.front, backImage: form.back,
+  // The KYC state from the profile's kycData. A submitted KYC (pending or verified) shows its details on the status screen;
+  // "Not Submited" (or any other status) keeps the form, so the user uploads the documents.
+  private kycFromProfile(kyc: any, record: KycRecord): any {
+    const status = kycStatusOf(record.status);
+    if (status === 'none') return { ...kyc, status, nationality: '', name: '', type: kyc.type, number: '' };
+    return {
+      ...kyc,
+      status,
+      nationality: record.nationality,
+      name: record.name,
+      type: record.certificateType,
+      number: record.certificateNumber,
+    };
+  }
+
+  // Sends the KYC form (POST /submitKycRequest). The photos were only needed on this screen: they are not sent and are
+  // cleared after submitting. The screen then shows the status as under review.
+  submitKyc(form: any, country: any): void {
+    journeyApi.submitKycRequest({
+      nationality: String(country?.name || ''),
+      name: String(form.name || '').trim(),
+      certificateType: String(form.type || ''),
+      certificateNumber: String(form.number || '').trim(),
     })
-      .then(() => this.refreshAccount())
-      .then(() => this.toast('Submitted for review'))
+      .then(() => {
+        this.setState((state: any) => ({
+          kyc: { ...state.kyc, status: 'pending', front: null, back: null, nationality: String(country?.name || '') },
+        }));
+        this.toast('Submitted for review');
+      })
       .catch((error) => this.toast(error.message));
   }
 
@@ -334,9 +912,17 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       : slide));
   }
 
-  // The airdrop popup shows the admin's first popup banner; the popup only opens when there is one.
+  // The airdrop popup only opens when the API gives at least one popup text.
   hasPopupBanner(): boolean {
     return (this.apiContent?.popupBanners?.length || 0) > 0;
+  }
+
+  // The four popup slides: the API's popup texts, or the prototype's text for a slide the API does not fill.
+  popupSlides(): { title: string; sub: string }[] {
+    return PROTOTYPE_POPUP_SLIDES.map((fallback, index) => {
+      const banner = this.apiContent?.popupBanners?.[index];
+      return banner ? { title: banner.title, sub: banner.subtitle } : fallback;
+    });
   }
 
   popupContent(fallback: any): any {
@@ -345,7 +931,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     return { ...fallback, tag: 'Announcement', title: banner.title, sub: banner.subtitle, body: banner.subtitle };
   }
 
-  // ---- 5. Screen rendering ----
+  // ---- 4. Screen rendering ----
 
   // The view model the template reads (vm.something). Rebuilt only when the state has changed.
   get vm(): any {
@@ -398,7 +984,6 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   ngOnDestroy(): void {
     window.removeEventListener('resize', this.fitScreen);
     this.stopDepositWatch();
-    if (this.contentTimer !== undefined) clearInterval(this.contentTimer);
     this.componentWillUnmount();
   }
 

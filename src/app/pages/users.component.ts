@@ -1,16 +1,64 @@
 // Admin "Users" page: a table of all users with a VIP-level filter and the global search box.
-// Data comes from GET /api/users. "View" (or the team count) opens UserDrawerComponent for that user.
+// Data: POST {journeyApiUrl}/adminAvengers {screen: "Users"}, loaded once. The VIP chips and the search box
+// filter the loaded rows (no new request). "View" (or the team count) opens UserDrawerComponent for that user.
 import { LoaderComponent } from '../components/loader.component';
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { NgStyle } from '@angular/common';
 import { ApiService, errorMessage } from '../core/api.service';
 import { UiStore } from '../core/ui.store';
-import { UserRow } from '../core/models';
-import { KYC_LABEL, KYC_TAG, dateOnly, fmt, initials, tagStyle } from '../core/format';
+import { AdminTeamMember, AdminUser, KycStatus, TeamMember, UserRow } from '../core/models';
+import { KYC_LABEL, KYC_TAG, dateOnly, fmt, initials, maskPhone, tagStyle } from '../core/format';
 import { UserDrawerComponent } from '../components/user-drawer.component';
 
 // Which tab the user drawer opens on.
 type Tab = 'profile' | 'team';
+
+// The API's KYC words -> the page's KYC status. Anything else (e.g. "not_submitted") counts as not started.
+const KYC_FROM_API: Record<string, KycStatus> = { approved: 'verified', pending: 'pending' };
+
+// The VIP number of a level: "Level3" -> 3; "N/A" and "free" (no number) -> 0.
+const vipOf = (level: string): number => Number(/(\d+)/.exec(level)?.[1] ?? 0);
+
+// One API team member -> the member the drawer shows (the phone is masked as in the rest of the admin).
+const toTeamMember = (member: AdminTeamMember): TeamMember => ({
+  uuid: member.UUID,
+  phone: maskPhone(member.Phone.replace(/\D/g, '')),
+  vip: member.VIP,
+  deposited: member.Deposited,
+  joined: member.Joined,
+  active: member.Status,
+});
+
+// One API user -> the row the page shows.
+const toUserRow = (user: AdminUser): UserRow => ({
+  id: String(user.id),
+  uuid: user.UUID,
+  name: user.user,
+  email: user.email,
+  level: user.level,
+  vip: vipOf(user.level),
+  balance: user.balance,
+  activeBalance: user.activeStrategy,
+  flexBalance: user.flexibleWallet,
+  teamSize: user.team,
+  directInvites: user.directInvites,
+  activeMembers: user.activeMembers,
+  inactiveMembers: user.inactiveMembers,
+  teamDeposits: user.teamDeposits,
+  commissionEarned: user.commissionEarned,
+  kycStatus: KYC_FROM_API[user.kyc] ?? 'none',
+  status: user.status ? 'active' : 'frozen',
+  joined: user.joined,
+  invitedBy: user.invitedBy ? { phone: user.invitedBy.phone, countryIso: user.invitedBy.countryIso, uuid: user.invitedBy.UUID } : null,
+  // Each level's totals, plus the members of that level from genData (matched by level name).
+  levels: user.levels.map((level) => ({
+    level: level.level,
+    members: level.members,
+    deposits: level.deposits,
+    commission: level.commission,
+    memberList: (user.genData.find((generation) => generation.level === level.level)?.users ?? []).map(toTeamMember),
+  })),
+});
 
 @Component({
   selector: 'app-users',
@@ -43,12 +91,12 @@ type Tab = 'profile' | 'team';
               <div class="row gap12 minw0">
                 <div class="avatar">{{ initials(user.name) }}</div>
                 <div class="minw0">
-                  <div class="strong">{{ user.phone }}</div>
-                  <div class="sub">{{ user.name }}</div>
+                  <div class="strong">{{ user.name }}</div>
+                  <div class="sub">{{ user.email }}</div>
                 </div>
               </div>
-              <div><span class="tag" [ngStyle]="tagStyle('blue')">VIP {{ user.vip }}</span></div>
-              <div class="strong tnum">{{ fmt(user.activeBalance) }} USDT</div>
+              <div><span class="tag" [ngStyle]="tagStyle('blue')">{{ user.level }}</span></div>
+              <div class="strong tnum">{{ fmt(user.balance) }} USDT</div>
               <div><button class="team-link" (click)="openedUser.set({ id: user.id, tab: 'team' })">{{ user.teamSize }}</button></div>
               <div><span class="tag" [ngStyle]="tagStyle(KYC_TAG[user.kycStatus])">{{ KYC_LABEL[user.kycStatus] }}</span></div>
               <div>
@@ -64,9 +112,11 @@ type Tab = 'profile' | 'team';
       </div>
     }
 
-    <!-- Side drawer with one user's profile, wallets and team -->
+    <!-- Side drawer with one user's profile, wallets and team (the user as it is in the latest list) -->
     @if (openedUser(); as opened) {
-      <app-user-drawer [userId]="opened.id" [initialTab]="opened.tab" (closed)="openedUser.set(null)" (changed)="reload()" />
+      @if (userById(opened.id); as user) {
+        <app-user-drawer [user]="user" [initialTab]="opened.tab" (closed)="openedUser.set(null)" (changed)="reload()" />
+      }
     }
   `,
 })
@@ -87,29 +137,40 @@ export class UsersComponent {
   readonly KYC_LABEL = KYC_LABEL;
 
   vip = signal('All'); // selected VIP filter chip
-  rows = signal<UserRow[] | null>(null); // null until the first load finishes
+  users = signal<UserRow[] | null>(null); // every user from the API; null until the first load finishes
   error = signal<string | null>(null);
   openedUser = signal<{ id: string; tab: Tab } | null>(null); // user shown in the side drawer
 
+  // The table rows: the loaded users filtered by the VIP chip and the global search box (UUID, name or email).
+  rows = computed<UserRow[] | null>(() => {
+    const all = this.users();
+    if (!all) return null;
+    const vip = this.vip();
+    const query = this.ui.searchText().trim().toLowerCase();
+    return all.filter(
+      (user) =>
+        (vip === 'All' || `VIP ${user.vip}` === vip) &&
+        (!query || [user.uuid, user.name, user.email].some((text) => text.toLowerCase().includes(query)))
+    );
+  });
+
   constructor() {
-    // An effect re-runs whenever a signal it reads changes. This one reads the VIP filter and the
-    // global search text, so the list reloads when either changes (and once when the page opens).
-    effect(() => {
-      this.vip();
-      this.ui.searchText();
-      this.reload();
-    });
+    this.reload();
   }
 
-  // Fetches the user list for the current filter and search. Also called after the drawer changes a user.
+  // Loads every user from POST {journeyApiUrl}/adminAvengers {screen: "Users"}. Also called after the drawer changes a user.
   reload(): void {
-    const query = { vip: this.vip(), q: this.ui.searchText().trim() };
-    this.api.get<UserRow[]>('/users', query).subscribe({
+    this.api.adminAvengers<AdminUser[]>('Users').subscribe({
       next: (users) => {
-        this.rows.set(users);
+        this.users.set(users.map(toUserRow));
         this.error.set(null);
       },
       error: (error) => this.error.set(errorMessage(error)),
     });
+  }
+
+  // The loaded user with this id (the drawer reads it from here, so it shows the latest values after a reload).
+  userById(id: string): UserRow | null {
+    return this.users()?.find((user) => user.id === id) ?? null;
   }
 }

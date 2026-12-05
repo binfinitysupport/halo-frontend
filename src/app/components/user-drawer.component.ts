@@ -1,41 +1,42 @@
 // Side panel with one user's details, opened from the Users page.
-// Tab "Profile & wallets": account facts, a form to credit/debit a wallet, the last balance changes,
-// and Reset password / Freeze buttons. Tab "Team": the user's team stats, levels and members.
-// Data: GET /api/users/:id and GET /api/users/:id/team. After any change it emits `changed` so the list reloads.
+// The user comes in as `user` (a row of the Users list, POST {journeyApiUrl}/adminAvengers {screen: "Users"}).
+// Tab "Profile & wallets": account facts, a form to credit/debit a wallet, and Reset password / Freeze buttons.
+// Tab "Team": the team stats, who invited the user, and the team levels.
+// After a change it emits `changed` so the Users list reloads (and the drawer gets the new values).
 import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
 import { NgStyle } from '@angular/common';
 import { Observable } from 'rxjs';
 import { ApiService, errorMessage } from '../core/api.service';
 import { UiStore } from '../core/ui.store';
-import { Adjustment, TeamData, UserDetail, UserRow } from '../core/models';
-import { KYC_LABEL, KYC_TAG, dateOnly, fmt, initials, tagStyle } from '../core/format';
-import { LoaderComponent } from './loader.component';
+import { TeamLevel, UserRow } from '../core/models';
+import { KYC_LABEL, KYC_TAG, dateOnly, dialCodeOf, fmt, initials, tagStyle } from '../core/format';
 import { IconComponent } from './icon.component';
 
 type Tab = 'profile' | 'team';
 type WalletKey = 'flexible' | 'active';
 
-// The two wallets a user has: display name and which UserRow field holds its balance.
-const WALLETS: Record<WalletKey, { name: string; field: 'flexBalance' | 'activeBalance' }> = {
-  flexible: { name: 'Flexible wallet', field: 'flexBalance' },
-  active: { name: 'Active strategy wallet', field: 'activeBalance' },
+// The two wallets a user has: display name, which UserRow field holds its balance, and the `screen`
+// that adminTransactionAvengers uses for it (Deposit = Active strategy, Withdraw = Flexible).
+const WALLETS: Record<WalletKey, { name: string; field: 'flexBalance' | 'activeBalance'; screen: 'Deposit' | 'Withdraw' }> = {
+  flexible: { name: 'Flexible wallet', field: 'flexBalance', screen: 'Withdraw' },
+  active: { name: 'Active strategy wallet', field: 'activeBalance', screen: 'Deposit' },
 };
 
 @Component({
   selector: 'app-user-drawer',
   standalone: true,
-  imports: [IconComponent, LoaderComponent, NgStyle],
+  imports: [IconComponent, NgStyle],
   template: `
     <!-- Dark background; clicking it closes the drawer -->
     <div class="overlay" style="z-index:50" (click)="closed.emit()"></div>
     <aside class="sheet">
       <div class="sheet-body">
-        <!-- Header: avatar, phone, UUID, close button -->
+        <!-- Header: avatar, email, UUID, close button -->
         <div class="row gap12">
-          <div class="avatar lg grad">{{ user() ? initials(user()!.name) : '' }}</div>
+          <div class="avatar lg grad">{{ initials(user().name) }}</div>
           <div class="grow">
-            <div class="h-phone">{{ user()?.phone ?? '…' }}</div>
-            <div class="uuid-line">UUID {{ user()?.uuid }}</div>
+            <div class="h-phone">{{ user().email }}</div>
+            <div class="uuid-line">UUID {{ user().uuid }}</div>
           </div>
           <button class="x-btn" (click)="closed.emit()" aria-label="Close">
             <app-icon name="close" [size]="15" [width]="2.4" />
@@ -45,14 +46,11 @@ const WALLETS: Record<WalletKey, { name: string; field: 'flexBalance' | 'activeB
         <!-- Tab buttons -->
         <div class="tabs">
           <button class="tab" [class.on]="tab() === 'profile'" (click)="tab.set('profile')">Profile &amp; wallets</button>
-          <button class="tab" [class.on]="tab() === 'team'" (click)="tab.set('team')">Team ({{ user()?.teamSize ?? 0 }})</button>
+          <button class="tab" [class.on]="tab() === 'team'" (click)="tab.set('team')">Team ({{ user().teamSize }})</button>
         </div>
 
-        <!-- Spinner while the open tab's data is loading -->
-        @if ((tab() === 'profile' && !user()) || (tab() === 'team' && !team())) { <app-loader [compact]="true" /> }
-
         <!-- ===== Team tab ===== -->
-        @if (tab() === 'team' && team(); as teamData) {
+        @if (tab() === 'team') {
           <!-- Team totals -->
           <div class="stat-grid">
             @for (stat of teamStats(); track stat.label) {
@@ -66,59 +64,65 @@ const WALLETS: Record<WalletKey, { name: string; field: 'flexBalance' | 'activeB
           <!-- Who invited this user -->
           <div class="panel">
             <div class="stat-k">Invited by</div>
-            <div class="strong">{{ teamData.upline ? teamData.upline.phone + ' · UUID ' + teamData.upline.uuid : 'None (direct sign-up)' }}</div>
+            <div class="strong">{{ invitedByText() }}</div>
           </div>
 
           <!-- Levels table: click a level to list its members below -->
-          <div class="card inner">
-            <div class="g thead sm" [style.--cols]="TEAM_TABLE_COLUMNS" style="--gap:8px">
-              <div>Level</div><div class="right">Members</div><div class="right">Deposits</div><div class="right">Commission</div>
-            </div>
-            @for (teamLevel of teamData.levels; track teamLevel.name; let i = $index) {
-              <button class="g lvl-row" [style.--cols]="TEAM_TABLE_COLUMNS" style="--gap:8px"
-                      [ngStyle]="{ background: i === selectedLevelIndex() ? 'rgba(10,99,241,.16)' : 'transparent' }"
-                      (click)="selectedLevelIndex.set(i)">
-                <div class="strong">{{ teamLevel.name }}</div>
-                <div class="right">{{ teamLevel.members.length }}</div>
-                <div class="right">{{ fmt(teamLevel.deposits, 0) }}</div>
-                <div class="right green">{{ fmt(teamLevel.commission) }}</div>
-              </button>
-            }
-          </div>
-
-          <div class="between">
-            <div class="strong14">Level {{ selectedLevelIndex() + 1 }} members · {{ teamData.levels[selectedLevelIndex()].rate }}% commission</div>
-            <div class="hint">Tap a level above to switch</div>
-          </div>
-
-          @if (teamData.levels[selectedLevelIndex()].members.length === 0) {
-            <div class="empty-sm">No members at this level.</div>
-          }
-
-          <!-- Members of the selected level -->
-          <div class="card inner">
-            <div style="min-width:480px">
-              <div class="g thead sm" [style.--cols]="MEMBER_TABLE_COLUMNS" style="--gap:8px">
-                <div>UUID</div><div>Phone</div><div>VIP</div><div class="right">Deposited</div><div>Joined</div><div class="right">Status</div>
+          @if (user().levels.length === 0) {
+            <div class="empty-sm">No team levels yet.</div>
+          } @else {
+            <div class="card inner">
+              <div class="g thead sm" [style.--cols]="TEAM_TABLE_COLUMNS" style="--gap:8px">
+                <div>Level</div><div class="right">Members</div><div class="right">Deposits</div><div class="right">Commission</div>
               </div>
-              @for (member of teamData.levels[selectedLevelIndex()].members; track member.uuid) {
-                <div class="g trow sm" [style.--cols]="MEMBER_TABLE_COLUMNS" style="--gap:8px">
-                  <div class="mono" style="font-size:11px;font-weight:700">{{ member.uuid }}</div>
-                  <div class="strong">{{ member.phone }}</div>
-                  <div>VIP {{ member.vip }}</div>
-                  <div class="right strong tnum">{{ fmt(member.deposit, 0) }}</div>
-                  <div class="muted">{{ dateOnly(member.joined) }}</div>
-                  <div class="flex-end">
-                    <span class="tag xs" [ngStyle]="tagStyle(member.active ? 'green' : 'neutral')">{{ member.active ? 'Active' : 'Inactive' }}</span>
-                  </div>
-                </div>
+              @for (teamLevel of user().levels; track teamLevel.level; let i = $index) {
+                <button class="g lvl-row" [style.--cols]="TEAM_TABLE_COLUMNS" style="--gap:8px"
+                        [ngStyle]="{ background: i === selectedLevelIndex() ? 'rgba(10,99,241,.16)' : 'transparent' }"
+                        (click)="selectedLevelIndex.set(i)">
+                  <div class="strong">{{ teamLevel.level }}</div>
+                  <div class="right">{{ teamLevel.members }}</div>
+                  <div class="right">{{ fmt(teamLevel.deposits, 0) }}</div>
+                  <div class="right green">{{ fmt(teamLevel.commission) }}</div>
+                </button>
               }
             </div>
-          </div>
+
+            <!-- Members of the selected level -->
+            @if (selectedLevel(); as level) {
+              <div class="between">
+                <div class="strong14">{{ levelName(level.level) }} members · {{ commissionShareOf(level) }}% commission</div>
+                <div class="hint">Tap a level above to switch</div>
+              </div>
+
+              @if (level.memberList.length === 0) {
+                <div class="empty-sm">No members at this level.</div>
+              }
+
+              <div class="card inner">
+                <div style="min-width:480px">
+                  <div class="g thead sm" [style.--cols]="MEMBER_TABLE_COLUMNS" style="--gap:8px">
+                    <div>UUID</div><div>Phone</div><div>VIP</div><div class="right">Deposited</div><div>Joined</div><div class="right">Status</div>
+                  </div>
+                  @for (member of level.memberList; track member.uuid) {
+                    <div class="g trow sm" [style.--cols]="MEMBER_TABLE_COLUMNS" style="--gap:8px">
+                      <div class="mono" style="font-size:11px;font-weight:700">{{ member.uuid }}</div>
+                      <div class="strong">{{ member.phone }}</div>
+                      <div>{{ member.vip }}</div>
+                      <div class="right strong tnum">{{ fmt(member.deposited, 0) }}</div>
+                      <div class="muted">{{ dateOnly(member.joined) }}</div>
+                      <div class="flex-end">
+                        <span class="tag xs" [ngStyle]="tagStyle(member.active ? 'green' : 'neutral')">{{ member.active ? 'Active' : 'Inactive' }}</span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          }
         }
 
         <!-- ===== Profile & wallets tab ===== -->
-        @if (tab() === 'profile' && user()) {
+        @if (tab() === 'profile') {
           <!-- Account facts -->
           <div class="stat-grid">
             @for (stat of profileStats(); track stat.label) {
@@ -129,7 +133,7 @@ const WALLETS: Record<WalletKey, { name: string; field: 'flexBalance' | 'activeB
             }
           </div>
 
-          <!-- Credit/debit form and the latest balance changes -->
+          <!-- Credit/debit form -->
           <div class="panel lg">
             <div class="strong14">Adjust balance (USDT)</div>
 
@@ -158,22 +162,6 @@ const WALLETS: Record<WalletKey, { name: string; field: 'flexBalance' | 'activeB
               <button class="btn lg outline grow" (click)="adjust('debit')">Debit</button>
               <button class="btn lg approve grow" (click)="adjust('credit')">Credit</button>
             </div>
-
-            @if (detail()?.adjustments?.length) {
-              <div class="log">
-                @for (adjustment of detail()!.adjustments; track $index) {
-                  <div class="log-row">
-                    <div class="grow">
-                      <div class="strong">{{ adjustment.wallet }}</div>
-                      <div class="muted-line">{{ adjustment.note }}</div>
-                    </div>
-                    <div class="strong nowrap" [style.color]="adjustment.amount > 0 ? '#16C784' : '#EA3943'">
-                      {{ adjustment.amount > 0 ? '+' : '−' }}{{ fmt(Math.abs(adjustment.amount)) }} USDT
-                    </div>
-                  </div>
-                }
-              </div>
-            }
           </div>
 
           <!-- Account actions -->
@@ -194,7 +182,7 @@ export class UserDrawerComponent implements OnInit {
   private api = inject(ApiService);
   private ui = inject(UiStore);
 
-  userId = input.required<string>(); // which user to show
+  user = input.required<UserRow>(); // the user to show (from the Users list)
   initialTab = input<Tab>('profile'); // tab to open on
   closed = output<void>(); // the drawer should close
   changed = output<void>(); // something was saved; the Users list should reload
@@ -204,15 +192,24 @@ export class UserDrawerComponent implements OnInit {
   readonly dateOnly = dateOnly;
   readonly initials = initials;
   readonly tagStyle = tagStyle;
-  readonly Math = Math;
-  // CSS grid column widths for the two tables.
+  readonly KYC_TAG = KYC_TAG;
+  readonly KYC_LABEL = KYC_LABEL;
+  // CSS grid column widths for the levels table.
   readonly TEAM_TABLE_COLUMNS = '60px 1fr 1fr 1fr';
   readonly MEMBER_TABLE_COLUMNS = '.9fr 1.3fr .6fr .9fr .8fr .7fr';
 
   tab = signal<Tab>('profile');
-  detail = signal<UserDetail | null>(null); // null until loaded
-  team = signal<TeamData | null>(null); // null until loaded
   selectedLevelIndex = signal(0); // team level whose members are listed
+  selectedLevel = computed(() => this.user().levels[this.selectedLevelIndex()] ?? null);
+
+  // "L1" -> "Level 1", as the prototype writes team levels.
+  levelName = (level: string): string => `Level ${level.replace(/\D/g, '')}`;
+
+  // A level's share of the team commission, in percent: its commission ÷ the commission of all levels (0 when there is none).
+  commissionShareOf = (level: TeamLevel): number => {
+    const total = this.user().levels.reduce((sum, teamLevel) => sum + teamLevel.commission, 0);
+    return total > 0 ? Math.round((level.commission / total) * 10000) / 100 : 0;
+  };
 
   // The adjust-balance form fields.
   wallet = signal<WalletKey>('flexible');
@@ -220,32 +217,34 @@ export class UserDrawerComponent implements OnInit {
   note = signal('');
 
   // Values worked out from the signals above (they update automatically).
-  user = computed<UserRow | null>(() => this.detail()?.user ?? null);
-  frozen = computed(() => this.user()?.status === 'frozen');
+  frozen = computed(() => this.user().status === 'frozen');
   walletName = computed(() => WALLETS[this.wallet()].name);
-  walletBalance = computed(() => {
-    const user = this.user();
-    return user ? user[WALLETS[this.wallet()].field] : 0;
+  walletBalance = computed(() => this.user()[WALLETS[this.wallet()].field]);
+
+  // Who invited the user, e.g. "+91 ***261 · UUID 100001" (the phone is already masked by the API).
+  invitedByText = computed(() => {
+    const inviter = this.user().invitedBy;
+    if (!inviter) return 'None (direct sign-up)';
+    const phone = [dialCodeOf(inviter.countryIso), inviter.phone].filter(Boolean).join(' ');
+    return `${phone} · UUID ${inviter.uuid}`;
   });
 
   // The six boxes at the top of the Team tab.
   teamStats = computed(() => {
-    const team = this.team();
-    if (!team) return [];
+    const user = this.user();
     return [
-      { label: 'Team size', value: String(team.totals.size), color: '#fff' },
-      { label: 'Direct invites (L1)', value: String(team.totals.direct), color: '#fff' },
-      { label: 'Active members', value: String(team.totals.active), color: '#fff' },
-      { label: 'Inactive members', value: String(team.totals.inactive), color: 'rgba(255,255,255,.7)' },
-      { label: 'Team deposits', value: `${fmt(team.totals.deposits, 0)} USDT`, color: '#fff' },
-      { label: 'Commission earned', value: `${fmt(team.totals.commission)} USDT`, color: '#16C784' },
+      { label: 'Team size', value: String(user.teamSize), color: '#fff' },
+      { label: 'Direct invites (L1)', value: String(user.directInvites), color: '#fff' },
+      { label: 'Active members', value: String(user.activeMembers), color: '#fff' },
+      { label: 'Inactive members', value: String(user.inactiveMembers), color: 'rgba(255,255,255,.7)' },
+      { label: 'Team deposits', value: `${fmt(user.teamDeposits, 0)} USDT`, color: '#fff' },
+      { label: 'Commission earned', value: `${fmt(user.commissionEarned)} USDT`, color: '#16C784' },
     ];
   });
 
   // The boxes at the top of the Profile tab.
   profileStats = computed(() => {
     const user = this.user();
-    if (!user) return [];
     return [
       { label: 'Name', value: user.name },
       { label: 'Flexible wallet', value: `${fmt(user.flexBalance)} USDT` },
@@ -257,33 +256,16 @@ export class UserDrawerComponent implements OnInit {
     ];
   });
 
-  readonly KYC_TAG = KYC_TAG;
-
-  // Runs once when the drawer opens: pick the starting tab and load the data.
+  // Runs once when the drawer opens: pick the starting tab.
   ngOnInit(): void {
     this.tab.set(this.initialTab());
-    this.load();
   }
 
-  // Loads the user's details and team (two requests that run at the same time).
-  load(): void {
-    const userId = this.userId();
-    this.api.get<UserDetail>(`/users/${userId}`).subscribe({
-      next: (detail) => this.detail.set(detail),
-      error: (error) => this.ui.toast(errorMessage(error)),
-    });
-    this.api.get<TeamData>(`/users/${userId}/team`).subscribe({
-      next: (team) => this.team.set(team),
-      error: (error) => this.ui.toast(errorMessage(error)),
-    });
-  }
-
-  // Runs an admin action, then shows its message and reloads this user (and the list behind the drawer).
+  // Runs an admin action, then shows its message and tells the Users page to reload.
   private runAction(action: Observable<unknown>, successMessage: string): void {
     action.subscribe({
       next: () => {
         this.ui.toast(successMessage);
-        this.load();
         this.changed.emit();
       },
       error: (error) => this.ui.toast(errorMessage(error)),
@@ -297,13 +279,23 @@ export class UserDrawerComponent implements OnInit {
   }
 
   // Credit or Debit button: adds or removes the amount on the chosen wallet, then clears the form.
+  // Sends POST {journeyApiUrl}/adminTransactionAvengers with the wallet's screen (Deposit or Withdraw) and the action.
   adjust(direction: 'credit' | 'debit'): void {
-    const amount = Number(this.amount());
-    const body = { wallet: this.wallet(), direction, amount, note: this.note() };
+    const amount = this.amount();
+    if (!(Number(amount) > 0)) {
+      this.ui.toast('Enter an amount greater than 0');
+      return;
+    }
     const verb = direction === 'credit' ? 'Credited' : 'Debited';
     this.runAction(
-      this.api.post(`/users/${this.userId()}/adjust`, body),
-      `${verb} ${fmt(amount)} USDT · ${this.walletName()}`
+      this.api.adminPost('/adminTransactionAvengers', {
+        screen: WALLETS[this.wallet()].screen,
+        action: direction === 'credit' ? 'Credit' : 'Debit',
+        email: this.user().email,
+        amount,
+        discription: this.note(),
+      }),
+      `${verb} ${fmt(Number(amount))} USDT · ${this.walletName()}`
     );
     this.amount.set('');
     this.note.set('');
@@ -313,14 +305,14 @@ export class UserDrawerComponent implements OnInit {
   toggleFreeze(): void {
     const nextStatus = this.frozen() ? 'active' : 'frozen';
     this.runAction(
-      this.api.patch(`/users/${this.userId()}`, { status: nextStatus }),
+      this.api.patch(`/users/${this.user().id}`, { status: nextStatus }),
       nextStatus === 'active' ? 'Account unfrozen' : 'Account frozen'
     );
   }
 
   // Reset password button: the backend sends the user a reset link.
   resetPassword(): void {
-    this.api.post<{ sentTo: string }>(`/users/${this.userId()}/reset-password`).subscribe({
+    this.api.post<{ sentTo: string }>(`/users/${this.user().id}/reset-password`).subscribe({
       next: (result) => this.ui.toast(`Password reset link sent to ${result.sentTo}`),
       error: (error) => this.ui.toast(errorMessage(error)),
     });

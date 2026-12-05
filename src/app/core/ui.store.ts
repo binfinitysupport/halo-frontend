@@ -2,8 +2,9 @@
 // which page is open, the text in the global search box, the toast message and the sidebar badge counts.
 // It uses Angular signals, so any template that reads a value updates automatically when it changes.
 import { Injectable, inject, signal } from '@angular/core';
+import { forkJoin } from 'rxjs';
 import { ApiService } from './api.service';
-import { Meta, PageId } from './models';
+import { DashboardData, KycReviewRow, Meta, PageId } from './models';
 
 // Pages whose list is filtered by the global search box.
 const SEARCHABLE_PAGES: PageId[] = ['users', 'deposits', 'withdrawals'];
@@ -28,10 +29,16 @@ export class UiStore {
     this.toastTimer = setTimeout(() => this.message.set(null), TOAST_DURATION_MS);
   }
 
-  /** Reloads the sidebar badge counts (call after approving KYC or withdrawals). */
+  /**
+   * Reloads the sidebar badge counts (call after approving KYC or withdrawals).
+   * kycPending = rows of the KYC review list; withdrawalsPending = the dashboard's pending withdrawal count.
+   */
   refreshMeta(): void {
-    this.api.get<Meta>('/meta').subscribe({
-      next: (meta) => this.meta.set(meta),
+    forkJoin({
+      kyc: this.api.adminAvengers<KycReviewRow[]>('getKycReview'),
+      dashboard: this.api.adminAvengers<DashboardData>('Dashboard'),
+    }).subscribe({
+      next: ({ kyc, dashboard }) => this.meta.set({ kycPending: kyc.length, withdrawalsPending: dashboard.pendingWithdrawals }),
       error: () => undefined, // badges are optional; ignore errors
     });
   }
