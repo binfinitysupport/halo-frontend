@@ -12,6 +12,23 @@ export interface Meta {
   withdrawalsPending: number;
 }
 
+/** One admin balance change of a user (adminBonus[] of the Users response). */
+export interface AdminBonus {
+  id: number;
+  commission: string; // the amount as text, e.g. "10.00"
+  discription: string; // the description the admin typed
+  createdAt: string; // ISO date-time
+  adjustMentWallet: string | null; // "Deposit" (Active strategy), "Withdraw" (Flexible) or null
+}
+
+/** One balance change shown in the user drawer's log (mapped from AdminBonus). */
+export interface Adjustment {
+  wallet: string; // "Active strategy wallet", "Flexible wallet", or "" when the API sends no wallet
+  note: string;
+  amount: number; // positive = credit, negative = debit
+  createdAt: string;
+}
+
 /** One team level of a user, as levels[] of the Users response (counts and totals). */
 export interface AdminTeamLevel {
   level: string; // "L1" … "L6"
@@ -69,7 +86,7 @@ export interface AdminUser {
   kyc: string; // "approved", "pending" or "not_submitted"
   status: boolean; // true = active
   joined: string; // ISO date-time
-  adminBonus: unknown[]; // not shown yet
+  adminBonus: AdminBonus[]; // admin balance changes, shown in the drawer's log
   directInvites: number;
   activeMembers: number;
   inactiveMembers: number;
@@ -102,6 +119,7 @@ export interface UserRow {
   joined: string;
   invitedBy: { phone: string; countryIso: string; uuid: string } | null;
   levels: TeamLevel[];
+  adjustments: Adjustment[]; // newest first
 }
 
 /** One row of adminAvengers {screen: "getKycReview"} (the response's `data` array). */

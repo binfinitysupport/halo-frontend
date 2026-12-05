@@ -162,6 +162,23 @@ const WALLETS: Record<WalletKey, { name: string; field: 'flexBalance' | 'activeB
               <button class="btn lg outline grow" (click)="adjust('debit')">Debit</button>
               <button class="btn lg approve grow" (click)="adjust('credit')">Credit</button>
             </div>
+
+            <!-- Balance changes made by the admin, newest first -->
+            @if (user().adjustments.length) {
+              <div class="log">
+                @for (adjustment of user().adjustments; track $index) {
+                  <div class="log-row">
+                    <div class="grow">
+                      @if (adjustment.wallet) { <div class="strong">{{ adjustment.wallet }}</div> }
+                      <div class="muted-line">{{ adjustment.note }} · {{ dateOnly(adjustment.createdAt) }}</div>
+                    </div>
+                    <div class="strong nowrap" [style.color]="adjustment.amount >= 0 ? '#16C784' : '#EA3943'">
+                      {{ adjustment.amount >= 0 ? '+' : '−' }}{{ fmt(Math.abs(adjustment.amount)) }} USDT
+                    </div>
+                  </div>
+                }
+              </div>
+            }
           </div>
 
           <!-- Account actions -->
@@ -194,6 +211,7 @@ export class UserDrawerComponent implements OnInit {
   readonly tagStyle = tagStyle;
   readonly KYC_TAG = KYC_TAG;
   readonly KYC_LABEL = KYC_LABEL;
+  readonly Math = Math;
   // CSS grid column widths for the levels table.
   readonly TEAM_TABLE_COLUMNS = '60px 1fr 1fr 1fr';
   readonly MEMBER_TABLE_COLUMNS = '.9fr 1.3fr .6fr .9fr .8fr .7fr';

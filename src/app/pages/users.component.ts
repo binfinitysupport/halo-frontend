@@ -6,7 +6,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { NgStyle } from '@angular/common';
 import { ApiService, errorMessage } from '../core/api.service';
 import { UiStore } from '../core/ui.store';
-import { AdminTeamMember, AdminUser, KycStatus, TeamMember, UserRow } from '../core/models';
+import { AdminBonus, AdminTeamMember, AdminUser, Adjustment, KycStatus, TeamMember, UserRow } from '../core/models';
 import { KYC_LABEL, KYC_TAG, dateOnly, fmt, initials, maskPhone, tagStyle } from '../core/format';
 import { UserDrawerComponent } from '../components/user-drawer.component';
 
@@ -18,6 +18,15 @@ const KYC_FROM_API: Record<string, KycStatus> = { approved: 'verified', pending:
 
 // The VIP number of a level: "Level3" -> 3; "N/A" and "free" (no number) -> 0.
 const vipOf = (level: string): number => Number(/(\d+)/.exec(level)?.[1] ?? 0);
+
+// One API admin balance change -> the drawer's log row. Deposit is the Active strategy wallet, Withdraw the Flexible wallet.
+const WALLET_OF_ADJUSTMENT: Record<string, string> = { Deposit: 'Active strategy wallet', Withdraw: 'Flexible wallet' };
+const toAdjustment = (bonus: AdminBonus): Adjustment => ({
+  wallet: (bonus.adjustMentWallet && WALLET_OF_ADJUSTMENT[bonus.adjustMentWallet]) || '',
+  note: bonus.discription,
+  amount: Number(bonus.commission),
+  createdAt: bonus.createdAt,
+});
 
 // One API team member -> the member the drawer shows (the phone is masked as in the rest of the admin).
 const toTeamMember = (member: AdminTeamMember): TeamMember => ({
@@ -50,6 +59,7 @@ const toUserRow = (user: AdminUser): UserRow => ({
   status: user.status ? 'active' : 'frozen',
   joined: user.joined,
   invitedBy: user.invitedBy ? { phone: user.invitedBy.phone, countryIso: user.invitedBy.countryIso, uuid: user.invitedBy.UUID } : null,
+  adjustments: user.adminBonus.map(toAdjustment).sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
   // Each level's totals, plus the members of that level from genData (matched by level name).
   levels: user.levels.map((level) => ({
     level: level.level,
