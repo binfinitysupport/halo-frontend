@@ -4,7 +4,7 @@
 // For `npm run dev`, angular.json swaps this file for environment.development.ts.
 export const environment = {
   production: true,
-  apiUrl: 'https://halo-backend-otqu.onrender.com/api',
+  apiUrl: 'https://halo-backend-prod.onrender.com/api',
   // Journey API address (must end in /api).
   journeyApiUrl: 'https://halo-backend-prod.onrender.com/api',
 };
