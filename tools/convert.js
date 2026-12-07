@@ -271,9 +271,9 @@ patchOnce("scrollToPlan(i) { const el = this.plansRef.current; this.setState({pl
   "scrollToPlan(i) { const el = this.plansRef.current; this._planTarget = i; clearTimeout(this._planTargetTimer); this._planTargetTimer = setTimeout(() => { this._planTarget = null; }, 900); if (i !== this.state.planIdx) this.setState({planIdx: i}); if (el) el.scrollTo({left: i * 312, behavior: 'smooth'}); }");
 patchOnce("onPlansScroll: (e) => { const i = Math.max(0, Math.min(PL.length - 1, Math.round(e.currentTarget.scrollLeft / 312))); if (i !== this.state.planIdx) this.setState({planIdx: i}); },",
   "onPlansScroll: (e) => { const left = e.currentTarget.scrollLeft, i = Math.max(0, Math.min(PL.length - 1, Math.round(left / 312))); if (this._planTarget != null) { if (Math.abs(left - this._planTarget * 312) < 2) this._planTarget = null; return; } if (i !== this.state.planIdx) this.setState({planIdx: i}); },\n      onPlansDrag: () => { this._planTarget = null; },");
-// Profile › Support sheet: the two Telegram tiles open the links from the profile API (telegramLinkTwo for Telegram
-// support, telegramLinkOne for the "Stay updated" Telegram channel; see UserAppComponent.go('profile')). WhatsApp is not set up yet.
-patchOnce("go: () => this.toast('Opening WhatsApp support')}", "go: () => this.toast('WhatsApp support will be available soon')}");
+// Profile › Support sheet: the tiles open the links from the profile API (see UserAppComponent.go('profile')):
+// telegramLinkOne for WhatsApp support, telegramLinkThree for Telegram support, telegramLinkTwo for the "Stay updated" channel.
+patchOnce("go: () => this.toast('Opening WhatsApp support')}", "go: () => this.openLink((s.supportLinks || {}).whatsapp, 'WhatsApp support')}");
 patchOnce("go: () => this.toast('Opening Telegram support')}", "go: () => this.openLink((s.supportLinks || {}).telegram, 'Telegram support')}");
 patchOnce("go: () => this.toast('Opening B-Infinity Telegram channel')}", "go: () => this.openLink((s.supportLinks || {}).channel, 'Telegram channel')}");
 // Points mall: the points are worked out from the user's real team (UserAppComponent.go('points') loads the teams API

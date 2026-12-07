@@ -1478,7 +1478,7 @@ export class UserAppLogic {
             sheetServers: sh === 'servers', sheetSalary: sh === 'salary', sheetSupport: sh === 'support',
             sup: {
                 wa: {
-                    title: 'WhatsApp support', sub: 'Chat one-to-one with an agent', bg: 'linear-gradient(150deg,#2BD46E,#128C4A)', icon: 'M3 21l1.7-5A9 9 0 1 1 8 19.3zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1c-1-.4-2.1-1.5-2.5-2.5l1-1-1-2z', go: () => this.toast('WhatsApp support will be available soon')
+                    title: 'WhatsApp support', sub: 'Chat one-to-one with an agent', bg: 'linear-gradient(150deg,#2BD46E,#128C4A)', icon: 'M3 21l1.7-5A9 9 0 1 1 8 19.3zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1c-1-.4-2.1-1.5-2.5-2.5l1-1-1-2z', go: () => this.openLink((s.supportLinks || {}).whatsapp, 'WhatsApp support')
                 },
                 tg: {
                     title: 'Telegram support', sub: 'Message our support desk', bg: 'linear-gradient(150deg,#4C8DFF,#0A63F1)', icon: 'M22 2L11 13M22 2l-7 20-4-9-9-4z', go: () => this.openLink((s.supportLinks || {}).telegram, 'Telegram support')

@@ -320,7 +320,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
             user: { ...state.user, iso: info.countryIso || state.user?.iso, phone: info.phone || state.user?.phone, uuid: info.userId },
             wallet: { ...state.wallet, today: info.todayEarnings, cumulative: info.cumulativeIncome },
             kyc: this.kycFromProfile(state.kyc, info.kyc),
-            supportLinks: { telegram: info.telegramSupport, channel: info.telegramChannel }, // Profile › Support sheet
+            supportLinks: { whatsapp: info.whatsappSupport, telegram: info.telegramSupport, channel: info.telegramChannel }, // Profile › Support sheet
           }));
           this.profileLoaded = true;
           super.go('profile', extra);
