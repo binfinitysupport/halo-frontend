@@ -69,10 +69,11 @@ export type LoginCredentials =
   | { phone: string; countryIso: string; password: string }
   | { email: string; password: string };
 
-// One banner or popup text, as the avengers API sends it.
+// One banner, popup or announcement text, as the avengers API sends it.
+type BannerKind = 'popup' | 'home' | 'announcement';
 interface AvengersBanner {
   id: string;
-  kind: 'popup' | 'home';
+  kind: BannerKind;
   title: string;
   subtitle: string;
   is_live: boolean;
@@ -98,6 +99,7 @@ export interface HomeScreenData {
   email: string;
   popupBanners: { title: string; subtitle: string }[];
   homeBanners: { title: string; subtitle: string }[];
+  announcements: string[]; // the titles of the live announcements: the running ticker under the home banners
 }
 
 // One network in the "deposits" avengers response: a coin and the account id that names its chain.
@@ -449,7 +451,7 @@ export interface PayinStatus {
 const CHAIN_BY_ACCOUNT_ID: Record<string, string> = { BSC: 'BEP20', TRON: 'TRC20' };
 
 // The live banners of one kind, in the order the API gives them (sort_order).
-const liveBanners = (banners: AvengersBanner[], kind: 'popup' | 'home') =>
+const liveBanners = (banners: AvengersBanner[], kind: BannerKind) =>
   banners
     .filter((banner) => banner.kind === kind && banner.is_live)
     .sort((first, second) => first.sort_order - second.sort_order)
@@ -463,6 +465,7 @@ const toHomeScreenData = (data: AvengersHomeData): HomeScreenData => ({
   email: data.email || '',
   popupBanners: liveBanners(data.banners || [], 'popup'),
   homeBanners: liveBanners(data.banners || [], 'home'),
+  announcements: liveBanners(data.banners || [], 'announcement').map((banner) => banner.title).filter((title) => title.trim()),
 });
 
 // Keeps only the digits of a phone number, e.g. "+91 86885-20268" -> "918688520268".

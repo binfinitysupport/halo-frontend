@@ -73,7 +73,7 @@ const billStatusOf = (status: string | null, fallback: string, doneWord = 'Compl
 const isWelcomeBonus = (row: any): boolean => /welcome/i.test(String(row.description ?? ''));
 // The yield rate applied to a strategy order, in percent, per level sent to the activateGame API.
 const YIELD_RATE_BY_LEVEL: Record<string, number> = { free: 0, Level1: 1.6, Level2: 1.8, Level3: 2, Level4: 2.25 };
-// The platform fee per level, in percent of the order's income. Total income = income + platform fee.
+// The platform fee per level, in percent of the order's total income (net income = total income − platform fee).
 const FEE_RATE_BY_LEVEL: Record<string, number> = { free: 0, Level1: 0.5, Level2: 1, Level3: 1, Level4: 1 };
 // The order amount per level (USDT). It is static for each level, not the account balance.
 const ORDER_AMOUNT_BY_LEVEL: Record<string, number> = { Level1: 70, Level2: 230, Level3: 540, Level4: 1100 };
@@ -166,7 +166,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   loadHome(): Promise<void> {
     return journeyApi.loadHomeScreen().then((home) => {
       this.apiContent = {
-        announcement: null, // no ticker text from the API yet: the prototype's lines are shown
+        announcements: home.announcements, // the ticker lines (titles of the live announcements)
         popupBanners: home.popupBanners,
         homeBanners: home.homeBanners,
       };
@@ -630,17 +630,20 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     return rows;
   }
 
-  // One strategy order as an "Order logs" card. The order amount is the level's static amount. The API gives the income
-  // only, so the platform fee comes from the level (fee = income × the level's fee %) and total income = income + fee.
-  // An admin bonus has no level amount or yield rate, so its amount is 0.
+  // One strategy order as an "Order logs" card. The order amount is the level's static amount.
+  // The figures are worked out like the backend does, but shown with 4 decimals instead of the backend's 2:
+  //   total income = amount × the level's yield % ;  platform fee = total income × the level's fee % ;
+  //   net income = total income − platform fee      (Level1: 70 × 1.6% = 1.1200, fee 0.0056, net 1.1144).
+  // A trial income has no level: its whole amount is the income, with no fee.
   private orderLog(order: StrategyOrder): any {
     const isBonus = order.userLevel === 'free';
     const feeRate = FEE_RATE_BY_LEVEL[order.userLevel] ?? 0;
     const yieldRate = YIELD_RATE_BY_LEVEL[order.userLevel] ?? 0;
     const amount = ORDER_AMOUNT_BY_LEVEL[order.userLevel] ?? 0;
-    const income = order.amount;
-    const fee = +((income * feeRate) / 100).toFixed(4);
-    const total = +(income + fee).toFixed(4);
+    const fourDecimals = (value: number) => Math.round(value * 10000) / 10000;
+    const total = isBonus || !amount ? order.amount : fourDecimals((amount * yieldRate) / 100);
+    const fee = isBonus || !amount ? 0 : fourDecimals((total * feeRate) / 100);
+    const income = fourDecimals(total - fee);
     const at = new Date(order.timestamp);
     const stamp = at.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' | '
       + at.toLocaleTimeString('en-US', { hour12: false });
@@ -923,10 +926,10 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       .catch((error) => this.toast(error.message));
   }
 
-  // Ticker: the admin's announcement when it is live; otherwise the prototype's default lines.
+  // Ticker under the home banners: the titles of the admin's live announcements (kind "announcement"),
+  // in sort_order; the prototype's default lines only until the home data has loaded.
   tickerItems(fallback: string[]): string[] {
-    const text = this.apiContent?.announcement;
-    return text ? [text] : fallback;
+    return this.apiContent ? this.apiContent.announcements : fallback;
   }
 
   // Home banners: the admin's titles and subtitles replace the prototype's text, slide by slide.
@@ -957,6 +960,43 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   }
 
   // ---- 4. Screen rendering ----
+
+  // Speed: the view model is rebuilt on every state change (the market prices change every 1.6 s), and it rebuilds
+  // the decorative 3D coins, rings and glows of every screen each time. Those pictures depend only on their
+  // arguments, so each one is built once and reused. Same HTML as before, just not rebuilt; and because the value
+  // is the very same object, [uMorph] has nothing to compare or patch.
+  private decorCache = new Map<string, any>();
+  private cachedDecor(name: string, args: any[], build: () => any): any {
+    const key = name + JSON.stringify(args) + this.motion;
+    let value = this.decorCache.get(key);
+    if (value === undefined) this.decorCache.set(key, (value = build()));
+    return value;
+  }
+  override coin3d(...args: [any, any, any, any?, any?, any?]) { return this.cachedDecor('coin3d', args, () => super.coin3d(...args)); }
+  override ring(...args: [any, any]) { return this.cachedDecor('ring', args, () => super.ring(...args)); }
+  override glow(...args: [any]) { return this.cachedDecor('glow', args, () => super.glow(...args)); }
+  override heroObj(...args: [any?]) { return this.cachedDecor('heroObj', args, () => super.heroObj(...args)); }
+  override pairObj() { return this.cachedDecor('pairObj', [], () => super.pairObj()); }
+  override barsObj() { return this.cachedDecor('barsObj', [], () => super.barsObj()); }
+  override orbObj(...args: [any?]) { return this.cachedDecor('orbObj', args, () => super.orbObj(...args)); }
+  override giftObj() { return this.cachedDecor('giftObj', [], () => super.giftObj()); }
+  override bnTrio() { return this.cachedDecor('bnTrio', [], () => super.bnTrio()); }
+  override maintObj() { return this.cachedDecor('maintObj', [], () => super.maintObj()); }
+  override stackObj(...args: [any, any, any]) { return this.cachedDecor('stackObj', args, () => super.stackObj(...args)); }
+  // The partner logos come from a data script; cache only once it has loaded.
+  override partnersEl() {
+    return (window as any).HALO_PARTNERS ? this.cachedDecor('partnersEl', [], () => super.partnersEl()) : super.partnersEl();
+  }
+
+  // Number formatting: the same result as n.toLocaleString('en-US', …), but the formatter is made once per
+  // number of decimals instead of on every call (it runs dozens of times per update).
+  private numberFormats = new Map<number, Intl.NumberFormat>();
+  override fmt(n: any, d = 2) {
+    if (typeof n !== 'number') return super.fmt(n, d);
+    let format = this.numberFormats.get(d);
+    if (!format) this.numberFormats.set(d, (format = new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })));
+    return format.format(n);
+  }
 
   // The view model the template reads (vm.something). Rebuilt only when the state has changed.
   get vm(): any {

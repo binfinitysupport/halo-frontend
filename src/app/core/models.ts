@@ -226,14 +226,17 @@ export interface Banner {
   title: string;
   subtitle: string;
   isLive: boolean;
-  kind: 'home' | 'popup'; // sent back when the banner is saved
+  kind: BannerKind; // sent back when the banner is saved
   sortOrder: number; // sent back when the banner is saved
 }
+
+/** home = home page slide, popup = home popup slide, announcement = a line of the running ticker (title only). */
+export type BannerKind = 'home' | 'popup' | 'announcement';
 
 /** One banner of adminAvengers {screen: "getAdminBanners"} (the response's `data` array). */
 export interface AdminBanner {
   id: string;
-  kind: 'home' | 'popup';
+  kind: BannerKind;
   title: string;
   subtitle: string;
   is_live: boolean;

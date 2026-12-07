@@ -1,4 +1,4 @@
-import { Directive, ElementRef, Input, OnChanges, inject } from '@angular/core';
+import { Directive, ElementRef, Input, OnChanges, OnDestroy, inject } from '@angular/core';
 import { Html, escapeHtml } from './user-h';
 
 // The [uMorph] directive: shows a view-model value that is an element built by h() (a coin, a chart, the order
@@ -9,10 +9,11 @@ import { Html, escapeHtml } from './user-h';
 // Instead this directive compares the new HTML with what is already on the page and changes only what differs
 // (like React does), so running animations and transitions continue smoothly.
 @Directive({ selector: '[uMorph]', standalone: true })
-export class UMorphDirective implements OnChanges {
+export class UMorphDirective implements OnChanges, OnDestroy {
   @Input() uMorph: unknown;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private lastRenderedHtml: string | null = null;
+  private watched: Element | null = null; // the element built by h() that is watched for being in view
 
   // Runs whenever the bound value changes.
   ngOnChanges(): void {
@@ -22,7 +23,43 @@ export class UMorphDirective implements OnChanges {
     const parsedTemplate = document.createElement('template');
     parsedTemplate.innerHTML = html;
     patchChildren(this.host, parsedTemplate.content);
+    this.watchVisibility();
   }
+
+  ngOnDestroy(): void {
+    if (this.watched) offscreenPauser()?.unobserve(this.watched);
+  }
+
+  private watchVisibility(): void {
+    const element = this.host.firstElementChild;
+    if (element === this.watched) return;
+    const observer = offscreenPauser();
+    if (!observer) return;
+    if (this.watched) observer.unobserve(this.watched);
+    this.watched = element;
+    if (element) observer.observe(element);
+  }
+}
+
+// Speed: the coins, rings and marquees spin forever, also when they are out of view (the banner slides next to the
+// one shown, a screen that is hidden, the part of a page below the fold). The browser still has to animate them
+// every frame. This pauses those endless animations while their picture is out of view, and resumes them as soon
+// as it comes into view (a little before, thanks to the margin), so nothing visible changes.
+// Animations that run once (fade-ins, the order animation) are never touched.
+let pauser: IntersectionObserver | null | undefined;
+function offscreenPauser(): IntersectionObserver | null {
+  if (pauser !== undefined) return pauser;
+  if (typeof IntersectionObserver === 'undefined') return (pauser = null);
+  pauser = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      for (const animation of entry.target.getAnimations({ subtree: true })) {
+        if (animation.effect?.getTiming().iterations !== Infinity) continue;
+        if (entry.isIntersecting) { if (animation.playState === 'paused') animation.play(); }
+        else if (animation.playState === 'running') animation.pause();
+      }
+    }
+  }, { rootMargin: '60px' });
+  return pauser;
 }
 
 // Same rules as the prototype runtime: null/undefined/booleans render nothing, text goes in <span class="sc-interp">.
