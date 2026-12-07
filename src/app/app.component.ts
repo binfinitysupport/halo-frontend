@@ -3,7 +3,7 @@
 // global search, and the current admin page. Which page is shown is stored in UiStore.page().
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { IconComponent } from './components/icon.component';
-import { ProgressBarComponent } from './components/loader.component';
+import { ActionLoaderComponent, ProgressBarComponent } from './components/loader.component';
 import { SidebarComponent } from './components/sidebar.component';
 import { DashboardComponent } from './pages/dashboard.component';
 import { UsersComponent } from './pages/users.component';
@@ -22,7 +22,7 @@ const MOBILE_BREAKPOINT_PX = 900;
   selector: 'app-root',
   standalone: true,
   imports: [
-    IconComponent, ProgressBarComponent, SidebarComponent, DashboardComponent, UsersComponent, KycComponent,
+    IconComponent, ProgressBarComponent, ActionLoaderComponent, SidebarComponent, DashboardComponent, UsersComponent, KycComponent,
     MoneyComponent, ContentComponent, SettingsComponent,
   ],
   template: `
@@ -66,6 +66,9 @@ const MOBILE_BREAKPOINT_PX = 900;
           }
         </div>
       </main>
+
+      <!-- "Please wait…" over the page while an action (approve, save, credit…) is being sent -->
+      <app-action-loader />
 
       <!-- Short confirmation message (e.g. "Saved"), see UiStore.toast() -->
       @if (ui.message(); as toastMessage) {

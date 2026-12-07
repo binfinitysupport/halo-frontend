@@ -62,18 +62,21 @@ const kycStatusOf = (status: string): 'none' | 'pending' | 'verified' => {
 // are. When the API sends no status, the row shows the fallback.
 const BILL_PENDING_WORDS: Record<string, string> = { pending: 'Pending', rejected: 'Rejected' };
 const DONE_STATUSES = ['paid', 'approved', 'completed', 'credited'];
-const billStatusOf = (status: string | null, fallback: string, doneWord = 'Completed'): string => {
+const billStatusOf = (status: string | null, fallback: string, doneWord = 'Completed', pendingWord = 'Pending'): string => {
   if (!status) return fallback;
   const key = status.toLowerCase();
   if (DONE_STATUSES.includes(key)) return doneWord;
+  if (key === 'pending') return pendingWord;
   return BILL_PENDING_WORDS[key] ?? status;
 };
+// A welcome (trial) bonus is marked by its description; its income is shown as Trial Income, not Daily strategy earnings.
+const isWelcomeBonus = (row: any): boolean => /welcome/i.test(String(row.description ?? ''));
 // The yield rate applied to a strategy order, in percent, per level sent to the activateGame API.
 const YIELD_RATE_BY_LEVEL: Record<string, number> = { free: 0, Level1: 1.6, Level2: 1.8, Level3: 2, Level4: 2.25 };
 // The platform fee per level, in percent of the order's income. Total income = income + platform fee.
 const FEE_RATE_BY_LEVEL: Record<string, number> = { free: 0, Level1: 0.5, Level2: 1, Level3: 1, Level4: 1 };
 // The order amount per level (USDT). It is static for each level, not the account balance.
-const ORDER_AMOUNT_BY_LEVEL: Record<string, number> = { Level1: 70, Level2: 210, Level3: 480, Level4: 1100 };
+const ORDER_AMOUNT_BY_LEVEL: Record<string, number> = { Level1: 70, Level2: 230, Level3: 540, Level4: 1100 };
 
 // The API's currectLevel as a plan index: "free" is 0 (no paid level yet); "Level1" to "Level4" are B1 to B4 (indexes 1 to 4).
 const levelIndexOf = (currentLevel: string): number => {
@@ -317,6 +320,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
             user: { ...state.user, iso: info.countryIso || state.user?.iso, phone: info.phone || state.user?.phone, uuid: info.userId },
             wallet: { ...state.wallet, today: info.todayEarnings, cumulative: info.cumulativeIncome },
             kyc: this.kycFromProfile(state.kyc, info.kyc),
+            supportLinks: { telegram: info.telegramSupport, channel: info.telegramChannel }, // Profile › Support sheet
           }));
           this.profileLoaded = true;
           super.go('profile', extra);
@@ -342,6 +346,16 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
         .then((info) => {
           this.setState({ teamView: this.teamViewOf(info) });
           super.go('team', extra);
+        })
+        .catch((error) => this.toast(error.message));
+      return;
+    }
+    // Points mall: the points come from the user's team (teams API), counted per generation (see pointsViewOf).
+    if (screen === 'points') {
+      journeyApi.loadTeamInfo()
+        .then((info) => {
+          this.setState({ pointsView: this.pointsViewOf(info) });
+          super.go('points', extra);
         })
         .catch((error) => this.toast(error.message));
       return;
@@ -423,7 +437,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   // Keeps the Strategy data from the strategy API: the active balance, today's profit, the order cycle of each plan and
   // the recent orders. A level's 24-hour order cycle starts at its activation time; the free trial is only shown as used or not.
   private applyStrategyInfo(info: StrategyInfo, freeTrialAvailable: boolean): void {
-    // Strategy profit counts only the signed-in user's orders; Recent orders shows every row the API returns.
+    // Strategy profit and Recent orders count only the signed-in user's own orders (senderUserId is the user's id).
     const me = String(journeyApi.savedSession()?.userId ?? '');
     const today = new Date().toDateString();
     const profitToday = info.recentOrders
@@ -441,24 +455,35 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       taskToday: profitToday,
       orderAt,
       wallet: { ...state.wallet, active: info.deposits },
-      strategyOrders: info.recentOrders.slice(0, 4).map((order) => this.strategyRow(order)), // Recent orders: the top 4
+      // Recent orders: the user's own 4 latest strategy orders. Other users' orders and trial (free-level) rows are not listed.
+      strategyOrders: info.recentOrders
+        .filter((order) => order.senderUserId === me && order.userLevel !== 'free')
+        .slice(0, 4)
+        .map((order) => this.strategyRow(order)),
     }));
   }
 
-  // One row of "Recent orders": a level order shows its plan and server; a free-level order is an admin bonus.
+  // One row of "Recent orders" (always the user's own order): its plan and server, e.g. "Strategy order · BI Apex · Server2".
   private strategyRow(order: StrategyOrder): { title: string; date: string; amt: string } {
     const date = new Date(order.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     const amt = '+' + this.fmt(order.amount) + ' USDT';
-    if (order.userLevel === 'free') {
-      return { title: 'Admin bonus' + (order.description ? ' · ' + order.description : ''), date, amt };
-    }
     const plan = PLAN_NAMES[levelIndexOf(order.userLevel)];
-    const server = order.server ? order.server.split('-').pop() : null; // "SS-1-Server2" shows as "Server2"
+    const server = order.server ? order.server.split('-').pop() : null; // "GS-0-Server2" shows as "Server2"
     return { title: 'Strategy order · ' + plan + (server ? ' · ' + server : ''), date, amt };
   }
 
   // The Partners screen's data: the statistics, the generations, and the team list rows. The list is only shown for the
   // generation the API sent it for; the other generations use their statistics only.
+  // The Points mall's data: the members of each of the six generations (the prototype gives 3, 2, 2, 2, 1 and 1 PM per
+  // member of generations 1 to 6), and the members who joined in the last 7 days ("This week").
+  private pointsViewOf(info: TeamInfo): { members: number[]; joinedThisWeek: number[] } {
+    const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    return {
+      members: info.gens.map((gen) => gen.t),
+      joinedThisWeek: info.users.map((users) => users.filter((user) => user.registeredAt >= weekAgo).length),
+    };
+  }
+
   private teamViewOf(info: TeamInfo): any {
     return {
       todayMembers: info.todayMembers,
@@ -572,11 +597,11 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       }
       if (row.type === 'deposit') {
         const network = (row.transactionAccount?.name || 'USDT') + ' ' + (row.transactionAccount?.accountId === 'TRON' ? 'TRC20' : 'BEP20');
-        rows.push({ type: 'Recharge', title: 'Deposit · ' + network, date, amt: row.amount, status: billStatusOf(row.status, 'Credited', 'Credited') });
+        rows.push({ type: 'Recharge', title: 'Deposit · ' + network, date, amt: row.amount, status: billStatusOf(row.status, 'Credited', 'Credited', 'Processing') });
         continue;
       }
       if (row.type === 'withdraw') {
-        rows.push({ type: 'Withdrawal', title: 'Withdrawal', date, amt: -row.amount, status: billStatusOf(row.status, 'Completed') });
+        rows.push({ type: 'Withdrawal', title: 'Withdrawal', date, amt: -row.amount, status: billStatusOf(row.status, 'Completed', 'Completed', 'Processing') });
         continue;
       }
       if (row.adminReward) {
@@ -584,7 +609,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
         continue;
       }
       if (row.senderUserId === me) {
-        rows.push({ type: 'Strategy Income', title: 'Daily strategy earnings', date, amt: row.amount, status: billStatusOf(row.status, 'Completed') });
+        rows.push({ type: 'Strategy Income', title: isWelcomeBonus(row) ? 'Trial Income Earnings' : 'Daily strategy earnings', date, amt: row.amount, status: billStatusOf(row.status, 'Completed') });
         continue;
       }
       const generation = history.genOf[row.senderUserId ?? ''];
@@ -621,10 +646,10 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       + at.toLocaleTimeString('en-US', { hour12: false });
     return {
       id: '',
-      vip: isBonus ? 'Admin bonus' : PLAN_NAMES[levelIndexOf(order.userLevel)],
-      server: isBonus ? (order.description || 'Admin bonus') : (order.server || ''),
-      amount,
-      rate: yieldRate,
+      vip: isBonus ? 'Trial Income' : PLAN_NAMES[levelIndexOf(order.userLevel)],
+      server: isBonus ? (order.description || '') : (order.server || ''),
+      amount: isBonus ? income : amount,
+      rate: isBonus ? '100%' : yieldRate,
       lev: 0,
       start: stamp,
       end: stamp,
@@ -839,7 +864,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     if (!toWallet && String(form.to) === me) return this.toast('You cannot transfer to your own account');
     const minimum = toWallet ? 10 : 70;
     if (amount < minimum) return this.toast('Minimum transfer amount is ' + minimum + ' USDT');
-    if (amount > this.state.wallet.flexible) return this.toast('Insufficient balance');
+    if (amount > this.state.wallet.active) return this.toast('Insufficient balance'); // the sheet's Available is the Active strategy balance
     if (!form.fund) return this.toast('Enter your fund password');
     journeyApi.convertEarnings({
       type: toWallet ? 'isConverted' : 'isTransfer',

@@ -413,6 +413,19 @@ app-icon { display: inline-flex; }
 @keyframes aPulse { 0%, 100% { transform: scale(.7); opacity: .6; } 50% { transform: scale(1); opacity: 1; } }
 .loader-text { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .2px; }
 
+/* "Please wait…" over the page while an admin action runs (ActionLoaderComponent). It blocks clicks as soon as the
+   action starts and fades in after .15s, so quick actions do not flash. Above sheets and modals (51), below toasts. */
+.action-loader {
+  position: fixed; inset: 0; z-index: 58; display: flex; align-items: center; justify-content: center;
+  background: rgba(5, 6, 8, .45); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .2s ease, visibility 0s linear .2s;
+}
+.action-loader.on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .2s ease .15s, visibility 0s; }
+.action-loader-card {
+  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 30px; border-radius: 20px;
+  background: var(--panel); border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 24px 48px rgba(0, 0, 0, .5);
+}
+
 /* Phones: the search box took all the space and squeezed the page title to one letter. */
 @media (max-width: 599px) {
   .search { flex: 0 1 42%; }

@@ -44,7 +44,12 @@ let logic = prototypeLogic
   // Claims the free trial (plan 0) or buys a plan. UserAppComponent overrides this with the purchaseNow API.
   purchasePlan(planIndex: number): void { void planIndex; }
   // Order now on the Strategy screen. UserAppComponent overrides this with the activateGame API.
-  placeOrder(order: any, task: any): void { void order; void task; }`)
+  placeOrder(order: any, task: any): void { void order; void task; }
+  // Opens an outside link (e.g. Telegram) in a new tab; without a link the user is told it is not available yet.
+  openLink(url: string | undefined, name: string): void {
+    if (!url) return (this as any).toast(name + ' link is not available yet');
+    window.open(url, '_blank', 'noopener');
+  }`)
   .replace(/React\.createElement/g, 'h')
   .replace(/React\.createRef\(\)/g, 'ref()')
   .replace(/\bsuper\(props\);/, 'this.props = props;');
@@ -133,7 +138,7 @@ patchRange("const cr = this.rng(2026), calAmt = {};", "pick: () => d <= 22 && th
          bg: s.calDay === d ? 'var(--acc,#6B7280)' : d === CAL.today ? '#1B1C1F' : 'transparent', color: '#fff', amtColor: s.calDay === d ? '#fff' : '#16C784',
          pick: () => d <= CAL.today && this.setState({calDay: d})});`);
 patchOnce("calSelLabel: `Oct ${s.calDay} earnings`", "calMonth: CAL.title || '', calSelLabel: `${CAL.label} ${s.calDay} earnings`");
-patchOnce("adminNote: \"Today's earnings include 24.10 USDT from tasks, 12.32 USDT team commission and a 2.00 USDT admin bonus (Weekend reward).\",", "adminNote: \"Today's earnings include \" + this.fmt(todayMix.strategy) + \" USDT from strategy, \" + this.fmt(todayMix.team) + \" USDT team commission and \" + this.fmt(todayMix.admin) + \" USDT admin rewards.\",");
+patchOnce("adminNote: \"Today's earnings include 24.10 USDT from tasks, 12.32 USDT team commission and a 2.00 USDT admin bonus (Weekend reward).\",", "adminNote: \"Today's earnings include \" + this.fmt(todayMix.strategy) + \" USDT from Strategy Orders, \" + this.fmt(todayMix.team) + \" USDT from Daily team commission and a \" + this.fmt(todayMix.admin) + \" USDT admin bonus.\",");
 patchOnce("const compData = {Week:[168.4, 82.1, 6], Month:[612.3, 298.7, 18], All:[1845.2, 920.9, 80]}[s.comp], compSum = compData.reduce((a, b) => a + b, 0), C = 2 * Math.PI * 54;", "const compData = ((s.assetsView && s.assetsView.compSums) || {Week: [0, 0, 0], Month: [0, 0, 0], All: [0, 0, 0]})[s.comp], compSum = compData.reduce((a, b) => a + b, 0), denom = compSum || 1, C = 2 * Math.PI * 54;");
 patchOnce("const len = compData[i] / compSum * C;", "const len = compData[i] / denom * C;");
 patchOnce("pct: (compData[i] / compSum * 100).toFixed(1) + '%'", "pct: (compData[i] / denom * 100).toFixed(1) + '%'");
@@ -203,6 +208,82 @@ patchOnce("'Airdrop event: 100,000 USDT giveback is live'];", "'Airdrop event: 1
 patchOnce("const referral = `https://binfinity.app/reg?tid=${user.code}`;", "const referral = user.referralLink || `https://binfinity.app/reg?tid=${user.code}`;");
 // Airdrop popup slides: the view model gets the four slide texts (see popupSlides() in user-app.component.ts).
 patchOnce("}), popup,", "}), popup, popupSlides: this.popupSlides(),");
+// ---- Client audit (round 2): subscription, strategy, home, login, profile, partners ----
+// Subscription: one "In amount" value per level. Level2 (GOLD) and Level3 (PLATINUM) use the audit's balances, transaction
+// limit and amounts (4.14 and 10.8). Level1 (SILVER) and Level4 (OBSIDIAN) use the single values from the audit.
+patchOnce("inAmt:'1.085 ~ 1.12'", "inAmt:'1.085'");
+patchOnce("bal:210, balRange:'0 ~ 210'", "bal:230, balRange:'0 ~ 230'");
+patchOnce("inAmt:'3.57 ~ 3.78'", "inAmt:'4.14'");
+patchOnce("bal:480, balRange:'0 ~ 480'", "bal:540, balRange:'0 ~ 540'");
+patchOnce("tx:'480'", "tx:'540'");
+// Strategy order amount per level: Level1 70, Level2 230, Level3 540, Level4 1,100 USDT (Level2 was 210).
+patchOnce("tx:'210'", "tx:'230'");
+// Strategy server notes: GS-0 "Standard · 1 minute cycle", SS-1 "Reduced by 30 seconds", QS-2 "Reduced by 15 seconds" (a 15-second cycle).
+// cycle is now the label shown in the order result ("Strategy cycle").
+patchOnce("note:'Standard · 120 min cycle', cycle:120,", "note:'Standard · 1 minute cycle', cycle:'1 min',");
+patchOnce("note:'Reduced by 30 minutes', cycle:90,", "note:'Reduced by 30 seconds', cycle:'30 sec',");
+patchOnce("note:'Reduced by 60 minutes', cycle:60,", "note:'Reduced by 15 seconds', cycle:'15 sec',");
+patchOnce("['Strategy cycle', res.cycle + ' min']", "['Strategy cycle', String(res.cycle)]");
+// Transfer sheet: MAX fills in the Active strategy balance (the balance the sheet shows as Available).
+patchOnce("transferMax: () => this.upd('transfer', {amt: String(Math.floor(W.flexible * 100) / 100)}),", "transferMax: () => this.upd('transfer', {amt: String(Math.floor(W.active * 100) / 100)}),");
+// Order sheet "Est. profit": a fixed value per level (Level1 1.12, Level2 4.14, Level3 10.8, Level4 24.75 USDT).
+patchOnce("est: '+' + this.fmt(tc.amount * tc.y1 / 100) + ' ~ ' + this.fmt(tc.amount * tc.y2 / 100)}",
+  "est: ({1:'+1.12', 2:'+4.14', 3:'+10.8', 4:'+24.75'})[tc.i] || ('+' + this.fmt(tc.amount * tc.y1 / 100) + ' ~ ' + this.fmt(tc.amount * tc.y2 / 100))}");
+patchOnce("inAmt:'9.12 ~ 9.60'", "inAmt:'10.8'");
+patchOnce("inAmt:'23.1 ~ 24.75'", "inAmt:'23.1'");
+// Subscription top-right text: "You have N active Strategy" when more than one plan is active.
+patchOnce("curLevelName: owned.length > 1 ? owned.length + ' plans active' : VL(curLevel),", "curLevelName: owned.length > 1 ? 'You have ' + owned.length + ' active Strategy' : 'You are ' + VL(curLevel),");
+// Strategy: the free trial card leaves the list once the trial is completed (only purchased levels stay).
+patchOnce("|| (b.i - a.i));\n    const readyN", "|| (b.i - a.i)).filter(c => !c.trialDone);\n    const readyN");
+// Home banner "POINTS MALL" opens the Points mall page.
+patchOnce("go: () => this.info('Points Mall', 'Points Mall functionality will be announced soon.', 'Got it', () => this.setState({sheet: null}))},", "go: () => this.go('points')},");
+// Home banners move every 8 seconds (was 4).
+patchOnce("this.setState(s => ({slide: (s.slide + 1) % 5})); }, 4000);", "this.setState(s => ({slide: (s.slide + 1) % 5})); }, 8000);");
+// Home tab of the bottom bar: the airdrop notification opens each time Home is clicked (when there is one).
+patchOnce("color: on ? '#fff' : 'rgba(255,255,255,.6)', go: () => this.go(id)}; }),", "color: on ? '#fff' : 'rgba(255,255,255,.6)', go: () => { if (id === 'home' && this.hasPopupBanner()) this.setState({popupOpen: true}); this.go(id); }}; }),");
+// Login: the Gmail tab comes first, then the phone number tab.
+patchOnce("loginTabs: [['phone','Phone number'],['email','Email']]", "loginTabs: [['email','Gmail'],['phone','Phone number']]");
+// The Gmail tab is the one selected when the login screen opens (it is the first tab).
+patchOnce("login: {by:'phone', iso:'us', phone:'', email:'', pwd:'', showPwd:false, remember:true},", "login: {by:'email', iso:'us', phone:'', email:'', pwd:'', showPwd:false, remember:true},");
+// Profile: the Gmail address and its first two characters (shown in the icon). The floating profile icon (see the
+// shell in this file) shows on every signed-in screen except Home, Profile and the sign-in screens.
+patchOnce("userPhone: cBy(user.iso).dial + ' ' + user.phone, userUuid: user.uuid,", "userPhone: cBy(user.iso).dial + ' ' + user.phone, userUuid: user.uuid, userEmail: user.email || '', emailInitials: String(user.email || '').slice(0, 2).toUpperCase(),");
+// Partners: "members" is "Partners" on the Partners and Points screens.
+patchOnce("{k:\"Today's new members\", v: String(TV.todayMembers)}", "{k:\"Today's new Partners\", v: String(TV.todayMembers)}");
+patchOnce("['Team members', String(MEM.reduce", "['Team Partners', String(MEM.reduce");
+// Order logs: a Trial Income row's rate is already text ("100%", see UserAppComponent.orderLog); other rows are numbers.
+patchOnce("rate: o.rate.toFixed(4) + '%',", "rate: typeof o.rate === 'number' ? o.rate.toFixed(4) + '%' : String(o.rate),");
+// Subscription "Account balance" condition: the amounts of the bought levels below a level are frozen, so a level's
+// progress is the balance minus those amounts. Example: 250 USDT with Level1 (70) bought shows Level2 as 180 / 230,
+// while Level1 itself still shows 250 / 70.
+patchOnce("const condsOf = (p) => p.trial ? [] : [[p.balRange ? 'Account balance (' + p.balRange + ')' : 'Account balance', uBal, p.bal,",
+  "const freeBal = (p) => Math.max(0, uBal - PL.reduce((sum, q, j) => sum + (j > 0 && j < PL.indexOf(p) && isOwned(j) ? q.bal : 0), 0));\n    const condsOf = (p) => p.trial ? [] : [[p.balRange ? 'Account balance (' + p.balRange + ')' : 'Account balance', freeBal(p), p.bal,");
+// Subscription: a level can be bought only after the level before it (Level2 stays Locked until Level1 is bought,
+// even when the balance is enough). The button reads "Buy <previous level> first".
+patchOnce("eligible = (i) => !PL[i].pending && condsOf(PL[i]).every(c => c.met);",
+  "prevOk = (i) => i <= 1 || isOwned(i - 1), eligible = (i) => !PL[i].pending && prevOk(i) && condsOf(PL[i]).every(c => c.met);");
+patchOnce(": eligible(pi) ? 'Buy ' + VL(pi) : 'Complete conditions to buy',", ": !prevOk(pi) ? 'Buy ' + VL(pi - 1) + ' first' : eligible(pi) ? 'Buy ' + VL(pi) : 'Complete conditions to buy',");
+patchOnce("if (eligible(pi) && !isOwned(pi) && pi !== curLevel + 1) return this.toast('Please buy previous level');", "if (!isOwned(pi) && !prevOk(pi)) return this.toast('Please buy ' + VL(pi - 1) + ' first');");
+// Subscription carousel: tapping a card or a B0–B4 step scrolls smoothly to that card. While it slides, the scroll
+// handler would pick each card it passes (B1 → B2 went 2, 1, 2), so the page below jumped back and forth. Now the
+// handler waits until the slide reaches the chosen card (or 900 ms pass, or the user drags) before it follows the scroll.
+patchOnce("scrollToPlan(i) { const el = this.plansRef.current; this.setState({planIdx: i}); if (el) el.scrollTo({left: i * 312, behavior: 'smooth'}); }",
+  "scrollToPlan(i) { const el = this.plansRef.current; this._planTarget = i; clearTimeout(this._planTargetTimer); this._planTargetTimer = setTimeout(() => { this._planTarget = null; }, 900); if (i !== this.state.planIdx) this.setState({planIdx: i}); if (el) el.scrollTo({left: i * 312, behavior: 'smooth'}); }");
+patchOnce("onPlansScroll: (e) => { const i = Math.max(0, Math.min(PL.length - 1, Math.round(e.currentTarget.scrollLeft / 312))); if (i !== this.state.planIdx) this.setState({planIdx: i}); },",
+  "onPlansScroll: (e) => { const left = e.currentTarget.scrollLeft, i = Math.max(0, Math.min(PL.length - 1, Math.round(left / 312))); if (this._planTarget != null) { if (Math.abs(left - this._planTarget * 312) < 2) this._planTarget = null; return; } if (i !== this.state.planIdx) this.setState({planIdx: i}); },\n      onPlansDrag: () => { this._planTarget = null; },");
+// Profile › Support sheet: the two Telegram tiles open the links from the profile API (telegramLinkTwo for Telegram
+// support, telegramLinkOne for the "Stay updated" Telegram channel; see UserAppComponent.go('profile')). WhatsApp is not set up yet.
+patchOnce("go: () => this.toast('Opening WhatsApp support')}", "go: () => this.toast('WhatsApp support will be available soon')}");
+patchOnce("go: () => this.toast('Opening Telegram support')}", "go: () => this.openLink((s.supportLinks || {}).telegram, 'Telegram support')}");
+patchOnce("go: () => this.toast('Opening B-Infinity Telegram channel')}", "go: () => this.openLink((s.supportLinks || {}).channel, 'Telegram channel')}");
+// Points mall: the points are worked out from the user's real team (UserAppComponent.go('points') loads the teams API
+// into s.pointsView): members of generations 1–6 × 3, 2, 2, 2, 1, 1 PM. "This week" counts the members who joined in
+// the last 7 days the same way. Team members and From Level 1 follow from the same counts.
+patchOnce("const RATE = [3, 2, 2, 2, 1, 1], MEM = [24, 31, 18, 9, 5, 2], pts = MEM.reduce((a, n, i) => a + n * RATE[i], 0);",
+  "const RATE = [3, 2, 2, 2, 1, 1], PV = s.pointsView || {}, MEM = PV.members || [0, 0, 0, 0, 0, 0], pts = MEM.reduce((a, n, i) => a + n * (RATE[i] || 0), 0), WEEK = (PV.joinedThisWeek || []).reduce((a, n, i) => a + n * (RATE[i] || 0), 0);");
+patchOnce("ptsStats: [['This week', '+18 PM']", "ptsStats: [['This week', '+' + WEEK + ' PM']");
+// Partners "Total Points Redemption": the same points total as the Points mall (members of generations 1–6 × 3, 2, 2, 2, 1, 1).
+patchOnce("{k:'Total Points Redemption', v:'300 pts'}", "{k:'Total Points Redemption', v: gens.reduce((a, g, i) => a + g.t * ([3, 2, 2, 2, 1, 1][i] || 0), 0).toLocaleString('en-US') + ' pts'}");
 if (/DCLogic/.test(logic)) throw new Error('DCLogic left');
 // The header every generated logic file starts with (@ts-nocheck: the prototype code is plain JavaScript).
 logic = `// @ts-nocheck
@@ -463,6 +544,128 @@ patchHtmlOnce('>Create your strategy order every 24 hours from Strategy.<', '>{{
 // Register screen: Submit colour follows the Privacy Policy box.
 patchHtmlOnce('(click)="vm.submitRegister($event)" style="height:56px;border-radius:999px;background:var(--acc,#6B7280);', '(click)="vm.submitRegister($event)" style="height:56px;border-radius:999px;background:{{ vm.submitBg }};color:{{ vm.submitColor }};');
 patchHtmlOnce('cursor:pointer;margin-top:4px" style-hover="background:var(--acc-h,#7C838E)">Submit</div>', 'cursor:{{ vm.submitCursor }};margin-top:4px" style-hover="background:var(--acc-h,#7C838E)">Submit</div>');
+
+// ---- Markup (client audit, round 2) ----
+// Header (sign-in and Home): a Customer support icon beside the Language icon.
+{
+  const support = '<div (click)="vm.openChat($event)" aria-label="Customer support" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M3 14h3v5H3zM18 14h3v5h-3z"></path><path d="M21 19c0 1.5-2 2.5-5 2.5h-2"></path></svg></div>';
+  const langOpen = '<div (click)="vm.openLang($event)"';
+  const count = html.split(langOpen).length - 1;
+  if (count !== 2) throw new Error('expected two language buttons, found ' + count);
+  html = html.split(langOpen).join(support + langOpen);
+}
+// Subscription carousel: a drag or wheel on the cards hands the selection back to the scroll (see onPlansDrag).
+patchHtmlOnce('<div data-ref="plansRef" (scroll)="vm.onPlansScroll($event)"', '<div data-ref="plansRef" (scroll)="vm.onPlansScroll($event)" (touchstart)="vm.onPlansDrag()" (wheel)="vm.onPlansDrag()"');
+// Subscription "Upgrade conditions": the label ("Account balance (0 ~ 1,100)") stays on one line next to the
+// "In progress" tag (the prototype's demo user only shows the narrower "✓ Met" tag, so its label fits). Slightly
+// tighter gaps, tag padding and letter spacing give the label the room it needs.
+{
+  const before = html;
+  html = html.replace(/(<div style="display:flex;align-items:center;gap:)12px(">\s*<div style="width:42px;height:42px;flex:none;border-radius:13px;[^"]*"><svg[^>]*><path \[attr\.d\]="c\.icon")/, '$18px$2');
+  if (html === before) throw new Error('condition row not found');
+}
+patchHtmlOnce('font-size:14px;font-weight:700">@if (uShow(c.label))', 'font-size:14px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@if (uShow(c.label))');
+patchHtmlOnce('height:26px;padding:0 10px;border-radius:999px;display:flex;align-items:center;font-size:12px;font-weight:800;background:{{ c.tagBg }}', 'height:26px;padding:0 8px;flex:none;white-space:nowrap;border-radius:999px;display:flex;align-items:center;font-size:12px;font-weight:800;background:{{ c.tagBg }}');
+// Register: the checkbox text (the Term of Use and Privacy Policy).
+patchHtmlOnce('<span>I have read and agree to <span style="color:var(--acc-l,#A3A9B3);font-weight:700">Privacy Policy</span></span>', '<span>I agree to the <span style="color:var(--acc-l,#A3A9B3);font-weight:700">Term of Use</span> and <span style="color:var(--acc-l,#A3A9B3);font-weight:700">Privacy Policy</span></span>');
+// Deposit: "Enter Deposit amount", and the Continue button sits under the amount (before the instructions).
+patchHtmlOnce('>Deposit amount</div>', '>Enter Deposit amount</div>');
+{
+  const continueButton = /<div \(click\)="vm\.depContinue\(\$event\)"[^>]*>Continue<\/div>/;
+  const found = html.match(continueButton);
+  if (!found) throw new Error('deposit Continue button not found');
+  html = html.replace(continueButton, '');
+  const titleAt = html.indexOf('Top-up Instructions (Digital Assets)');
+  const boxAt = html.lastIndexOf('<div style="margin-top:16px;padding:14px;', titleAt);
+  if (titleAt < 0 || boxAt < 0) throw new Error('deposit instructions box not found');
+  html = html.slice(0, boxAt) + found[0] + html.slice(boxAt);
+}
+// Strategy: the VIP card shows Order amount first, then Yield rate.
+{
+  const cardRe = /(<div[^>]*>)(<div[^>]*>Yield rate<\/div><div[^>]*>@if \(uShow\(c\.yield\)\) \{<span class="sc-interp">\{\{ c\.yield \}\}<\/span>\}<\/div>)(<\/div>)(\s*)(<div[^>]*>)(<div[^>]*>Order amount<\/div><div[^>]*>@if \(uShow\(c\.amount\)\) \{<span class="sc-interp">\{\{ c\.amount \}\}<\/span>\}<\/div>)(<\/div>)/;
+  if (!cardRe.test(html)) throw new Error('strategy card not found');
+  html = html.replace(cardRe, (whole, a, yieldPair, closeOne, gap, b, amountPair, closeTwo) => a + amountPair + closeOne + gap + b + yieldPair + closeTwo);
+}
+// Toast: above the sheets (the referral toast was hidden behind the page).
+patchHtmlOnce('z-index:90;max-width:300px', 'z-index:300;max-width:300px');
+// Subscription top-right pill: the logic gives the whole text ("You are BI Core" or "You have N active Strategy").
+patchHtmlOnce('</div>You are @if (uShow(vm.curLevelName))', '</div>@if (uShow(vm.curLevelName))');
+// The pill stays on one line beside the "Subscription" title: "You have 4 active Strategy" is longer than the prototype's
+// "4 plans active", so the pill does not wrap or shrink, its text is 11px with tighter padding, and the gap is 8px.
+patchHtmlOnce('justify-content:space-between;gap:12px">\n      <div style="display:flex;flex-direction:column;gap:4px">\n        <div style="font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.1">Subscription</div>',
+  'justify-content:space-between;gap:8px">\n      <div style="display:flex;flex-direction:column;gap:4px">\n        <div style="font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.1">Subscription</div>');
+patchHtmlOnce('height:32px;padding:0 12px;border-radius:999px;background:linear-gradient(150deg,#163F80 0%,#0B2A5E 100%);border:1px solid rgba(141,182,255,.35);display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800',
+  'height:32px;padding:0 10px;border-radius:999px;background:linear-gradient(150deg,#163F80 0%,#0B2A5E 100%);border:1px solid rgba(141,182,255,.35);display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;flex:none');
+// Partners: "members" labels read "Partners".
+patchHtmlOnce('color:rgba(255,255,255,.7)">members</div>', 'color:rgba(255,255,255,.7)">Partners</div>');
+patchHtmlOnce('>Total effective members</div>', '>Total effective Partners</div>');
+patchHtmlOnce('>Effective members</div>', '>Effective Partners</div>');
+// Home: the "How B-Infinity works" section (its title and the explainer video) moves from the bottom of the screen
+// to just above "Trusted partners". It is moved, not copied, so the video shows once.
+{
+  const sectionStart = '<div style="font-size:19px;font-weight:800;margin:28px 0 14px">How B-Infinity works</div>';
+  const sectionEnd = 'object-fit:contain;display:block"></video></div>';
+  const startAt = html.indexOf(sectionStart);
+  const endAt = html.indexOf(sectionEnd, startAt);
+  if (startAt < 0 || endAt < 0 || html.indexOf(sectionStart, startAt + 1) >= 0) throw new Error('How B-Infinity works section not found once');
+  const section = html.slice(startAt, endAt + sectionEnd.length);
+  html = html.slice(0, startAt) + html.slice(endAt + sectionEnd.length);
+  patchHtmlOnce('<div style="font-size:19px;font-weight:800;margin:28px 0 14px">Trusted partners</div>', section + '\n    <div style="font-size:19px;font-weight:800;margin:28px 0 14px">Trusted partners</div>');
+}
+// Assets: "Flexible wallet (Withdrawal)" on the wallet tiles.
+patchHtmlOnce('<div>Flexible wallet<div style="font-size:15px;font-weight:800;color:#fff;margin-top:2px">', '<div>Flexible wallet (Withdrawal)<div style="font-size:15px;font-weight:800;color:#fff;margin-top:2px">');
+patchHtmlOnce('>Flexible wallet</div><div style="font-size:17px;font-weight:800;margin-top:6px">', '>Flexible wallet (Withdrawal)</div><div style="font-size:17px;font-weight:800;margin-top:6px">');
+// Withdraw sheet: the wallet line names the networks the platform supports.
+patchHtmlOnce('Wallet address ·&nbsp; USDT, USDC via BEP20&nbsp; &amp; TRC20&nbsp;', 'Wallet address ·&nbsp; USDT via BEP20&nbsp; &amp; TRC20');
+// Order logs: "Income" is "Net Income".
+patchHtmlOnce('>Income</div><div style="font-size:14px;font-weight:800;color:#4C8DFF;', '>Net Income</div><div style="font-size:14px;font-weight:800;color:#4C8DFF;');
+// Transfer sheet: the "Available" balance under Amount is the Active strategy wallet (both its @if test and its text).
+{
+  const transferAt = html.indexOf('@if (vm.sheetTransfer) {');
+  if (transferAt < 0) throw new Error('transfer sheet not found');
+  const transferEnd = html.indexOf('@if (vm.sheetDeposit)', transferAt);
+  const sheet = html.slice(transferAt, transferEnd);
+  const flexShown = '@if (uShow(vm.flexStr)) {<span class="sc-interp">{{ vm.flexStr }}</span>}';
+  if (transferEnd < 0 || sheet.split(flexShown).length !== 2) throw new Error('transfer balance not found');
+  html = html.slice(0, transferAt)
+    + sheet.replace(flexShown, '@if (uShow(vm.activeStr)) {<span class="sc-interp">{{ vm.activeStr }}</span>}')
+    + html.slice(transferEnd);
+}
+// Profile: the Gmail icon (its first two letters) and the Gmail address, in place of the B-Infinity logo.
+patchHtmlOnce('font-size:11px;line-height:1;letter-spacing:-0.22px;color:#fff;text-shadow:0.66px 1.32px 0.9px rgba(5,12,34,.72)">Bi</div><div style="font-size:15px;font-weight:800">B-Infinity</div>',
+  'font-size:11px;line-height:1;letter-spacing:-0.22px;color:#fff;text-shadow:0.66px 1.32px 0.9px rgba(5,12,34,.72)">@if (uShow(vm.emailInitials)) {<span class="sc-interp">{{ vm.emailInitials }}</span>}</div><div style="font-size:15px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">@if (uShow(vm.userEmail)) {<span class="sc-interp">{{ vm.userEmail }}</span>}</div>');
+
+// Item 1 of the audit: less empty space above the top bar of each screen (the phone status bar is not in the page).
+html = html.replace(/padding:(?:58|60)px 20px/g, 'padding:28px 20px').replace('padding:60px 0 130px', 'padding:28px 0 130px');
+
+// The Home header (logo, support, language and the Profile icon) is shown at the top of every signed-in page except
+// Profile and the order result. It is copied from the Home screen and put first in each page's padded container.
+{
+  const homeAt = html.indexOf('@if (vm.isHome) {');
+  const headOpen = '<div style="display:flex;align-items:center;gap:4px;height:44px">';
+  const headAt = html.indexOf(headOpen, homeAt);
+  if (homeAt < 0 || headAt < 0) throw new Error('home header not found');
+  // The end of the header div: count nested <div> and </div> tags.
+  let depth = 0, end = headAt;
+  const tag = /<div\b|<\/div>/g;
+  tag.lastIndex = headAt;
+  for (let m; (m = tag.exec(html));) {
+    depth += m[0] === '</div>' ? -1 : 1;
+    if (depth === 0) { end = m.index + m[0].length; break; }
+  }
+  const header = html.slice(headAt, end);
+  const screens = ['isPlans', 'isMarkets', 'isTeam', 'isAssets', 'isBills', 'isHelp', 'isPoints', 'isAgency', 'isAbout',
+    'isTxHistory', 'isKyc', 'isDetail', 'isTrade'];
+  for (const name of screens) {
+    const at = html.indexOf('@if (vm.' + name + ') {');
+    if (at < 0) throw new Error('screen not found: ' + name);
+    const boxAt = html.indexOf('<div', at), boxEnd = html.indexOf('>', boxAt) + 1;
+    // The Subscription screen's container has no side padding (its rows add 20px each), so the header adds its own.
+    const fullWidth = /padding:28px 0 /.test(html.slice(boxAt, boxEnd));
+    const wrap = '<div style="position:relative;margin-bottom:14px' + (fullWidth ? ';padding:0 20px' : '') + '">' + header + '</div>';
+    html = html.slice(0, boxEnd) + wrap + html.slice(boxEnd);
+  }
+}
 
 // ---------- Readable template: a comment before each screen and sheet ----------
 // The template is one long tree, so these comments make each screen easy to find (search for "SCREEN:").

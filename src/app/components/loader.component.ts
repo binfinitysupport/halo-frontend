@@ -1,6 +1,7 @@
 // Loading indicators for the admin.
 // - <app-loader>: a spinner card shown where a page's content will appear, while its first load runs.
 // - <app-progress-bar>: a thin bar at the top of the screen while any API request runs (see core/loading.ts).
+// - <app-action-loader>: a "Please wait…" spinner over the page while an action (approve, save, credit…) runs.
 import { Component, inject, input } from '@angular/core';
 import { LoadingService } from '../core/loading';
 
@@ -27,5 +28,23 @@ export class LoaderComponent {
   template: `<div class="progress-bar" [class.on]="loading.busy()"><span></span></div>`,
 })
 export class ProgressBarComponent {
+  readonly loading = inject(LoadingService);
+}
+
+// "Please wait…" spinner over the whole admin while an action request runs (LoadingService.actionBusy).
+// It blocks clicks at once (so an action is not sent twice) and fades in after a short delay, so quick actions do not flash.
+@Component({
+  selector: 'app-action-loader',
+  standalone: true,
+  template: `
+    <div class="action-loader" [class.on]="loading.actionBusy()" role="status" aria-live="polite">
+      <div class="action-loader-card">
+        <div class="loader-ring"><span></span></div>
+        <div class="loader-text">Please wait…</div>
+      </div>
+    </div>
+  `,
+})
+export class ActionLoaderComponent {
   readonly loading = inject(LoadingService);
 }

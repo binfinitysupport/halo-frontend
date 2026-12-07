@@ -1,6 +1,7 @@
 // Side panel with one user's details, opened from the Users page.
 // The user comes in as `user` (a row of the Users list, POST {journeyApiUrl}/adminAvengers {screen: "Users"}).
-// Tab "Profile & wallets": account facts, a form to credit/debit a wallet, and Reset password / Freeze buttons.
+// Tab "Profile & wallets": account facts, a form to credit/debit a wallet, and Reset password / Freeze buttons
+// (Freeze calls POST {journeyApiUrl}/adminUpdateUserStatus).
 // Tab "Team": the team stats, who invited the user, and the team levels.
 // After a change it emits `changed` so the Users list reloads (and the drawer gets the new values).
 import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
@@ -11,6 +12,7 @@ import { UiStore } from '../core/ui.store';
 import { TeamLevel, UserRow } from '../core/models';
 import { KYC_LABEL, KYC_TAG, dateOnly, dialCodeOf, fmt, initials, tagStyle } from '../core/format';
 import { IconComponent } from './icon.component';
+import { pointsFromMembers, starLabelOf } from '../core/points';
 
 type Tab = 'profile' | 'team';
 type WalletKey = 'flexible' | 'active';
@@ -260,6 +262,16 @@ export class UserDrawerComponent implements OnInit {
     ];
   });
 
+  // The user's Points mall total: members of team levels L1 … L6 × 3, 2, 2, 2, 1, 1 PM (see core/points.ts).
+  points = computed(() => {
+    const membersPerGeneration = [0, 0, 0, 0, 0, 0];
+    for (const teamLevel of this.user().levels) {
+      const generation = Number(teamLevel.level.replace(/\D/g, '')); // "L2" -> 2
+      if (generation >= 1 && generation <= 6) membersPerGeneration[generation - 1] += teamLevel.members;
+    }
+    return pointsFromMembers(membersPerGeneration);
+  });
+
   // The boxes at the top of the Profile tab.
   profileStats = computed(() => {
     const user = this.user();
@@ -271,6 +283,8 @@ export class UserDrawerComponent implements OnInit {
       { label: 'KYC', value: KYC_LABEL[user.kycStatus] },
       { label: 'Joined', value: dateOnly(user.joined) },
       { label: 'Status', value: user.status === 'frozen' ? 'Frozen' : 'Active' },
+      { label: 'Points mall', value: `${fmt(this.points(), 0)} PM` },
+      { label: 'Star level', value: starLabelOf(this.points()) },
     ];
   });
 
@@ -319,13 +333,18 @@ export class UserDrawerComponent implements OnInit {
     this.note.set('');
   }
 
-  // Freeze / Unfreeze button.
+  // Freeze / Unfreeze button: POST {journeyApiUrl}/adminUpdateUserStatus with the user's UUID and the new status
+  // (status false = freeze, true = make active again). The popup shows the prototype's text: "Account frozen" or
+  // "Account unfrozen" (the server's own message, e.g. "inActive the user Successfully", is not shown).
   toggleFreeze(): void {
-    const nextStatus = this.frozen() ? 'active' : 'frozen';
-    this.runAction(
-      this.api.patch(`/users/${this.user().id}`, { status: nextStatus }),
-      nextStatus === 'active' ? 'Account unfrozen' : 'Account frozen'
-    );
+    const activate = this.frozen();
+    this.api.adminPost('/adminUpdateUserStatus', { userId: this.user().uuid, status: activate }).subscribe({
+      next: () => {
+        this.ui.toast(activate ? 'Account unfrozen' : 'Account frozen');
+        this.changed.emit();
+      },
+      error: (error) => this.ui.toast(errorMessage(error)),
+    });
   }
 
   // Reset password button: the backend sends the user a reset link.

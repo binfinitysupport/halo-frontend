@@ -548,6 +548,9 @@ interface AvengersProfileData {
   userId: string;
   todaysEarnings: number | string;
   cumulativeIncome: number | string;
+  telegramLinkOne?: string;     // Telegram channel link (Profile › Support › Stay updated: Telegram channel)
+  telegramLinkTwo?: string;     // Telegram support link (Profile › Support › Telegram support)
+  telegramLinkThree?: string;   // a third Telegram link; not shown yet
   kycData?: AvengersKycRecord | null; // the submitted KYC; { status: "Not Submited" } when there is none
 }
 
@@ -577,6 +580,8 @@ export interface ProfileInfo {
   todayEarnings: number;
   cumulativeIncome: number;
   kyc: KycRecord;
+  telegramSupport: string;  // telegramLinkTwo: "Message our support desk" ('' when the API sends none)
+  telegramChannel: string;  // telegramLinkOne: "Official news and announcements" ('' when the API sends none)
 }
 
 export class JourneyApi {
@@ -772,7 +777,7 @@ export class JourneyApi {
   }
 
     // The Profile screen's data (POST /avengers with screen "profile"): the phone and country, the user id (shown as the UUID),
-  // and today's and cumulative earnings. Called when the Profile screen opens.
+  // today's and cumulative earnings, and the Telegram links of the Support sheet. Called when the Profile screen opens.
   async loadProfileInfo(): Promise<ProfileInfo> {
     const session = readSession();
     if (!session) throw new UserApiError('Please log in again.', 401);
@@ -793,6 +798,8 @@ export class JourneyApi {
         certificateType: String(data.kycData?.certificateType || ''),
         certificateNumber: String(data.kycData?.certificateNumber || ''),
       },
+      telegramSupport: String(data.telegramLinkTwo || ''),
+      telegramChannel: String(data.telegramLinkOne || ''),
     };
   }
 
