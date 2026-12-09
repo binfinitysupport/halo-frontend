@@ -283,6 +283,7 @@ interface AvengersTeamUser {
   phone: string;             // digits only, without the country code
   registeredAt: string;      // ISO date-time
   userLevel?: string | null; // "Level1" to "Level4", or null for a member without a plan
+  isDeposited?: boolean;     // true once the member has deposited: a valid member (only they earn points)
   depositAmount: number | string;
   teamCount: number | string;
 }
@@ -309,6 +310,7 @@ export interface TeamUser {
   phone: string;
   registeredAt: number;      // ms since epoch
   userLevel: string | null;
+  isDeposited: boolean;      // a valid member: only deposited members earn Points mall points
   depositAmount: number;
   teamCount: number;
 }
@@ -857,6 +859,7 @@ export class JourneyApi {
         phone: String(user.phone || ''),
         registeredAt: toEpochMs(user.registeredAt) ?? 0,
         userLevel: user.userLevel ?? null,
+        isDeposited: user.isDeposited === true,
         depositAmount: Number(user.depositAmount) || 0,
         teamCount: Number(user.teamCount) || 0,
       }))),

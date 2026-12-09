@@ -7,6 +7,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { journeyApi } from '../user/user-api';
 
 /** What the backend returns after a successful admin login. */
 interface AdminSession {
@@ -29,13 +30,17 @@ export class AdminAuthService {
       .pipe(tap((session) => this.saveSession(session)));
   }
 
-  /** Forgets the session and opens the user app's login form. */
+  /**
+   * Forgets the session and opens the user app's login form. An admin who logged in through the user app's login form
+   * also has that login saved in sessionStorage (halo.journeySession, role "admin"); it is removed too.
+   */
   logout(): void {
     try {
       localStorage.removeItem(SESSION_STORAGE_KEY);
     } catch {
       // localStorage can be unavailable (e.g. some private-browsing modes); nothing to clear then.
     }
+    journeyApi.signOut();
     this.router.navigate(['/'], { queryParams: { mode: 'login' } });
   }
 

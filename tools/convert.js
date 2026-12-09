@@ -210,8 +210,8 @@ patchOnce("const referral = `https://binfinity.app/reg?tid=${user.code}`;", "con
 patchOnce("}), popup,", "}), popup, popupSlides: this.popupSlides(),");
 // ---- Client audit (round 2): subscription, strategy, home, login, profile, partners ----
 // Subscription: one "In amount" value per level. Level2 (GOLD) and Level3 (PLATINUM) use the audit's balances, transaction
-// limit and amounts (4.14 and 10.8). Level1 (SILVER) and Level4 (OBSIDIAN) use the single values from the audit.
-patchOnce("inAmt:'1.085 ~ 1.12'", "inAmt:'1.085'");
+// limit and amounts (4.14 and 10.8). Level1 (SILVER) is 1.12 and Level4 (OBSIDIAN) is 24.75.
+patchOnce("inAmt:'1.085 ~ 1.12'", "inAmt:'1.12'");
 patchOnce("bal:210, balRange:'0 ~ 210'", "bal:230, balRange:'0 ~ 230'");
 patchOnce("inAmt:'3.57 ~ 3.78'", "inAmt:'4.14'");
 patchOnce("bal:480, balRange:'0 ~ 480'", "bal:540, balRange:'0 ~ 540'");
@@ -224,15 +224,23 @@ patchOnce("note:'Standard · 120 min cycle', cycle:120,", "note:'Standard · 1 m
 patchOnce("note:'Reduced by 30 minutes', cycle:90,", "note:'Reduced by 30 seconds', cycle:'30 sec',");
 patchOnce("note:'Reduced by 60 minutes', cycle:60,", "note:'Reduced by 15 seconds', cycle:'15 sec',");
 patchOnce("['Strategy cycle', res.cycle + ' min']", "['Strategy cycle', String(res.cycle)]");
-// Transfer sheet: MAX fills in the Active strategy balance (the balance the sheet shows as Available).
-patchOnce("transferMax: () => this.upd('transfer', {amt: String(Math.floor(W.flexible * 100) / 100)}),", "transferMax: () => this.upd('transfer', {amt: String(Math.floor(W.active * 100) / 100)}),");
+// Transfer sheet: Available and MAX use the Flexible wallet (flexibleWallet from the history API), as in the prototype.
 // Order sheet "Est. profit": a fixed value per level (Level1 1.12, Level2 4.14, Level3 10.8, Level4 24.75 USDT).
 patchOnce("est: '+' + this.fmt(tc.amount * tc.y1 / 100) + ' ~ ' + this.fmt(tc.amount * tc.y2 / 100)}",
   "est: ({1:'+1.12', 2:'+4.14', 3:'+10.8', 4:'+24.75'})[tc.i] || ('+' + this.fmt(tc.amount * tc.y1 / 100) + ' ~ ' + this.fmt(tc.amount * tc.y2 / 100))}");
 patchOnce("inAmt:'9.12 ~ 9.60'", "inAmt:'10.8'");
-patchOnce("inAmt:'23.1 ~ 24.75'", "inAmt:'23.1'");
-// Subscription top-right text: "You have N active Strategy" when more than one plan is active.
-patchOnce("curLevelName: owned.length > 1 ? owned.length + ' plans active' : VL(curLevel),", "curLevelName: owned.length > 1 ? 'You have ' + owned.length + ' active Strategy' : 'You are ' + VL(curLevel),");
+patchOnce("inAmt:'23.1 ~ 24.75'", "inAmt:'24.75'");
+// Deposits are shown as the API sends them, not rounded to a whole number (1.50 → "1.5", not "2"):
+// the Strategy card's active balance and the Subscription conditions' progress ("1.5 / 70"). See fmtAmount().
+patchOnce("activeShort: this.fmt(W.active, 0)", "activeShort: this.fmtAmount(W.active)");
+patchOnce("cur: c.money ? this.fmt(c.cur, 0) : String(c.cur)", "cur: c.money ? this.fmtAmount(c.cur) : String(c.cur)");
+// Customer support: the support icon in every screen's header and "Contact customer care" in the Forgot password popup
+// open the B-Infinity Telegram channel (instead of the prototype's chat sheet).
+patchOnce("openChat: () => this.sheet('chat')", "openChat: () => this.openLink('https://t.me/CometAGS_Channel', 'Telegram channel')");
+patchOnce("'Contact customer care', () => this.sheet('chat'))", "'Contact customer care', () => { this.setState({sheet: null}); this.openLink('https://t.me/CometAGS_Channel', 'Telegram channel'); })");
+// Subscription top-right text: "You have N active Strategy", where N counts only the activated levels (B1–B4).
+// The free trial (plan 0) is not a real strategy, so it is not counted; with no level activated it shows "You are <plan>".
+patchOnce("curLevelName: owned.length > 1 ? owned.length + ' plans active' : VL(curLevel),", "curLevelName: owned.filter(i => i > 0).length > 0 ? 'You have ' + owned.filter(i => i > 0).length + ' active Strategy' : 'You are ' + VL(curLevel),");
 // Strategy: the free trial card leaves the list once the trial is completed (only purchased levels stay).
 patchOnce("|| (b.i - a.i));\n    const readyN", "|| (b.i - a.i)).filter(c => !c.trialDone);\n    const readyN");
 // Home banner "POINTS MALL" opens the Points mall page.
@@ -277,13 +285,15 @@ patchOnce("go: () => this.toast('Opening WhatsApp support')}", "go: () => this.o
 patchOnce("go: () => this.toast('Opening Telegram support')}", "go: () => this.openLink((s.supportLinks || {}).telegram, 'Telegram support')}");
 patchOnce("go: () => this.toast('Opening B-Infinity Telegram channel')}", "go: () => this.openLink((s.supportLinks || {}).channel, 'Telegram channel')}");
 // Points mall: the points are worked out from the user's real team (UserAppComponent.go('points') loads the teams API
-// into s.pointsView): members of generations 1–6 × 3, 2, 2, 2, 1, 1 PM. "This week" counts the members who joined in
-// the last 7 days the same way. Team members and From Level 1 follow from the same counts.
+// into s.pointsView). Only valid members (isDeposited: true) earn points: valid members of generations 1–6 × 3, 2, 2, 2,
+// 1, 1 PM. "This week" counts the valid members who joined in the last 7 days the same way, and so does From Level 1.
+// Team Partners still shows every member (MEM).
 patchOnce("const RATE = [3, 2, 2, 2, 1, 1], MEM = [24, 31, 18, 9, 5, 2], pts = MEM.reduce((a, n, i) => a + n * RATE[i], 0);",
-  "const RATE = [3, 2, 2, 2, 1, 1], PV = s.pointsView || {}, MEM = PV.members || [0, 0, 0, 0, 0, 0], pts = MEM.reduce((a, n, i) => a + n * (RATE[i] || 0), 0), WEEK = (PV.joinedThisWeek || []).reduce((a, n, i) => a + n * (RATE[i] || 0), 0);");
+  "const RATE = [3, 2, 2, 2, 1, 1], PV = s.pointsView || {}, MEM = PV.members || [0, 0, 0, 0, 0, 0], VALID = PV.validMembers || [0, 0, 0, 0, 0, 0], pts = VALID.reduce((a, n, i) => a + n * (RATE[i] || 0), 0), WEEK = (PV.validJoinedThisWeek || []).reduce((a, n, i) => a + n * (RATE[i] || 0), 0);");
 patchOnce("ptsStats: [['This week', '+18 PM']", "ptsStats: [['This week', '+' + WEEK + ' PM']");
-// Partners "Total Points Redemption": the same points total as the Points mall (members of generations 1–6 × 3, 2, 2, 2, 1, 1).
-patchOnce("{k:'Total Points Redemption', v:'300 pts'}", "{k:'Total Points Redemption', v: gens.reduce((a, g, i) => a + g.t * ([3, 2, 2, 2, 1, 1][i] || 0), 0).toLocaleString('en-US') + ' pts'}");
+patchOnce("['From Level 1', MEM[0] * RATE[0] + ' PM']", "['From Level 1', VALID[0] * RATE[0] + ' PM']");
+// Partners "Total Points Redemption": the same points total as the Points mall (valid members of generations 1–6 × 3, 2, 2, 2, 1, 1).
+patchOnce("{k:'Total Points Redemption', v:'300 pts'}", "{k:'Total Points Redemption', v: gens.reduce((a, g, i) => a + (g.valid || 0) * ([3, 2, 2, 2, 1, 1][i] || 0), 0).toLocaleString('en-US') + ' pts'}");
 if (/DCLogic/.test(logic)) throw new Error('DCLogic left');
 // The header every generated logic file starts with (@ts-nocheck: the prototype code is plain JavaScript).
 logic = `// @ts-nocheck
@@ -489,6 +499,8 @@ patchHtmlOnce('<svg width="172" height="172" viewBox="0 0 29 29" shape-rendering
 patchHtmlOnce('<span style="color:rgba(255,255,255,.5)">Available @if (uShow(vm.flexStr)) {<span class="sc-interp">{{ vm.flexStr }}</span>}</span></div><div style="height:50px;border-radius:14px;background:#18191C;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center"><input [value]="vm.wd.amt"', '<span style="color:rgba(255,255,255,.5)">Available @if (uShow(vm.withdrawBalanceStr)) {<span class="sc-interp">{{ vm.withdrawBalanceStr }}</span>}</span></div><div style="height:50px;border-radius:14px;background:#18191C;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center"><input [value]="vm.wd.amt"');
 // Deposit sheet: the minimum in the instructions comes from the deposits API (vm.depMin), not the prototype's fixed "70 USDT".
 patchHtmlOnce('The minimum recharge amount is 70 USDT. Deposits require', 'The minimum recharge amount is {{ vm.depMin }}. Deposits require');
+// Strategy, no subscription yet (e.g. only the free bonus claimed): point at the B1 - B4 subscriptions, not "BI Core".
+patchHtmlOnce('Unlock BI Core to start daily strategy orders.', 'Unlock B1 - B4 Subscription to start daily strategy orders.');
 // Withdraw sheet: the minimum in the instructions comes from the withdrawal API (vm.withdrawMinStr), not the prototype's "20 USDT".
 patchHtmlOnce('The minimum withdrawal amount per transaction is 20 USDT to 50,000 USDT.', 'The minimum withdrawal amount per transaction is {{ vm.withdrawMinStr }} USDT to 50,000 USDT.');
 // Register screen: the "Auto-filled from invite link" label only shows when a referral code is present.
@@ -619,18 +631,6 @@ patchHtmlOnce('>Flexible wallet</div><div style="font-size:17px;font-weight:800;
 patchHtmlOnce('Wallet address ·&nbsp; USDT, USDC via BEP20&nbsp; &amp; TRC20&nbsp;', 'Wallet address ·&nbsp; USDT via BEP20&nbsp; &amp; TRC20');
 // Order logs: "Income" is "Net Income".
 patchHtmlOnce('>Income</div><div style="font-size:14px;font-weight:800;color:#4C8DFF;', '>Net Income</div><div style="font-size:14px;font-weight:800;color:#4C8DFF;');
-// Transfer sheet: the "Available" balance under Amount is the Active strategy wallet (both its @if test and its text).
-{
-  const transferAt = html.indexOf('@if (vm.sheetTransfer) {');
-  if (transferAt < 0) throw new Error('transfer sheet not found');
-  const transferEnd = html.indexOf('@if (vm.sheetDeposit)', transferAt);
-  const sheet = html.slice(transferAt, transferEnd);
-  const flexShown = '@if (uShow(vm.flexStr)) {<span class="sc-interp">{{ vm.flexStr }}</span>}';
-  if (transferEnd < 0 || sheet.split(flexShown).length !== 2) throw new Error('transfer balance not found');
-  html = html.slice(0, transferAt)
-    + sheet.replace(flexShown, '@if (uShow(vm.activeStr)) {<span class="sc-interp">{{ vm.activeStr }}</span>}')
-    + html.slice(transferEnd);
-}
 // Profile: the Gmail icon (its first two letters) and the Gmail address, in place of the B-Infinity logo.
 patchHtmlOnce('font-size:11px;line-height:1;letter-spacing:-0.22px;color:#fff;text-shadow:0.66px 1.32px 0.9px rgba(5,12,34,.72)">Bi</div><div style="font-size:15px;font-weight:800">B-Infinity</div>',
   'font-size:11px;line-height:1;letter-spacing:-0.22px;color:#fff;text-shadow:0.66px 1.32px 0.9px rgba(5,12,34,.72)">@if (uShow(vm.emailInitials)) {<span class="sc-interp">{{ vm.emailInitials }}</span>}</div><div style="font-size:15px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">@if (uShow(vm.userEmail)) {<span class="sc-interp">{{ vm.userEmail }}</span>}</div>');
@@ -790,6 +790,14 @@ ${scopedAppCss}
 .u-loading .loader { min-height: 0; background: transparent; border: 0; animation: none; }
 /* The top bar shows at once while a call runs (no fade, which can stay at 0 in a background tab). Scoped to the user app. */
 .u-root .progress-bar.on { opacity: 1; transition: none; }
+/* Chrome on Android opens Google's "Touch to Search" panel at the bottom of the page when a tap lands on selectable text.
+   The app is tap-only (addresses, codes, UUID and referral link have Copy buttons), so its text is not selectable;
+   form fields stay selectable and editable. */
+.u-root { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Chrome on Android draws a rectangular highlight over whatever is tapped (cards, buttons, icons), which ignores their
+   rounded corners. The app has its own pressed looks, so the browser's tap highlight is turned off. */
+.u-root, .u-root * { -webkit-tap-highlight-color: transparent; }
+.u-root input, .u-root textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 `);
 
 // Font files the CSS references; copy these into src/assets/fonts/ if the prototype's fonts change.

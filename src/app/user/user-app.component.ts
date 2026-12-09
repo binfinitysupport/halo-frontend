@@ -263,9 +263,16 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     this.afterSignIn();
   }
 
+  // Log out: removes the saved login (sessionStorage) and forgets everything loaded for this user, so the next user
+  // who logs in on this tab never sees the previous user's history, orders, profile, banners or deposit networks.
   signOut(): void {
     journeyApi.signOut();
     this.stopDepositWatch();
+    this.historyCache = null;
+    this.strategyOrdersCache = null;
+    this.profileLoaded = false;
+    this.apiContent = null;
+    this.depositOptions = null;
     this.setState({
       user: null, popupOpen: false, tx: null, bills: [], authMode: 'login',
       wallet: { flexible: 0, active: 0, today: 0, cumulative: 0 },
@@ -407,6 +414,8 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       journeyApi.loadSubscriptionInfo()
         .then((info) => {
           this.applySubscriptionInfo(info);
+          // Subscription always opens on B1 (plan index 1; 0 is the free trial), not on the last plan viewed.
+          this.setState({ planIdx: 1 });
           super.go('plans', extra);
         })
         .catch((error) => this.toast(error.message));
@@ -474,13 +483,16 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
 
   // The Partners screen's data: the statistics, the generations, and the team list rows. The list is only shown for the
   // generation the API sent it for; the other generations use their statistics only.
-  // The Points mall's data: the members of each of the six generations (the prototype gives 3, 2, 2, 2, 1 and 1 PM per
-  // member of generations 1 to 6), and the members who joined in the last 7 days ("This week").
-  private pointsViewOf(info: TeamInfo): { members: number[]; joinedThisWeek: number[] } {
+  // The Points mall's data. Points are given only for valid members (isDeposited: true in teamList): 3, 2, 2, 2, 1 and
+  // 1 PM per valid member of generations 1 to 6. "This week" counts the valid members who joined in the last 7 days.
+  // "Team Partners" still shows every member (members).
+  private pointsViewOf(info: TeamInfo): { members: number[]; validMembers: number[]; validJoinedThisWeek: number[] } {
     const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const valid = info.users.map((users) => users.filter((user) => user.isDeposited));
     return {
       members: info.gens.map((gen) => gen.t),
-      joinedThisWeek: info.users.map((users) => users.filter((user) => user.registeredAt >= weekAgo).length),
+      validMembers: valid.map((users) => users.length),
+      validJoinedThisWeek: valid.map((users) => users.filter((user) => user.registeredAt >= weekAgo).length),
     };
   }
 
@@ -490,7 +502,8 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       todayDepositors: info.todayDepositors,
       personalCommission: info.personalCommission,
       totalDeposits: info.totalDeposits,
-      gens: info.gens,
+      // valid: the generation's deposited members, for "Total Points Redemption" (points count valid members only)
+      gens: info.gens.map((gen, index) => ({ ...gen, valid: (info.users[index] || []).filter((user) => user.isDeposited).length })),
       members: info.users.map((users) => users.map((user) => this.teamMemberRow(user))), // per generation
     };
   }
@@ -867,7 +880,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     if (!toWallet && String(form.to) === me) return this.toast('You cannot transfer to your own account');
     const minimum = toWallet ? 10 : 70;
     if (amount < minimum) return this.toast('Minimum transfer amount is ' + minimum + ' USDT');
-    if (amount > this.state.wallet.active) return this.toast('Insufficient balance'); // the sheet's Available is the Active strategy balance
+    if (amount > this.state.wallet.flexible) return this.toast('Insufficient balance'); // the sheet's Available is the Flexible wallet (flexibleWallet)
     if (!form.fund) return this.toast('Enter your fund password');
     journeyApi.convertEarnings({
       type: toWallet ? 'isConverted' : 'isTransfer',
@@ -996,6 +1009,13 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     let format = this.numberFormats.get(d);
     if (!format) this.numberFormats.set(d, (format = new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })));
     return format.format(n);
+  }
+
+  // An amount as the API sends it, without rounding to a whole number and without trailing zeros:
+  // 1.50 → "1.5", 70 → "70", 1100 → "1,100", 0.25 → "0.25" (at most 2 decimals, like the API's amounts).
+  private amountFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  fmtAmount(n: number): string {
+    return this.amountFormat.format(Number(n) || 0);
   }
 
   // The view model the template reads (vm.something). Rebuilt only when the state has changed.

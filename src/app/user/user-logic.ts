@@ -1275,7 +1275,7 @@ export class UserAppLogic {
                 ], top: 'blue'
             },
             {
-                metal: 'SILVER', bal: 70, balRange: '0 ~ 70', dep: 0, gen: 0, tx: '70', orders: 1, yld: '1.55% ~ 1.6%', inAmt: '1.085', gas: '~ 6%', single: '20 ~ 5,000', card: [
+                metal: 'SILVER', bal: 70, balRange: '0 ~ 70', dep: 0, gen: 0, tx: '70', orders: 1, yld: '1.55% ~ 1.6%', inAmt: '1.12', gas: '~ 6%', single: '20 ~ 5,000', card: [
                     '#26282C', '#050506'
                 ], m: [
                     '#FFFFFF', 'var(--acc-l,#A3A9B3)', 'var(--acc-d1,#454A52)'
@@ -1296,7 +1296,7 @@ export class UserAppLogic {
                 ], top: 'blue'
             },
             {
-                metal: 'OBSIDIAN', bal: 1100, balRange: '0 ~ 1,100', dep: 0, gen: 4, tx: '1,100', orders: 1, yld: '2.1% ~ 2.25%', inAmt: '23.1', gas: '~ 6%', single: '20 ~ 30,000', card: [
+                metal: 'OBSIDIAN', bal: 1100, balRange: '0 ~ 1,100', dep: 0, gen: 4, tx: '1,100', orders: 1, yld: '2.1% ~ 2.25%', inAmt: '24.75', gas: '~ 6%', single: '20 ~ 30,000', card: [
                     '#26282C', '#050506'
                 ], m: [
                     '#FFFFFF', 'var(--acc-l,#A3A9B3)', 'var(--acc-d1,#454A52)'
@@ -1441,12 +1441,12 @@ export class UserAppLogic {
             },
         };
         return {
-            curLevelName: owned.length > 1 ? 'You have ' + owned.length + ' active Strategy' : 'You are ' + VL(curLevel),
+            curLevelName: owned.filter(i => i > 0).length > 0 ? 'You have ' + owned.filter(i => i > 0).length + ' active Strategy' : 'You are ' + VL(curLevel),
             plansRef: this.plansRef, showGuideLink: !/^(blob:|data:|file:)/.test(location.href) && !document.querySelector('script[data-bundled]') && !/B-Infinity App/.test(decodeURIComponent(location.pathname)), deviceZoom: String(s.deviceZoom),
             goPlans: () => this.go('plans'),
             resetIn: hh + 'h ' + String(mm).padStart(2, '0') + 'm',
             taskTodayStr: this.fmt(s.taskToday), ordersLeft: readyN + ' of ' + taskCardsArr.length + ' ready', ordersLeftColor: readyN ? '#16C784' : 'rgba(255,255,255,.6)',
-            timerLabel: locked24 ? (cdMs ? 'Next order in ' + cdStr : 'All orders done') : readyN + (readyN === 1 ? ' order ready' : ' orders ready'), timerColor: locked24 ? '#fff' : '#16C784', timerBorder: locked24 ? 'rgba(255,255,255,.12)' : 'rgba(22,199,132,.4)', activeShort: this.fmt(W.active, 0),
+            timerLabel: locked24 ? (cdMs ? 'Next order in ' + cdStr : 'All orders done') : readyN + (readyN === 1 ? ' order ready' : ' orders ready'), timerColor: locked24 ? '#fff' : '#16C784', timerBorder: locked24 ? 'rgba(255,255,255,.12)' : 'rgba(22,199,132,.4)', activeShort: this.fmtAmount(W.active),
             noTaskCards: taskCardsArr.length === 0, subsCount: taskCardsArr.length + (taskCardsArr.length === 1 ? ' plan' : ' plans') + ' · swipe',
             taskCards: taskCardsArr.map(c => ({
                 border: c.left > 0 ? 'rgba(22,199,132,.45)' : 'rgba(255,255,255,.1)', name: VL(c.i), tier: 'STRATEGY MEMBERSHIP', isTrial: !!c.p.trial, yield: c.p.yld, amount: c.p.trial ? 'Free' : this.fmt(c.amount, 0) + ' USDT', statusLabel: c.p.trial ? (c.trialDone ? 'Free trial' : 'One-time trial order') : c.left > 0 ? 'Daily order' : 'Next order available in', statusValue: c.p.trial ? (c.trialDone ? 'Completed · 3 USDT earned' : 'Ready to create') : c.left > 0 ? 'Ready to create' : fmtCd(c.cd), statusColor: c.left > 0 ? '#16C784' : '#fff',
@@ -1602,7 +1602,7 @@ export class UserAppLogic {
             planIsTrial: !!sp.trial, planNotTrial: !sp.trial, giftObj: sp.trial ? this.giftObj() : null, benefitsTitle: sp.trial ? 'Free-trial level benefits' : 'Level benefits',
             metStr: `${metN} of ${spConds.length} met`, metColor: metN === spConds.length ? '#16C784' : 'rgba(255,255,255,.6)',
             planConds: spConds.map(c => ({
-                ...c, n: String(c.n), cur: c.money ? this.fmt(c.cur, 0) : String(c.cur), need: c.money ? this.fmt(c.need, 0) : String(c.need),
+                ...c, n: String(c.n), cur: c.money ? this.fmtAmount(c.cur) : String(c.cur), need: c.money ? this.fmt(c.need, 0) : String(c.need),
                 w: Math.min(100, c.cur / c.need * 100).toFixed(1) + '%', barBg: c.met ? 'linear-gradient(90deg,#0E9F6A,#16C784)' : 'linear-gradient(90deg,#163F80,#4C8DFF)', curColor: c.met ? '#16C784' : '#fff',
                 tag: c.met ? '✓ Met' : 'In progress', tagBg: c.met ? 'rgba(22,199,132,.15)' : '#1E1F23', tagColor: c.met ? '#16C784' : 'rgba(255,255,255,.7)', border: c.met ? 'rgba(22,199,132,.35)' : 'rgba(255,255,255,.09)'
             })),
@@ -1802,7 +1802,9 @@ export class UserAppLogic {
                     3, 2, 2, 2, 1, 1
                 ], PV = s.pointsView || {}, MEM = PV.members || [
                     0, 0, 0, 0, 0, 0
-                ], pts = MEM.reduce((a, n, i) => a + n * (RATE[i] || 0), 0), WEEK = (PV.joinedThisWeek || []).reduce((a, n, i) => a + n * (RATE[i] || 0), 0);
+                ], VALID = PV.validMembers || [
+                    0, 0, 0, 0, 0, 0
+                ], pts = VALID.reduce((a, n, i) => a + n * (RATE[i] || 0), 0), WEEK = (PV.validJoinedThisWeek || []).reduce((a, n, i) => a + n * (RATE[i] || 0), 0);
                 const ST = [
                     150, 350, 800, 1100, 1800, 4000
                 ], SAL = [
@@ -1830,7 +1832,7 @@ export class UserAppLogic {
                         ], [
                             'Team Partners', String(MEM.reduce((a, b) => a + b, 0))
                         ], [
-                            'From Level 1', MEM[0] * RATE[0] + ' PM'
+                            'From Level 1', VALID[0] * RATE[0] + ' PM'
                         ]
                     ].map(([k, v]) => ({
                         k, v
@@ -1864,7 +1866,7 @@ export class UserAppLogic {
                     }
                 };
             }),
-            openChat: () => this.sheet('chat'), openLang: () => this.sheet('lang'), langFlag: lang.flag, langFlagUrl: this.flag(lang.flag), regFlagUrl: this.flag(R.iso), loginFlagUrl: this.flag(L.iso), kycFlagUrl: this.flag(K.iso),
+            openChat: () => this.openLink('https://t.me/CometAGS_Channel', 'Telegram channel'), openLang: () => this.sheet('lang'), langFlag: lang.flag, langFlagUrl: this.flag(lang.flag), regFlagUrl: this.flag(R.iso), loginFlagUrl: this.flag(L.iso), kycFlagUrl: this.flag(K.iso),
             // register
             reg: R, invite: s.invite, inviteLocked: s.inviteLocked, onInvite: (e) => this.setState({
                 invite: e.target.value
@@ -1931,7 +1933,12 @@ export class UserAppLogic {
             toggleRemember: () => this.upd('login', {
                 remember: !L.remember
             }), rememberBg: L.remember ? 'var(--acc,#6B7280)' : 'transparent', rememberBorder: L.remember ? 'var(--acc,#6B7280)' : 'rgba(255,255,255,.35)',
-            openForgot: () => this.info('Forgot password', 'For your security, login passwords are reset by our support team. Chat with customer care and we will verify your account.', 'Contact customer care', () => this.sheet('chat')),
+            openForgot: () => this.info('Forgot password', 'For your security, login passwords are reset by our support team. Chat with customer care and we will verify your account.', 'Contact customer care', () => {
+                this.setState({
+                    sheet: null
+                });
+                this.openLink('https://t.me/CometAGS_Channel', 'Telegram channel');
+            }),
             submitLogin, goRegisterMode: () => this.setState({
                 authMode: 'register'
             }),
@@ -2201,7 +2208,7 @@ export class UserAppLogic {
                 }, {
                     k: 'Total partner deposits', v: this.fmt(TV.totalDeposits) + ' USDT'
                 }, {
-                    k: 'Total Points Redemption', v: gens.reduce((a, g, i) => a + g.t * ([
+                    k: 'Total Points Redemption', v: gens.reduce((a, g, i) => a + (g.valid || 0) * ([
                         3, 2, 2, 2, 1, 1
                     ][i] || 0), 0).toLocaleString('en-US') + ' pts'
                 }, {
@@ -2426,7 +2433,7 @@ export class UserAppLogic {
             }),
             transferMinPh: T.mode === 'user' ? 'Minimum 70' : 'Minimum 10', transferMinText: T.mode === 'user' ? 'Minimum transfer to another user is 70 USDT.' : 'Minimum transfer between wallets is 10 USDT.',
             transferMax: () => this.upd('transfer', {
-                amt: String(Math.floor(W.active * 100) / 100)
+                amt: String(Math.floor(W.flexible * 100) / 100)
             }),
             submitTransfer: () => this.sendTransfer(T),
             depNets: NETS.map((n, i) => ({

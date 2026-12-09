@@ -113,3 +113,11 @@
 .u-loading .loader { min-height: 0; background: transparent; border: 0; animation: none; }
 /* The top bar shows at once while a call runs (no fade, which can stay at 0 in a background tab). Scoped to the user app. */
 .u-root .progress-bar.on { opacity: 1; transition: none; }
+/* Chrome on Android opens Google's "Touch to Search" panel at the bottom of the page when a tap lands on selectable text.
+   The app is tap-only (addresses, codes, UUID and referral link have Copy buttons), so its text is not selectable;
+   form fields stay selectable and editable. */
+.u-root { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Chrome on Android draws a rectangular highlight over whatever is tapped (cards, buttons, icons), which ignores their
+   rounded corners. The app has its own pressed looks, so the browser's tap highlight is turned off. */
+.u-root, .u-root * { -webkit-tap-highlight-color: transparent; }
+.u-root input, .u-root textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
