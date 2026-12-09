@@ -1,0 +1,674 @@
+# Vietnamese (Tiếng Việt) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Tạo tài khoản
+Đăng ký để bắt đầu trên B-Infinity
+Số điện thoại
+Nhập số điện thoại
+Email
+Nhập email hợp lệ
+Mật khẩu đăng nhập
+Ký tự bất kỳ
+Mật khẩu quỹ
+Chỉ số
+Mã mời
+Nhập mã mời
+Tự động điền từ liên kết mời
+Mã xác minh
+Nhập mã
+Tôi đồng ý với
+Thỏa thuận dịch vụ
+và
+Chính sách quyền riêng tư
+Điều khoản sử dụng
+Đăng ký ngay
+Đã có tài khoản?
+Đăng nhập ngay
+Đăng nhập
+Mật khẩu
+Nhập mật khẩu
+Ghi nhớ tài khoản
+Quên mật khẩu?
+Chưa có tài khoản?
+Khi đăng nhập, tôi đồng ý với điều khoản của B-Infinity
+Tìm quốc gia hoặc mã
+Chọn quốc gia / khu vực
+Chọn quốc tịch
+Gmail
+
+# ---- Header, navigation ----
+Trang chủ
+Gói đăng ký
+Chiến lược
+Đối tác
+Tài sản
+Hồ sơ
+Hỗ trợ
+Ngôn ngữ
+Chăm sóc khách hàng
+Đang tải…
+Quay lại hồ sơ
+
+# ---- Home ----
+Số dư chiến lược đang hoạt động · USDT
+hôm nay
+{0}% hôm nay
+Chào mừng đến với nền tảng B-Infinity
+Chào mừng đến với B-Infinity — hoàn tất KYC để mở khóa rút tiền
+Sự kiện airdrop: hoàn {0} USDT đang diễn ra
+Người dùng {0} {1}****{2} đã nạp {3} USDT
+NẠP TIỀN
+Nạp USDT {0}/{1}
+Ghi có nhanh TRC{0} & BEP{1}
+Mạng TRC{0}, ghi có nhanh
+CỬA HÀNG ĐIỂM
+Đổi điểm lấy phần thưởng
+GIỚI THIỆU
+Mời bạn bè, kiếm thu nhập qua {0} thế hệ
+LUÔN CẬP NHẬT
+Tin tức và thông báo chính thức
+BẢO MẬT
+Nhân viên chính thức sẽ không bao giờ hỏi mật khẩu, mã xác minh hay khóa riêng của ví bạn.
+Nạp tiền
+Thêm USDT, USDC hoặc ETH qua mạng BEP{0}.
+Tiền được ghi có {0}/{1}.
+Rút tiền
+Về ví tiền mã hóa của bạn
+Nhật ký lệnh
+Lịch sử lệnh chiến lược của bạn
+Giới thiệu bạn bè
+Sao chép liên kết giới thiệu
+Sao chép liên kết giới thiệu
+Mời bạn bè · Sao chép liên kết
+Đối tác tin cậy
+Từ ngày đầu tiên
+SỰ KIỆN AIRDROP
+Sự kiện airdrop
+Hoàn tiền cho mọi người dùng
+Để cảm ơn cộng đồng, B-Infinity hoàn lại {0} USDT. Hoàn tất KYC và nạp một lần trước ngày {1} tháng 10 để tham gia. Phần thưởng được ghi có vào ví Linh hoạt của bạn.
+Tham gia ngay
+MỚI · {0}
+Mời ngay
+CHIẾN LƯỢC HẰNG NGÀY
+Bắt đầu chiến lược
+Bỏ qua
+Tìm hiểu thêm
+Mời bạn bè, cùng nhau kiếm tiền
+Chia sẻ liên kết của bạn. Bạn nhận hoa hồng mỗi khi bạn bè được mời nạp tiền, và hoa hồng đội nhóm hằng ngày lên đến {0}% qua {1} thế hệ.
+ID giới thiệu
+Liên kết giới thiệu của bạn
+Sao chép liên kết
+Đã sao chép liên kết giới thiệu vào bộ nhớ tạm
+Đã sao chép mã mời
+Tham gia B-Infinity
+VƯỢT MỌI GIỚI HẠN.
+VƯỢT MỌI KHẢ NĂNG.
+Hoạt ảnh mở đầu
+Video dự án sẽ được thêm từ bảng quản trị
+
+# ---- Subscription ----
+Cấp thành viên
+GÓI THÀNH VIÊN CHIẾN LƯỢC
+DÙNG THỬ MIỄN PHÍ
+Vào miễn phí
+Dùng thử miễn phí
+Miễn phí
+Đã khóa
+Đang hoạt động
+Đã hoàn tất
+Sẵn sàng mua
+Hoàn thành điều kiện để mua
+Tỷ suất lợi nhuận
+Lệnh
+{0}/ngày
+{0} lần
+Điều kiện nâng cấp
+Điều kiện nâng cấp: không có
+Không có điều kiện nâng cấp
+Đạt {0}/{1}
+Điều kiện
+Số dư tài khoản
+Số dư tài khoản ({0} ~ {1})
+Tổng tiền nạp
+Mời đối tác
+Đang thực hiện
+✓ Đạt
+Tiến độ hiện tại
+Quyền lợi cấp độ
+Quyền lợi cấp dùng thử
+Hạn mức giao dịch (USDT)
+Lệnh hằng ngày
+Số lệnh mỗi ngày
+Số tiền vào (USDT)
+Phí GAS rút tiền
+Hạn mức mỗi lần rút (USDT)
+Số lần rút mỗi tháng
+Chiến lược dùng thử cho người dùng. Không có điều kiện nâng cấp.
+Mua {0}
+Mua {0} trước
+Vui lòng mua {0} trước
+Đang hoạt động · Đến Chiến lược
+Đã hoàn tất dùng thử miễn phí
+Hoàn tất dùng thử miễn phí
+Bạn là {0}
+Bạn có {0} chiến lược đang hoạt động
+Nâng cấp từ {0} lên {1}
+Lợi nhuận cao hơn và máy chủ nhanh hơn
+Xác nhận mua
+Đã đạt mọi điều kiện. Thêm {0} vào gói đăng ký: {1} lệnh mỗi ngày với lợi nhuận {2}% ~ {3}%. Gói chạy song song với các gói đang hoạt động khác trong Chiến lược.
+Hãy hoàn thành mọi điều kiện nâng cấp trước
+Đã kích hoạt {0}
+Thành viên
+Người dùng thường
+
+# ---- Strategy ----
+Lệnh chiến lược hằng ngày
+Lợi nhuận chiến lược hôm nay
+Lệnh hôm nay
+Sẵn sàng {0}/{1}
+{0} lệnh sẵn sàng
+{0} lệnh sẵn sàng
+Đã hoàn tất mọi lệnh
+Chiến lược đang hoạt động
+Gói đăng ký của bạn
+{0} gói · vuốt
+{0} gói · vuốt
+Chưa mở khóa gói đăng ký nào
+Mở khóa gói {0} - {1} để bắt đầu lệnh chiến lược hằng ngày.
+Xem gói đăng ký
+Thêm {0} để có lợi nhuận {1}% ~ {2}%, số tiền lệnh cao hơn và máy chủ nhanh hơn.
+{0} đã sẵn sàng mua: thêm để có lợi nhuận {1}% ~ {2}%, số tiền lệnh cao hơn và máy chủ nhanh hơn.
+Lệnh gần đây
+Xem tất cả
+Sẵn sàng tạo
+Tạo
+Đặt lệnh ngay
+Lệnh một lần
+Lệnh dùng thử một lần
+Lệnh tiếp theo khả dụng sau
+Lệnh tiếp theo sau
+Lệnh tiếp theo sau {s}
+{0}: lệnh tiếp theo sau {s}
+Số tiền lệnh
+Lợi nhuận ước tính
+Chọn máy chủ
+Chọn một máy chủ
+Hãy chọn máy chủ trước
+Tiêu chuẩn · chu kỳ {0} phút
+Giảm {0} giây
+Máy chủ này đang bận, hãy chọn máy chủ khác
+Mở khóa {0} để dùng máy chủ {1}
+Tối ưu
+Trung bình
+Bận
+Lệnh dùng thử miễn phí đã hoàn tất
+Đang kết nối tới
+Đang thực hiện chiến lược
+Đang ghi nhận lợi nhuận
+Lệnh đã hoàn tất
+Ghi nhận lợi nhuận thành công
+Đã ghi có vào ví Linh hoạt của bạn
+Chu kỳ chiến lược
+Tỷ suất lợi nhuận áp dụng
+Xem hóa đơn
+Xong
+Mã lệnh
+Lệnh chiến lược · {0} · Máy chủ{1}
+Thu nhập dùng thử
+Thu nhập ròng
+Tổng thu nhập
+Phí nền tảng
+Ngày bắt đầu
+Ngày kết thúc
+Chưa có lệnh nào. Tạo lệnh đầu tiên từ Chiến lược.
+
+# ---- Partners ----
+QUY MÔ ĐỐI TÁC
+Đối tác hiệu quả
+Hiệu quả
+Tổng đối tác hiệu quả
+{0}% người nạp cấp {1}
+Mã mời của tôi
+Thống kê đối tác
+Đối tác mới hôm nay
+Người nạp mới hôm nay
+Tổng hoa hồng cá nhân của đối tác
+Tổng tiền nạp của đối tác
+Tổng điểm đã đổi
+Thành viên theo thế hệ
+Thế hệ {0}
+Thế hệ
+Thành viên hiệu quả (tất cả)
+Khối lượng cơ cấu
+Thưởng đối tác hằng ngày
+Thưởng đối tác hằng ngày vào ví của bạn
+Danh sách đội ·
+thành viên
+trong đội
+Đã đăng ký
+Số tiền đã nạp
+Cấp {0}
+Hợp tác đại lý
+Liên minh đại lý
+Lương
+Chương trình lương lãnh đạo cố định
+USDT/tháng
+{0} đối tác hoạt động
+Khi chia sẻ liên kết mời tài khoản B-Infinity và tuyển {0} đối tác kích hoạt tài khoản, bạn sẽ được B-Infinity thăng cấp vào Chương trình lương lãnh đạo. Bạn sẽ nhận lương cố định hằng tháng {1} USDT.
+Lưu ý:
+Đối tác tuyển được hơn {0} thành viên hoạt động qua liên kết mời sẽ đủ điều kiện nhận lương lãnh đạo hằng tháng cao hơn, dựa trên kết quả tuyển dụng.
+Yêu cầu hoạt động hằng tháng:
+Sau khi nhận lương tháng đầu, thành viên phải mời ít nhất {0} đối tác hợp lệ mới mỗi tháng để duy trì quyền nhận lương lãnh đạo hằng tháng.
+Đã hiểu
+
+# ---- Six-tier distribution (Agency) ----
+Cơ chế hoa hồng phân phối sáu cấp
+Để nhanh chóng quảng bá ứng dụng B-Infinity, nâng cao nhận diện và uy tín thương hiệu B-Infinity trong ngành tiền mã hóa và AI, đồng thời thu hút thêm người dùng, B-Infinity áp dụng mô hình phân phối sáu cấp. Mô hình này mở rộng cơ sở người dùng bằng cách thưởng cho đại lý dựa trên lợi nhuận giao dịch lưới tự động hằng ngày do mạng lưới giới thiệu của họ tạo ra.
+Hệ thống phân phối sáu cấp hoạt động thế nào?
+Khi bạn mời Bạn A, và mỗi người bạn tiếp theo mời thêm một người trong chuỗi giới thiệu, bạn có thể xây dựng đội sáu cấp gồm Bạn A, B, C, D, E và F.
+Nếu cả sáu người bạn hoàn thành giao dịch lưới tự động hằng ngày và tạo lợi nhuận hợp lệ, bạn có thể nhận hoa hồng đại lý từ mỗi cấp theo các tỷ lệ sau:
+{0}. Cấp {1} – Hoa hồng {2}%
+Cấp {0} – Bạn A
+Cấp {0} – Bạn B
+Cấp {0} – Bạn C
+Cấp {0} – Bạn D
+Cấp {0} – Bạn E
+Cấp {0} – Bạn F
+Tổng sáu tỷ lệ
+trên mọi cấp
+Cơ chế hoa hồng phân phối sáu cấp hoạt động như sau:
+Cấp {0}:
+Khi bạn dùng liên kết giới thiệu để mời bạn A tham gia B-Infinity, bạn nhận {0}% lợi nhuận giao dịch lưới tự động hằng ngày của Bạn A làm hoa hồng giới thiệu.
+Khi Bạn A dùng liên kết giới thiệu của mình để mời Bạn B tham gia B-Infinity, bạn nhận {0}% lợi nhuận giao dịch lưới tự động hằng ngày của Bạn B làm hoa hồng đại lý cấp {1}.
+Khi Bạn B dùng liên kết giới thiệu của mình để mời Bạn C tham gia B-Infinity, bạn nhận {0}% lợi nhuận giao dịch lưới tự động hằng ngày của Bạn C làm hoa hồng đại lý cấp {1}.
+Khi Bạn C dùng liên kết giới thiệu của mình để mời Bạn D tham gia B-Infinity, bạn nhận {0}% lợi nhuận giao dịch lưới tự động hằng ngày của Bạn D làm hoa hồng đại lý cấp {1}.
+Khi Bạn D dùng liên kết giới thiệu của mình để mời Bạn E tham gia B-Infinity, bạn nhận {0}% lợi nhuận giao dịch lưới tự động hằng ngày của Bạn E làm hoa hồng đại lý cấp {1}.
+Khi Bạn E dùng liên kết giới thiệu của mình để mời Bạn F tham gia B-Infinity, bạn nhận {0}% lợi nhuận giao dịch lưới tự động hằng ngày của Bạn F làm hoa hồng đại lý cấp {1}.
+Tổng sáu tỷ lệ hoa hồng là {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+Nghĩa là bạn có thể nhận hoa hồng từ lợi nhuận giao dịch lưới tự động hằng ngày hợp lệ của thành viên ở cả sáu cấp giới thiệu, theo tỷ lệ áp dụng cho từng cấp.
+Lưu ý quan trọng:
+Tổng tỷ lệ hoa hồng {0}% là tổng của sáu tỷ lệ theo cấp. Điều này không có nghĩa bạn nhận {1}% lợi nhuận của mỗi thành viên. Lợi nhuận hợp lệ của mỗi thành viên áp dụng tỷ lệ hoa hồng theo cấp giới thiệu của người đó.
+Về đại lý của nền tảng:
+Bạn
+
+# ---- Points mall ----
+Cửa hàng điểm
+Đổi điểm tại cửa hàng
+TỔNG ĐIỂM ĐÃ KIẾM
+{0} / {1} PM
+Còn {0} PM lên Ngôi sao {1} · {2} USDT/tuần
+Đã đạt cấp cao nhất
+Chưa là Ngôi sao
+Ngôi sao {0}
+Người sưu tầm điểm Ngôi sao {0}
+Ngôi sao
+Tuần này
+Đối tác trong đội
+Từ cấp {0}
+Nhận thưởng cửa hàng điểm
+Kiếm điểm bằng cách xây dựng đội
+Xây dựng và phát triển mạng lưới giới thiệu tới {0} thế hệ để nhận thưởng cửa hàng điểm (PM). Bạn nhận điểm cho mỗi thành viên hợp lệ được thêm vào mạng lưới, tính theo cấp thế hệ của họ.
+Xây dựng và phát triển mạng lưới giới thiệu tới {0} cấp thế hệ để nhận thưởng cửa hàng điểm (PM). Bạn nhận điểm cho mỗi thành viên hợp lệ được thêm vào mạng lưới, tính theo cấp thế hệ của họ.
+Cách người dùng kiếm điểm:
+[Tới thế hệ cấp {0}]
+{0} điểm mỗi người.
+{0}  điểm mỗi người.
+Cách trở thành người sưu tầm điểm Ngôi sao tại cửa hàng điểm:
+Yêu cầu điểm:
+Lương hằng tuần:
+Đội của bạn càng lớn, bạn càng kiếm được nhiều điểm và càng gần các cấp Ngôi sao cao hơn cùng lương hằng tuần.
+{0} điểm
+
+# ---- Assets ----
+Tổng tài sản · USDT
+Tài sản chiến lược đang hoạt động
+Ví Linh hoạt (rút tiền)
+Thu nhập tích lũy
+Thu nhập tích lũy
+Tích lũy
+Thu nhập hôm nay
+Nạp tiền
+Rút tiền
+Chuyển tiền
+Lịch thu nhập
+Thu nhập ngày {0}
+Tháng này
+Cơ cấu thu nhập
+Tuần
+Tháng
+Tất cả
+Chiến lược + đối tác + quản trị
+Chiến lược, đối tác, quản trị
+Chiến lược, đối tác, phần thưởng
+Lợi nhuận tổng
+Thu nhập chiến lược
+Hoa hồng đội nhóm
+Thưởng quản trị
+Thu nhập hôm nay gồm {0} USDT từ lệnh chiến lược, {1} USDT từ hoa hồng đội nhóm hằng ngày và {2} USDT thưởng quản trị.
+Lịch sử hóa đơn
+Thu nhập chiến lược
+Thu nhập chiến lược hằng ngày
+Thu nhập dùng thử
+Hoa hồng đối tác thế hệ {0}
+Thưởng đối tác thế hệ {0} được ghi có hằng ngày
+Thưởng quản trị
+Thưởng
+Linh hoạt → ví nạp
+Chuyển đến UUID {0}
+Nhận từ UUID {0}
+Rút tiền · {s}
+Nạp tiền · {s}
+Đã ghi có
+Đang xử lý
+Đang chờ
+Bị từ chối
+Đến người dùng khác
+Giữa các ví
+UUID người nhận
+UUID {0} chữ số
+Số tiền (USDT)
+Khả dụng
+Tối đa
+Mức chuyển tối thiểu cho người dùng khác là {0} USDT.
+Mức chuyển tối thiểu giữa các ví là {0} USDT.
+Chuyển tối thiểu: {0} USDT cho người dùng khác, {1} USDT giữa các ví
+Xác nhận chuyển
+Từ
+Đến
+Ví Linh hoạt
+Ví nạp
+Chọn ví
+Chuyển thành công
+Số tiền chuyển tối thiểu là {0} USDT
+Bạn không thể chuyển vào tài khoản của chính mình
+Nhập UUID 7 chữ số hợp lệ
+Số dư không đủ
+Nhập mật khẩu quỹ
+{0} USDT khả dụng
+{0} USDT chiến lược + {1} USDT rút tiền
+Phân bổ quỹ
+Hướng dẫn ví Linh hoạt:
+Tiền trong ví Linh hoạt đến từ thưởng giao dịch, thưởng nhiệm vụ, thưởng hằng ngày, thưởng giới thiệu, thưởng đội nhóm và các phần thưởng khác phù hợp quy định nền tảng.
+Số dư ví Linh hoạt có thể rút bất cứ lúc nào (theo quy định rút tiền của B-Infinity).
+Tiền trong ví Linh hoạt có thể chuyển sang ví tài sản chiến lược để dùng cho các tính năng và giao dịch mua nhất định trên nền tảng.
+Bạn có thể rút tiền từ ví Linh hoạt về ví tiền mã hóa đã liên kết bất cứ lúc nào.
+Ví tài sản chiến lược đang hoạt động:
+Tiền người dùng nạp được phân bổ vào ví tài sản chiến lược đang hoạt động và có thể dùng để mua gói đăng ký, thành viên và giao dịch chiến lược.
+B-Infinity có quyền cập nhật quy định ví khi cần. Thông báo mới nhất của nền tảng sẽ được áp dụng.
+
+# ---- Deposit ----
+Nạp USDT
+Nhập số tiền nạp
+Tối thiểu {0} USDT
+Số tiền
+Tiếp tục
+Hướng dẫn nạp (tài sản số)
+Địa chỉ nạp chỉ hỗ trợ mạng và loại tiền đang chọn.
+Hãy sao chép hoặc quét địa chỉ được cung cấp và nạp bằng đúng mạng và loại tiền.
+Sau khi nạp vào địa chỉ trên, giao dịch cần được toàn bộ nút mạng xác nhận trước khi tiền được ghi có vào tài khoản.
+Số tiền nạp tối thiểu là {0} USDT. Khoản nạp cần được mạng blockchain xác nhận và thường được ghi có trong {1}-{2} phút.
+Nạp USDT TRC{0}
+Địa chỉ nạp
+Đã sao chép địa chỉ nạp
+Số tiền cần gửi
+địa chỉ
+Mạng
+Chỉ gửi qua mạng
+đến địa chỉ này. Tài sản hoặc mạng khác sẽ bị mất.
+Hết hạn sau
+Địa chỉ đã hết hạn
+Tạo địa chỉ mới
+Tôi đã thanh toán
+Đã phát hiện thanh toán
+Đang chờ mạng xác nhận
+Xác nhận mạng
+Mạng đã xác nhận
+Hoàn tất xác nhận blockchain
+Đang xác nhận
+Đang xác nhận khoản nạp
+Chúng tôi đã nhận tín hiệu thanh toán. Các nút mạng đang xác nhận giao dịch, thường trong {0}–{1} phút.
+Đã ghi có
+Ghi có vào tài khoản
+Đã ghi có vào tài khoản
+Nạp thành công
+Đã thêm vào tài sản chiến lược đang hoạt động. Bạn có thể bắt đầu nhiệm vụ hôm nay.
+Tổng đã trả
+Mã băm giao dịch
+Chuyển on-chain
+Nhập số tiền nạp
+Số tiền nạp tối thiểu là {0} USDT
+Tùy chọn nạp vẫn đang tải
+Không có mạng nạp khả dụng
+Không thể kiểm tra thanh toán.
+Không nhận được thanh toán trước khi địa chỉ hết hạn
+Đã sao chép
+
+# ---- Withdraw ----
+Rút USDT
+Rút về ví
+Địa chỉ ví · USDT qua BEP{0} & TRC{1}
+Dán địa chỉ
+Địa chỉ nhận
+Số tiền rút
+Số tiền rút mỗi giao dịch từ {0} USDT đến {1} USDT.
+Số tiền rút mỗi giao dịch từ — USDT đến {0} USDT.
+Hướng dẫn rút (tài sản số)
+Trước khi gửi yêu cầu rút, hãy kiểm tra kỹ số tiền rút, phí giao dịch, địa chỉ nhận và mạng blockchain. Giao dịch đã xác nhận on-chain thường không thể đảo ngược.
+Nền tảng thu phí GAS rút tiền {0}%.
+Yêu cầu rút thường được xử lý trong {0} - {1} giờ.
+Chăm sóc khách hàng: nếu gặp vấn đề khi rút tiền, vui lòng liên hệ trung tâm chăm sóc khách hàng. Chúng tôi hỗ trợ trực tuyến {0}/{1}.
+Nhập địa chỉ TRC20 hợp lệ
+Nhập số tiền
+Đã gửi yêu cầu
+Đã gửi yêu cầu · Đang xem xét
+Yêu cầu rút đang được xem xét
+Yêu cầu của bạn đang được đội xem xét xử lý. Yêu cầu rút thường được xử lý trong {0}–{1} giờ.
+Thường trong {0}–{1} giờ
+Mã yêu cầu
+Đã gửi đến ví của bạn
+Bạn sẽ nhận
+Bạn nhận
+Trạng thái
+Đang xem xét
+
+# ---- Profile ----
+UUID:
+Đã sao chép UUID
+Đã sao chép số điện thoại
+Đã xác minh KYC
+Chưa xác minh KYC
+KYC đang xem xét
+✓ Đã xác minh KYC
+Chưa xác minh
+Đã xác minh
+Xác minh danh tính
+Xác minh danh tính trong vài phút
+Xác minh KYC
+Đổi mật khẩu đăng nhập
+Mật khẩu hiện tại
+Nhập mật khẩu hiện tại
+Mật khẩu mới
+Xác nhận mật khẩu mới
+Nhập lại mật khẩu mới
+Cập nhật mật khẩu
+Đã cập nhật mật khẩu đăng nhập
+Mật khẩu mới không khớp
+Nhập mật khẩu mới
+Trung tâm trợ giúp
+Về chúng tôi
+Giới thiệu
+Về B-Infinity
+Đăng xuất
+Bạn đã đăng xuất
+Kênh Telegram
+Hỗ trợ qua Telegram
+Hỗ trợ qua WhatsApp
+Cập nhật trên Telegram
+Nhắn tin cho bộ phận hỗ trợ
+Trò chuyện riêng với nhân viên
+Hỗ trợ B-Infinity
+Trực tuyến · trò chuyện riêng
+Đội hỗ trợ trực tuyến {0}/{1}
+TRÒ CHUYỆN VỚI CHÚNG TÔI
+Xin chào, đây là bộ phận hỗ trợ B-Infinity. Hôm nay chúng tôi có thể giúp gì cho bạn?
+Cảm ơn, nhân viên đã nhận tin nhắn và sẽ phản hồi sớm.
+Nhập tin nhắn
+Xin chào
+Mở WhatsApp
+Đang mở WhatsApp…
+Đang mở kênh Telegram của B-Infinity
+Liên kết {s} chưa khả dụng
+Thông báo chính thức của bộ phận chăm sóc khách hàng:
+Ngôn ngữ: {s}
+Sắp ra mắt
+Trung tâm nhiệm vụ
+Cung cấp thêm hoạt động, tiền thưởng và quyền lợi (trung tâm nhiệm vụ)
+Tôi
+Bạn
+Thay đổi
+Đóng
+
+# ---- KYC ----
+Bước {0}/{1} · Thông tin cá nhân
+Bước {0}/{1} · Thông tin giấy tờ
+Quốc tịch
+Họ tên
+Họ và tên (phải khớp với giấy tờ tùy thân)
+Như trên giấy tờ của bạn
+Loại giấy tờ
+CMND/CCCD
+Hộ chiếu
+Giấy phép lái xe
+Số giấy tờ
+Nhập số giấy tờ của bạn
+Số giấy tờ tương ứng để hoàn tất xác minh.
+Mặt trước giấy tờ
+Mặt sau giấy tờ
+Chạm để tải lên
+Bước tiếp theo
+Gửi
+Gửi để xem xét
+Đã gửi để xem xét
+Sau khi gửi, đội ngũ của chúng tôi xem xét giấy tờ thủ công. Quá trình xem xét hoàn tất trong {0} giờ.
+Xem xét trong {0} giờ
+Đội ngũ của chúng tôi sẽ xem xét giấy tờ trong {0} giờ. Bạn sẽ thấy nhãn đã xác minh trên hồ sơ sau khi được duyệt.
+Danh tính của bạn đã được xác minh. Nhãn đã xác minh hiện hiển thị trên hồ sơ.
+Bắt đầu KYC
+Nhập họ và tên
+Nhập số giấy tờ
+Tải lên cả hai ảnh để tiếp tục
+Xác minh danh tính:
+Bạn chỉ cần cung cấp:
+
+# ---- Help center ----
+B-Infinity hoạt động thế nào
+Cách trở thành người dùng hiệu quả của B-Infinity
+Khi nạp ${0} vào tài khoản B-Infinity, bạn trở thành thành viên hợp lệ ngay lập tức.
+Người dùng hợp lệ có thể dùng giao dịch chiến lược vĩnh viễn và đủ điều kiện rút tiền.
+Được quyền thành lập đội cộng đồng.
+Gói đăng ký thành viên hợp lệ:
+Người đăng ký hợp lệ là người dùng đã đăng ký thành công và vẫn trong thời hạn đăng ký. Chỉ người dùng có trạng thái đăng ký hợp lệ mới được tính vào dữ liệu đội và thống kê thu nhập liên quan.
+Nguồn doanh thu của B-Infinity là gì?
+Thu nhập của B-Infinity song hành với thu nhập của người dùng, và mọi khoản thu đều đến từ thị trường. Với hệ thống chiến lược thông minh, chúng tôi giúp người dùng có lợi nhuận trên thị trường tiền mã hóa, đồng thời B-Infinity cũng nhận lợi nhuận tương ứng.
+Đổi điểm tại cửa hàng:
+Mẹo bảo mật:
+
+# ---- About us ----
+VỀ CHÚNG TÔI
+Tổng quan về B-Infinity
+B-Infinity là nền tảng giao dịch tài chính giúp người dùng tiếp cận thị trường tài chính toàn cầu bằng công nghệ hiện đại và môi trường giao dịch thân thiện. Nền tảng của chúng tôi đơn giản hóa giao dịch bằng cách tập hợp thông tin thị trường, công cụ giao dịch và nhiều công cụ tài chính tại một nơi.
+Chúng tôi tập trung vào nghiên cứu thị trường, giải pháp giao dịch dựa trên công nghệ và phát triển nền tảng liên tục để giúp người dùng hiểu biến động thị trường và đưa ra quyết định sáng suốt hơn. Chúng tôi tin rằng minh bạch, tin cậy và quản lý rủi ro có trách nhiệm là nền tảng cho quan hệ lâu dài với người dùng.
+Sứ mệnh của chúng tôi
+Sứ mệnh của chúng tôi là phát triển một nền tảng giao dịch tài chính tin cậy, dựa trên công nghệ, phục vụ người dùng trên các thị trường toàn cầu.
+Chúng tôi muốn mang đến nền tảng nơi người dùng tiếp cận các công cụ tài chính sẵn có, theo dõi biến động thị trường và dùng công cụ giao dịch hiện đại thuận tiện hơn. Tập trung vào độ tin cậy, thông tin minh bạch và giao dịch có trách nhiệm, chúng tôi tạo môi trường để mỗi người quyết định theo mục tiêu và mức chấp nhận rủi ro của mình.
+Chúng tôi tin rằng việc tiếp cận công nghệ giao dịch hiện đại cần đi kèm thông tin rõ ràng, thực hành có trách nhiệm và cam kết bảo vệ quyền lợi người dùng trong phạm vi dịch vụ của chúng tôi.
+Sản phẩm giao dịch
+Danh mục sản phẩm tập trung vào các thị trường tài chính chính, gồm ngoại hối, tiền mã hóa và một số chỉ số thị trường toàn cầu, tùy theo tình trạng sản phẩm và yêu cầu khu vực.
+Giao dịch tiền mã hóa
+Danh mục tiền mã hóa gồm các tài sản số và cặp giao dịch chính, như:
+Các cặp giao dịch và điều kiện thị trường có thể thay đổi tùy theo tình trạng nền tảng.
+Ngoại hối và chỉ số toàn cầu
+Khi khả dụng, người dùng có thể tiếp cận một số cặp ngoại hối và chỉ số toàn cầu chính, để theo dõi nhiều thị trường và đa dạng hóa chiến lược.
+B-Infinity muốn mang đến khả năng tiếp cận nhiều thị trường tài chính qua một nền tảng duy nhất. Thay vì quản lý nhiều tài khoản ở các dịch vụ khác nhau, nền tảng của chúng tôi giúp khám phá nhiều công cụ giao dịch tại một nơi.
+Lợi thế công nghệ và giao dịch
+B-Infinity sử dụng công nghệ giao dịch hiện đại và công cụ giám sát thị trường để phân tích biến động giá, tìm cơ hội giao dịch và hỗ trợ khớp lệnh hiệu quả.
+Cách tiếp cận công nghệ của chúng tôi gồm:
+Giải pháp giao dịch tự động:
+Quy tắc giao dịch định sẵn và quy trình thực hiện có hệ thống để giảm nhu cầu can thiệp thủ công liên tục.
+Giám sát thị trường theo thời gian thực:
+Theo dõi biến động thị trường và thay đổi giá để giúp tìm cơ hội giao dịch.
+Quản lý rủi ro:
+Áp dụng kiểm soát giao dịch và quy trình giám sát phù hợp để quản lý rủi ro trong giai đoạn thị trường biến động.
+Quản lý thanh khoản:
+Giám sát thanh khoản thị trường sẵn có để hỗ trợ khớp lệnh hiệu quả.
+Hiệu quả thực hiện:
+Xử lý lệnh tin cậy trong điều kiện thị trường thay đổi, tùy theo thanh khoản và hạ tầng thị trường sẵn có.
+Thị trường tài chính vốn khó dự đoán. Công cụ giao dịch tự động không thể đảm bảo lợi nhuận hay loại bỏ khả năng thua lỗ. Cách giao dịch có trách nhiệm cần cân bằng giữa tìm kiếm cơ hội và hiểu rõ rủi ro.
+Mục tiêu của chúng tôi
+Mục tiêu của chúng tôi là giúp giao dịch tài chính dễ tiếp cận, dễ hiểu và hiệu quả hơn nhờ công nghệ và môi trường giao dịch được tổ chức tốt.
+Chúng tôi hiểu điều kiện thị trường có thể thay đổi nhanh. Vì vậy cách tiếp cận của chúng tôi chú trọng giao dịch kỷ luật, thực hiện hiệu quả và nhận thức rủi ro thay vì hứa hẹn lợi nhuận đảm bảo.
+B-Infinity cam kết đổi mới liên tục, dịch vụ lấy người dùng làm trung tâm và phát triển nền tảng có trách nhiệm. Chúng tôi muốn xây dựng niềm tin lâu dài bằng giao tiếp rõ ràng, cải thiện trải nghiệm giao dịch và đặt minh bạch cùng nhận thức rủi ro vào trọng tâm.
+Với những nguyên tắc này, chúng tôi mong góp phần vào một hệ sinh thái tài chính số dễ tiếp cận và hiểu biết hơn.
+
+# ---- Maintenance ----
+Bảo trì định kỳ
+Chúng tôi đang nâng cấp B-Infinity
+Lệnh và nạp tiền tạm dừng trong khi chúng tôi cải thiện máy chủ. Tài sản của bạn an toàn và không có gì bị mất.
+Thời gian còn lại ước tính
+Xem trước trang bảo trì
+Thoát xem trước bảo trì
+Giây
+
+# ---- Market (coin detail) ----
+Giá gần nhất
+Vốn hóa
+Khối lượng {0}h
+Cao nhất {0}h
+Thấp nhất {0}h
+Mua
+Bán
+Trượt để mua
+Trượt để bán
+Trượt để mua BTC
+Lệnh đã khớp
+Bạn đã mua
+Bạn đã bán
+Xem
+Giá
+Lợi nhuận
+Yêu thích
+Tăng giá
+Giảm giá
+giờ qua
+tuần qua
+tháng qua
+năm qua
+
+# ---- Messages ----
+Tạo tài khoản thành công
+Vui lòng đăng nhập lại
+Vui lòng đăng nhập lại.
+Đăng nhập thất bại. Vui lòng thử lại.
+Không thể kết nối máy chủ. Kiểm tra kết nối và thử lại.
+Đã xảy ra lỗi. Vui lòng thử lại.
+Tài khoản này không hoạt động. Vui lòng liên hệ hỗ trợ.
+Không thể đặt lệnh. Vui lòng thử lại.
+Mã xác minh không đúng
+Nhập số điện thoại hợp lệ
+Nhập mật khẩu đăng nhập
+Nhập mật khẩu quỹ (chỉ số)
+Vì lý do bảo mật, mật khẩu đăng nhập được đội hỗ trợ đặt lại. Hãy trò chuyện với bộ phận chăm sóc khách hàng để chúng tôi xác minh tài khoản của bạn.
+Quên mật khẩu
+Liên hệ chăm sóc khách hàng
+OK
+
+# ---- Short labels ----
+Đối tác của tôi
+Danh mục sản phẩm
+{0} thế hệ
+Tối thiểu {0}
+· Số tiền lệnh
+TRC{0} & BEP{1}, ghi có nhanh
+Ví Linh hoạt và ví tài sản chiến lược có mục đích khác nhau. Vui lòng sử dụng theo nhu cầu của bạn.
+Hết hạn sau {0}:{1}
+Chỉ gửi {s} qua mạng {t} đến địa chỉ này. Tài sản hoặc mạng khác sẽ bị mất.

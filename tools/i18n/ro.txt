@@ -1,0 +1,674 @@
+# Romanian (Română) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Creează cont
+Înregistrează-te pentru a începe pe B-Infinity
+Număr de telefon
+Introdu numărul de telefon
+E-mail
+Introdu un e-mail valid
+Parolă de autentificare
+Orice caractere
+Parolă pentru fonduri
+Doar cifre
+Cod de invitație
+Introdu codul de invitație
+Completat automat din linkul de invitație
+Cod de verificare
+Introdu codul
+Sunt de acord cu
+Acordul de servicii
+și
+Politica de confidențialitate
+Termenii de utilizare
+Înregistrează-te acum
+Ai deja un cont?
+Autentifică-te acum
+Autentificare
+Parolă
+Introdu parola
+Ține minte contul
+Ai uitat parola?
+Nu ai cont?
+Autentificându-mă, accept termenii B-Infinity
+Caută țara sau prefixul
+Selectează țara / regiunea
+Selectează naționalitatea
+Gmail
+
+# ---- Header, navigation ----
+Acasă
+Abonament
+Strategie
+Parteneri
+Active
+Profil
+Asistență
+Limbă
+Serviciul clienți
+Se încarcă…
+Înapoi la profil
+
+# ---- Home ----
+Sold strategie activ · USDT
+azi
+{0}% azi
+Bine ai venit pe platforma B-Infinity
+Bine ai venit la B-Infinity — finalizează KYC pentru a debloca retragerile
+Eveniment airdrop: rambursare de {0} USDT activă
+Utilizatorul {0} {1}****{2} a depus {3} USDT
+DEPUNERE
+Depunere USDT {0}/{1}
+Creditare rapidă TRC{0} și BEP{1}
+Rețea TRC{0}, creditare rapidă
+MAGAZIN DE PUNCTE
+Schimbă punctele pe recompense
+RECOMANDARE
+Invită prieteni și câștigă pe {0} generații
+FII LA CURENT
+Știri și anunțuri oficiale
+SECURITATE
+Personalul oficial nu îți va cere niciodată parola, codul de verificare sau cheia privată a portofelului.
+Depune
+Adaugă USDT, USDC sau ETH prin rețeaua BEP{0}.
+Fondurile sunt creditate {0}/{1}.
+Retrage
+În portofelul tău cripto
+Jurnal ordine
+Ordinele tale de strategie
+Recomandă prieteni
+Copiază linkul de recomandare
+Copiază linkul de recomandare
+Invită prieteni · Copiază linkul
+Parteneri de încredere
+Din prima zi
+EVENIMENT AIRDROP
+Eveniment airdrop
+Rambursare pentru toți utilizatorii
+Pentru a mulțumi comunității, B-Infinity returnează {0} USDT. Finalizează KYC și fă o depunere înainte de {1} oct. pentru a participa. Recompensele sunt creditate în portofelul flexibil.
+Participă acum
+NOU · {0}
+Invită acum
+STRATEGIE ZILNICĂ
+Pornește strategia
+Omite
+Află mai multe
+Invită prieteni, câștigați împreună
+Distribuie linkul. Primești comision de fiecare dată când un prieten invitat face o depunere, plus comision zilnic de echipă de până la {0}% pe {1} generații.
+ID de recomandare
+Linkul tău de recomandare
+Copiază linkul
+Linkul de recomandare a fost copiat în clipboard
+Codul de invitație a fost copiat
+Alătură-te B-Infinity
+DINCOLO DE LIMITE.
+DINCOLO DE POSIBIL.
+Animație de deschidere
+Videoclipul proiectului va fi adăugat din panoul de administrare
+
+# ---- Subscription ----
+Nivel de membru
+CALITATE DE MEMBRU STRATEGIE
+PROBĂ GRATUITĂ
+Acces gratuit
+Probă gratuită
+Gratuit
+Blocat
+Activ
+Finalizat
+Gata de cumpărare
+Îndeplinește condițiile pentru a cumpăra
+Rată de randament
+Ordine
+{0}/zi
+{0} dată
+Condiții de upgrade
+Condiții de upgrade: niciuna
+Fără condiții de upgrade
+{0} din {1} îndeplinite
+Condiție
+Soldul contului
+Soldul contului ({0} ~ {1})
+Total depuneri
+Invitarea partenerilor
+În desfășurare
+✓ Îndeplinită
+Progres actual
+Beneficiile nivelului
+Beneficiile nivelului de probă
+Limită tranzacție (USDT)
+Ordin zilnic
+Ordine pe zi
+Sumă intrare (USDT)
+GAS la retragere
+Limită per retragere (USDT)
+Retrageri lunare
+Strategie de probă pentru utilizator. Fără condiții de upgrade.
+Cumpără {0}
+Cumpără mai întâi {0}
+Te rugăm să cumperi mai întâi {0}
+Activ · Mergi la Strategie
+Proba gratuită s-a încheiat
+Finalizează proba gratuită
+Ești {0}
+Ai {0} strategie(i) activă(e)
+Upgrade de la {0} la {1}
+Randament mai mare și servere mai rapide
+Confirmă cumpărarea
+Toate condițiile sunt îndeplinite. Adaugă {0} la abonamente: {1} ordin zilnic cu randament de {2}% ~ {3}%. Rulează în paralel cu celelalte planuri active din Strategie.
+Îndeplinește mai întâi toate condițiile de upgrade
+{0} activat
+Calitate de membru
+Utilizator obișnuit
+
+# ---- Strategy ----
+Ordine zilnice de strategie
+Profitul strategiei azi
+Ordinul de azi
+{0} din {1} gata
+{0} ordin gata
+{0} ordine gata
+Toate ordinele sunt finalizate
+Strategie activă
+Abonamentele tale
+{0} plan · glisează
+{0} planuri · glisează
+Niciun abonament deblocat încă
+Deblochează un abonament {0} - {1} pentru a începe ordinele zilnice de strategie.
+Vezi abonamentele
+Adaugă {0} pentru randament de {1}% ~ {2}%, sumă mai mare pe ordin și servere mai rapide.
+{0} e gata de cumpărare: adaugă-l pentru randament de {1}% ~ {2}%, sumă mai mare pe ordin și servere mai rapide.
+Ordine recente
+Vezi tot
+Gata de creat
+Creează
+Plasează ordinul
+Ordin unic
+Ordin de probă unic
+Următorul ordin disponibil în
+Următorul ordin în
+Următorul ordin în {s}
+{0}: următorul ordin în {s}
+Suma ordinului
+Profit estimat
+Alege serverul
+Alege un server
+Alege mai întâi un server
+Standard · ciclu de {0} minut(e)
+Redus cu {0} secunde
+Serverul e ocupat, alege altul
+Deblochează {0} pentru a folosi serverele {1}
+Optim
+Moderat
+Ocupat
+Ordinul de probă gratuit a fost deja finalizat
+Conectare la
+Se execută strategia
+Se înregistrează profitul
+Ordin finalizat
+Profit înregistrat cu succes
+Creditat în portofelul flexibil
+Ciclul strategiei
+Rata de randament aplicată
+Vezi extrasele
+Gata
+ID ordin
+Ordin de strategie · {0} · Server{1}
+Venit de probă
+Venit net
+Venit total
+Comision platformă
+Data de început
+Data de sfârșit
+Niciun ordin încă. Creează primul ordin din Strategie.
+
+# ---- Partners ----
+MĂRIMEA REȚELEI
+Parteneri efectivi
+Efectivi
+Total parteneri efectivi
+{0}% deponenți nivel {1}
+Codul meu de invitație
+Statistici parteneri
+Parteneri noi azi
+Deponenți noi azi
+Comision personal total al partenerilor
+Total depuneri parteneri
+Total puncte folosite
+Membri pe generații
+Generația {0}
+Generație
+Membri efectivi (toți)
+Volum structural
+Recompensă zilnică parteneri
+Recompense zilnice parteneri în portofel
+Lista echipei ·
+membri
+în echipă
+Înregistrat
+Sumă depusă
+Nivel {0}
+Cooperare agenție
+Alianță agenții
+Salariu
+Programul de salariu fix de lider
+USDT/lună
+{0} parteneri activi
+Distribuind linkul de invitație al contului B-Infinity și recrutând {0} parteneri care își activează contul, vei fi promovat în Programul de salariu de lider B-Infinity. Vei primi un salariu lunar fix de {1} USDT.
+Notă:
+Partenerii care recrutează peste {0} membri activi prin linkul de invitație devin eligibili pentru un salariu lunar de lider majorat, cu câștiguri mai mari în funcție de rezultatele recrutării.
+Cerință lunară de activitate:
+După primul salariu lunar, membrii trebuie să invite în fiecare lună cel puțin {0} parteneri valizi noi pentru a rămâne eligibili pentru salariul lunar de lider.
+Am înțeles
+
+# ---- Six-tier distribution (Agency) ----
+Mecanism de comision de distribuție pe șase niveluri
+Pentru a promova rapid aplicația B-Infinity, a consolida notorietatea și reputația mărcii B-Infinity în industriile cripto și AI și a atrage mai mulți utilizatori, B-Infinity a adoptat un model de distribuție pe șase niveluri. Modelul extinde baza de utilizatori recompensând agenții pentru profiturile zilnice din grid trading automatizat generate de rețelele lor de recomandare.
+Cum funcționează sistemul de distribuție pe șase niveluri?
+Când îl inviți pe prietenul A, iar fiecare prieten următor invită altă persoană în lanțul de recomandare, poți construi o echipă pe șase niveluri formată din prietenii A, B, C, D, E și F.
+Dacă toți cei șase prieteni își finalizează activitățile zilnice de grid trading automatizat și obțin profituri eligibile, poți primi comisioane de agent de la fiecare nivel după următoarele rate:
+{0}. Nivel {1} – comision {2}%
+Nivel {0} – Prietenul A
+Nivel {0} – Prietenul B
+Nivel {0} – Prietenul C
+Nivel {0} – Prietenul D
+Nivel {0} – Prietenul E
+Nivel {0} – Prietenul F
+Totalul celor șase rate
+pe toate nivelurile
+Mecanismul de comision de distribuție pe șase niveluri funcționează astfel:
+Nivel {0}:
+Când folosești linkul de recomandare pentru a-l invita pe prietenul A în B-Infinity, primești {0}% din profiturile zilnice din grid trading automatizat ale prietenului A drept comision de recomandare.
+Când prietenul A își folosește linkul de recomandare pentru a-l invita pe prietenul B în B-Infinity, primești {0}% din profiturile zilnice din grid trading automatizat ale prietenului B drept comision de agent de nivel {1}.
+Când prietenul B își folosește linkul de recomandare pentru a-l invita pe prietenul C în B-Infinity, primești {0}% din profiturile zilnice din grid trading automatizat ale prietenului C drept comision de agent de nivel {1}.
+Când prietenul C își folosește linkul de recomandare pentru a-l invita pe prietenul D în B-Infinity, primești {0}% din profiturile zilnice din grid trading automatizat ale prietenului D drept comision de agent de nivel {1}.
+Când prietenul D își folosește linkul de recomandare pentru a-l invita pe prietenul E în B-Infinity, primești {0}% din profiturile zilnice din grid trading automatizat ale prietenului E drept comision de agent de nivel {1}.
+Când prietenul E își folosește linkul de recomandare pentru a-l invita pe prietenul F în B-Infinity, primești {0}% din profiturile zilnice din grid trading automatizat ale prietenului F drept comision de agent de nivel {1}.
+Totalul celor șase rate de comision este {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+Asta înseamnă că poți câștiga comisioane din profiturile zilnice eligibile din grid trading automatizat ale membrilor de pe toate cele șase niveluri, după rata aplicabilă fiecărui nivel.
+Clarificare importantă:
+Rata totală de comision de {0}% este suma celor șase rate pe niveluri. Nu înseamnă că primești {1}% din profiturile fiecărui membru. Profiturile eligibile ale fiecărui membru sunt supuse ratei nivelului său de recomandare.
+Despre agenții platformei:
+Prieten
+
+# ---- Points mall ----
+Magazin de puncte
+Folosirea punctelor în magazin
+TOTAL PUNCTE CÂȘTIGATE
+{0} / {1} PM
+{0} PM până la Stea {1} · {2} USDT/săpt.
+Nivel maxim atins
+Încă nu ești Stea
+Stea {0}
+Colecționar de puncte Stea {0}
+Stea
+Săptămâna aceasta
+Parteneri din echipă
+De la nivelul {0}
+Câștigă recompense din magazinul de puncte
+Câștigă puncte construindu-ți echipa
+Construiește și extinde rețeaua de recomandare pe până la {0} generații pentru a câștiga recompense din magazinul de puncte (PM). Primești puncte pentru fiecare membru eligibil adăugat în rețea, calculate după nivelul generației sale.
+Construiește și extinde rețeaua de recomandare pe până la {0} niveluri de generații pentru a câștiga recompense din magazinul de puncte (PM). Primești puncte pentru fiecare membru eligibil adăugat în rețea, calculate după nivelul generației sale.
+Cum câștigă utilizatorii puncte:
+[Până la generația de nivel {0}]
+{0} puncte de persoană.
+{0}  puncte de persoană.
+Cum devii colecționar de puncte Stea în magazinul de puncte:
+Puncte necesare:
+Salariu săptămânal:
+Cu cât echipa ta crește, cu atât câștigi mai multe puncte și te apropii de nivelurile Stea superioare și de salariile săptămânale.
+{0} pct.
+
+# ---- Assets ----
+Total active · USDT
+Active de strategie activă
+Portofel flexibil (retragere)
+Câștiguri cumulate
+Venit cumulat
+Cumulat
+Câștigurile de azi
+Reîncărcare
+Retragere
+Transfer
+Calendarul veniturilor
+Câștiguri {0}
+Luna aceasta
+Structura veniturilor
+Săptămână
+Lună
+Tot
+Strategie + parteneri + admin
+Strategie, parteneri, admin
+Strategie, parteneri, recompense
+Profit total
+Venit din strategie
+Comision de echipă
+Recompense admin
+Câștigurile de azi includ {0} USDT din ordinele de strategie, {1} USDT din comisionul zilnic de echipă și un bonus admin de {2} USDT.
+Istoric extrase
+Venit din strategie
+Câștiguri zilnice din strategie
+Câștiguri din venitul de probă
+Comision parteneri gen. {0}
+Recompensele partenerilor gen. {0} se creditează zilnic
+Recompensă admin
+Bonus
+Flexibil → portofel depunere
+Transfer către UUID {0}
+Primit de la UUID {0}
+Retragere · {s}
+Depunere · {s}
+Creditat
+În procesare
+În așteptare
+Respins
+Către alt utilizator
+Între portofele
+UUID destinatar
+UUID din {0} cifre
+Sumă (USDT)
+Disponibil
+Max.
+Transferul minim către alt utilizator este {0} USDT.
+Transferul minim între portofele este {0} USDT.
+Transfer minim: {0} USDT către alt utilizator, {1} USDT între portofele
+Confirmă transferul
+De la
+Către
+Portofel flexibil
+Portofel depunere
+Selectează portofelul
+Transfer reușit
+Suma minimă de transfer este {0} USDT
+Nu poți transfera în propriul cont
+Introdu un UUID valid din 7 cifre
+Sold insuficient
+Introdu parola pentru fonduri
+{0} USDT disponibili
+{0} USDT strategie + {1} USDT retragere
+Distribuția fondurilor
+Ghidul portofelului flexibil:
+Fondurile din portofelul flexibil provin din recompense de tranzacționare, de sarcini, zilnice, de recomandare, de echipă și alte recompense conforme regulilor platformei.
+Soldul portofelului flexibil poate fi retras oricând (conform regulilor de retragere B-Infinity).
+Fondurile din portofelul flexibil pot fi transferate în portofelul de active de strategie pentru funcții și achiziții desemnate ale platformei.
+Poți retrage oricând fonduri din portofelul flexibil în portofelul cripto asociat.
+Portofelul de active de strategie activă:
+Fondurile depuse de utilizator sunt alocate portofelului de active de strategie activă și pot fi folosite pentru abonamente, calitate de membru și tranzacționare de strategie.
+B-Infinity își rezervă dreptul de a actualiza regulile portofelului când este necesar. Prevalează cele mai recente anunțuri ale platformei.
+
+# ---- Deposit ----
+Depune USDT
+Introdu suma depunerii
+Min. {0} USDT
+Sumă
+Continuă
+Instrucțiuni de reîncărcare (active digitale)
+Adresa de depunere acceptă doar rețeaua și moneda selectate.
+Copiază sau scanează adresa indicată și efectuează depunerea cu rețeaua și moneda corecte.
+După reîncărcarea la adresa de mai sus, tranzacția trebuie confirmată de nodurile rețelei înainte ca fondurile să fie creditate în cont.
+Suma minimă de reîncărcare este {0} USDT. Depunerile necesită confirmare în rețeaua blockchain și sunt de obicei creditate în {1}-{2} minute.
+Depunere USDT TRC{0}
+Adresa de depunere
+Adresa de depunere a fost copiată
+Sumă de trimis
+adresă
+Rețea
+Trimite doar prin rețeaua
+la această adresă. Alte active sau rețele se vor pierde.
+Expiră în
+Adresa a expirat
+Generează o adresă nouă
+Am efectuat plata
+Plată detectată
+Se așteaptă confirmarea rețelei
+Confirmarea rețelei
+Rețea confirmată
+Confirmările blockchain s-au încheiat
+Se confirmă
+Se confirmă depunerea
+Am primit semnalul de plată. Nodurile rețelei confirmă tranzacția, de obicei în {0}–{1} minute.
+Fonduri creditate
+Creditează în cont
+Creditat în cont
+Depunere reușită
+Adăugat la activele de strategie activă. Poți începe sarcina de azi.
+Total plătit
+Hash tranzacție
+Transfer on-chain
+Introdu o sumă de depunere
+Depunerea minimă este {0} USDT
+Opțiunile de depunere încă se încarcă
+Nu există rețele de depunere disponibile
+Plata nu a putut fi verificată.
+Nu s-a primit nicio plată înainte de expirarea adresei
+Copiat
+
+# ---- Withdraw ----
+Retrage USDT
+Retragere în portofel
+Adresa portofelului · USDT prin BEP{0} și TRC{1}
+Lipește adresa
+Adresa de primire
+Suma retragerii
+Suma de retragere per tranzacție este între {0} USDT și {1} USDT.
+Suma de retragere per tranzacție este între — USDT și {0} USDT.
+Instrucțiuni de retragere (active digitale)
+Înainte de a trimite o cerere de retragere, verifică atent suma, comisioanele, adresa de primire și rețeaua blockchain. Odată confirmată on-chain, tranzacția este de regulă ireversibilă.
+Platforma percepe un comision GAS de retragere de {0}%.
+Retragerile sunt procesate de obicei în {0} - {1} ore.
+Serviciul clienți: dacă întâmpini probleme la retragere, contactează centrul de servicii pentru clienți. Oferim asistență online {0}/{1}.
+Introdu o adresă TRC20 validă
+Introdu o sumă
+Cerere trimisă
+Cerere trimisă · În verificare
+Retragere în verificare
+Cererea ta este la echipa de verificare. Retragerile sunt procesate de obicei în {0}–{1} ore.
+De obicei în {0}–{1} ore
+ID cerere
+Trimis în portofelul tău
+Vei primi
+Primești
+Stare
+În verificare
+
+# ---- Profile ----
+UUID:
+UUID copiat
+Număr de telefon copiat
+KYC verificat
+KYC neverificat
+KYC în verificare
+✓ KYC verificat
+Neverificat
+Verificat
+Verificarea identității
+Verifică-ți identitatea în câteva minute
+Verificare KYC
+Schimbă parola de autentificare
+Parola actuală
+Introdu parola actuală
+Parolă nouă
+Confirmă parola nouă
+Reintrodu parola nouă
+Actualizează parola
+Parola de autentificare a fost actualizată
+Parolele noi nu coincid
+Introdu o parolă nouă
+Centru de ajutor
+Despre noi
+Despre
+Despre B-Infinity
+Deconectare
+Te-ai deconectat
+Canal Telegram
+Asistență Telegram
+Asistență WhatsApp
+Noutăți pe Telegram
+Scrie echipei de asistență
+Chat individual cu un agent
+Asistență B-Infinity
+Online · chat individual
+Echipa de asistență online {0}/{1}
+SCRIE-NE
+Bună, aici asistența B-Infinity. Cu ce te putem ajuta azi?
+Mulțumim, un agent a primit mesajul și îți va răspunde în curând.
+Scrie un mesaj
+Bună
+Deschide WhatsApp
+Se deschide WhatsApp…
+Se deschide canalul Telegram B-Infinity
+Linkul {s} nu este încă disponibil
+Notificare oficială a serviciului clienți:
+Limbă: {s}
+În curând
+Centru de misiuni
+Activități, bonusuri și beneficii suplimentare (centru de sarcini)
+Eu
+Tu
+Schimbă
+Închide
+
+# ---- KYC ----
+Pasul {0} din {1} · Date personale
+Pasul {0} din {1} · Datele documentului
+Naționalitate
+Nume
+Nume complet (trebuie să corespundă documentului de identitate)
+Așa cum apare în document
+Tipul documentului
+Carte de identitate
+Pașaport
+Permis de conducere
+Numărul documentului
+Introdu numărul documentului
+Numărul documentului corespunzător pentru a finaliza verificarea.
+Fața documentului
+Verso documentului
+Atinge pentru a încărca
+Pasul următor
+Trimite
+Trimite spre verificare
+Trimis spre verificare
+După trimitere, echipa noastră îți verifică manual documentele. Verificarea se încheie în {0} ore.
+Verificat în {0} ore
+Echipa noastră îți va verifica documentele în {0} ore. După aprobare, eticheta de verificat va apărea în profil.
+Identitatea ta a fost verificată. Eticheta de verificat apare acum în profil.
+Începe KYC
+Introdu numele complet
+Introdu numărul documentului
+Încarcă ambele fotografii pentru a continua
+Verificarea identității:
+Trebuie să furnizezi doar:
+
+# ---- Help center ----
+Cum funcționează B-Infinity
+Cum devii un utilizator efectiv B-Infinity
+Când îți reîncarci contul B-Infinity cu ${0}, devii imediat membru valid.
+Utilizatorii validi pot folosi permanent tranzacționarea de strategie și pot face retrageri.
+Beneficiază de dreptul de a forma o echipă a comunității.
+Abonament de membru valid:
+Un abonat valid este un utilizator care a finalizat cu succes un abonament și se află încă în perioada activă. Doar utilizatorii cu abonament valid sunt incluși în datele echipei și în statisticile de câștig aferente.
+Care sunt sursele de venit ale B-Infinity?
+Câștigurile B-Infinity sunt aliniate cu cele ale utilizatorilor și provin din piața de tranzacționare. Prin sistemul inteligent de strategie îi ajutăm pe utilizatori să obțină profit pe piața cripto, iar B-Infinity primește la rândul său randamentul corespunzător.
+Folosirea punctelor în magazin:
+Sfat de securitate:
+
+# ---- About us ----
+DESPRE NOI
+Prezentare B-Infinity
+B-Infinity este o platformă de tranzacționare financiară care oferă acces la piețele financiare globale prin tehnologie modernă și un mediu de tranzacționare ușor de folosit. Platforma simplifică tranzacționarea reunind informații de piață, instrumente de tranzacționare și diverse instrumente financiare într-un singur loc.
+Ne concentrăm pe cercetarea pieței, soluții de tranzacționare bazate pe tehnologie și dezvoltarea continuă a platformei pentru a-i ajuta pe utilizatori să înțeleagă mișcările pieței și să ia decizii mai informate. Credem că transparența, fiabilitatea și gestionarea responsabilă a riscului sunt esențiale pentru relații de durată cu utilizatorii.
+Misiunea noastră
+Misiunea noastră este să dezvoltăm o platformă de tranzacționare financiară fiabilă și bazată pe tehnologie pentru utilizatorii de pe piețele globale.
+Vrem să oferim o platformă unde utilizatorii accesează instrumentele financiare disponibile, urmăresc mișcările pieței și folosesc mai comod instrumente moderne. Punând accent pe fiabilitate, informații transparente și tranzacționare responsabilă, creăm un mediu în care fiecare decide în funcție de obiectivele și toleranța sa la risc.
+Credem că accesul la tehnologia modernă de tranzacționare trebuie însoțit de informații clare, practici responsabile și angajamentul de a proteja interesele utilizatorilor în limitele serviciilor oferite.
+Produse de tranzacționare
+Oferta noastră se concentrează pe principalele piețe financiare, inclusiv valutar, criptomonede și indici globali selectați, în funcție de disponibilitatea produselor și cerințele regionale aplicabile.
+Tranzacționare de criptomonede
+Oferta cripto include principalele active digitale și perechi de tranzacționare, cum ar fi:
+Perechile disponibile și condițiile de piață pot varia în funcție de disponibilitatea platformei.
+Valutar și indici globali
+Acolo unde este disponibil, utilizatorii pot accesa perechi valutare și indici globali importanți, pentru a urmări diverse piețe și a-și diversifica strategiile.
+B-Infinity vrea să ofere acces la o gamă largă de piețe financiare printr-o singură platformă. În loc să gestionezi conturi separate la servicii diferite, platforma noastră oferă o cale comodă de a explora mai multe instrumente într-un singur loc.
+Avantaje tehnologice și de tranzacționare
+B-Infinity folosește tehnologie modernă de tranzacționare și instrumente de monitorizare a pieței pentru a analiza prețurile, a identifica oportunități și a sprijini o execuție eficientă.
+Abordarea noastră tehnologică include:
+Soluții de tranzacționare automatizată:
+Reguli de tranzacționare predefinite și procese de execuție sistematice care reduc intervenția manuală constantă.
+Monitorizarea pieței în timp real:
+Urmărirea mișcărilor pieței și a variațiilor de preț pentru a identifica oportunități.
+Gestionarea riscului:
+Controale de tranzacționare și procese de monitorizare adecvate pentru gestionarea expunerii în perioade de volatilitate.
+Gestionarea lichidității:
+Monitorizarea lichidității disponibile pentru a sprijini o execuție eficientă.
+Eficiența execuției:
+Procesarea fiabilă a ordinelor în condiții de piață schimbătoare, în funcție de lichiditatea și infrastructura disponibile.
+Piețele financiare sunt prin natura lor imprevizibile. Instrumentele de tranzacționare automatizată nu pot garanta profituri și nu pot elimina posibilitatea pierderilor. O abordare responsabilă trebuie să echilibreze căutarea oportunităților cu înțelegerea clară a riscului.
+Obiectivul nostru
+Obiectivul nostru este să facem tranzacționarea financiară mai accesibilă, mai ușor de înțeles și mai eficientă prin tehnologie și un mediu bine structurat.
+Știm că condițiile de piață se pot schimba rapid. De aceea abordarea noastră pune accent pe disciplină, execuție eficientă și conștientizarea riscului, nu pe promisiuni de randamente garantate.
+B-Infinity se angajează la inovație continuă, servicii centrate pe utilizator și dezvoltarea responsabilă a platformei. Vrem să construim încredere durabilă comunicând clar, îmbunătățind experiența de tranzacționare și punând transparența și conștientizarea riscului în centrul abordării noastre.
+Prin aceste principii, vrem să contribuim la un ecosistem financiar digital mai accesibil și mai bine informat.
+
+# ---- Maintenance ----
+Mentenanță programată
+Actualizăm B-Infinity
+Ordinele și depunerile sunt suspendate cât timp îmbunătățim serverele. Activele tale sunt în siguranță și nimic nu se pierde.
+Timp rămas estimat
+Previzualizează pagina de mentenanță
+Ieși din previzualizarea mentenanței
+Secunde
+
+# ---- Market (coin detail) ----
+Ultimul preț
+Capitalizare
+Volum {0}h
+Maxim {0}h
+Minim {0}h
+Cumpără
+Vinde
+Glisează pentru a cumpăra
+Glisează pentru a vinde
+Glisează pentru a cumpăra BTC
+Ordin executat
+Ai cumpărat
+Ai vândut
+Vezi
+Preț
+Profit
+Favorite
+În creștere
+În scădere
+ultima oră
+ultima săptămână
+ultima lună
+ultimul an
+
+# ---- Messages ----
+Cont creat cu succes
+Autentifică-te din nou
+Autentifică-te din nou.
+Autentificarea a eșuat. Încearcă din nou.
+Serverul nu poate fi accesat. Verifică conexiunea și încearcă din nou.
+Ceva nu a funcționat. Încearcă din nou.
+Acest cont nu este activ. Contactează asistența.
+Ordinul nu a putut fi plasat. Încearcă din nou.
+Cod de verificare incorect
+Introdu un număr de telefon valid
+Introdu o parolă de autentificare
+Introdu o parolă pentru fonduri (doar cifre)
+Pentru siguranța ta, parolele de autentificare sunt resetate de echipa de asistență. Scrie serviciului clienți și îți vom verifica contul.
+Am uitat parola
+Contactează serviciul clienți
+OK
+
+# ---- Short labels ----
+Partenerii mei
+Gama de produse
+{0} generații
+Minim {0}
+· Suma ordinului
+TRC{0} și BEP{1}, creditare rapidă
+Portofelul flexibil și portofelul de active de strategie au scopuri diferite. Folosește-le în funcție de nevoile tale.
+Expiră în {0}:{1}
+Trimite doar {s} prin rețeaua {t} la această adresă. Alte active sau rețele se vor pierde.

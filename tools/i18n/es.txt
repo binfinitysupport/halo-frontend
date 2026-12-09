@@ -1,0 +1,674 @@
+# Spanish (Español) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Crear cuenta
+Regístrate para empezar en B-Infinity
+Número de teléfono
+Introduce el número de teléfono
+Correo electrónico
+Introduce un correo válido
+Contraseña de acceso
+Cualquier carácter
+Contraseña de fondos
+Solo números
+Código de invitación
+Introduce el código de invitación
+Rellenado automáticamente desde el enlace de invitación
+Código de verificación
+Introduce el código
+Acepto el
+Acuerdo de servicio
+y la
+Política de privacidad
+Términos de uso
+Registrarse ahora
+¿Ya tienes una cuenta?
+Inicia sesión
+Iniciar sesión
+Contraseña
+Introduce la contraseña
+Recordar cuenta
+¿Olvidaste la contraseña?
+¿No tienes cuenta?
+Al iniciar sesión, acepto los términos de B-Infinity
+Buscar país o código
+Seleccionar país / región
+Seleccionar nacionalidad
+Gmail
+
+# ---- Header, navigation ----
+Inicio
+Suscripción
+Estrategia
+Socios
+Activos
+Perfil
+Soporte
+Idioma
+Atención al cliente
+Cargando…
+Volver al perfil
+
+# ---- Home ----
+Saldo de estrategia activo · USDT
+hoy
+{0}% hoy
+Bienvenido a la plataforma B-Infinity
+Bienvenido a B-Infinity: completa el KYC para habilitar los retiros
+Evento airdrop: reembolso de {0} USDT activo
+El usuario {0} {1}****{2} depositó {3} USDT
+DEPÓSITO
+Depósito USDT {0}/{1}
+Abono rápido TRC{0} y BEP{1}
+Red TRC{0}, abono rápido
+TIENDA DE PUNTOS
+Canjea puntos por recompensas
+REFERIDOS
+Invita amigos y gana en {0} generaciones
+MANTENTE INFORMADO
+Noticias y anuncios oficiales
+SEGURIDAD
+El personal oficial nunca te pedirá tu contraseña, código de verificación ni la clave privada de tu billetera.
+Depositar
+Añade USDT, USDC o ETH mediante la red BEP{0}.
+Los fondos se abonan {0}/{1}.
+Retirar
+A tu billetera cripto
+Registro de órdenes
+Tus registros de órdenes de estrategia
+Recomendar amigos
+Copia tu enlace de referido
+Copiar enlace de referido
+Invitar amigos · Copiar enlace
+Socios de confianza
+Desde el primer día
+EVENTO AIRDROP
+Evento airdrop
+Reembolso para todos los usuarios
+Para agradecer a nuestra comunidad, B-Infinity devuelve {0} USDT. Completa el KYC y haz un depósito antes del {1} de oct. para participar. Las recompensas se abonan en tu billetera flexible.
+Unirse ahora
+NUEVO · {0}
+Invitar ahora
+ESTRATEGIA DIARIA
+Iniciar estrategia
+Omitir
+Más información
+Invita amigos y ganad juntos
+Comparte tu enlace. Ganas comisión cada vez que un amigo invitado deposita, y comisión de equipo diaria de hasta {0}% en {1} generaciones.
+ID de referido
+Tu enlace de referido
+Copiar enlace
+El enlace de referido se copió al portapapeles
+Código de invitación copiado
+Únete a B-Infinity
+MÁS ALLÁ DE LOS LÍMITES.
+MÁS ALLÁ DE LO POSIBLE.
+Animación de apertura
+El vídeo del proyecto se añadirá desde el panel de administración
+
+# ---- Subscription ----
+Nivel de membresía
+MEMBRESÍA DE ESTRATEGIA
+PRUEBA GRATUITA
+Acceso gratuito
+Prueba gratuita
+Gratis
+Bloqueado
+Activo
+Completado
+Listo para comprar
+Cumple las condiciones para comprar
+Tasa de rendimiento
+Órdenes
+{0}/día
+{0} vez
+Condiciones de mejora
+Condiciones de mejora: ninguna
+Sin condiciones de mejora
+{0} de {1} cumplidas
+Condición
+Saldo de la cuenta
+Saldo de la cuenta ({0} ~ {1})
+Depósitos totales
+Invitación de socios
+En curso
+✓ Cumplida
+Progreso actual
+Beneficios del nivel
+Beneficios del nivel de prueba
+Límite de transacción (USDT)
+Orden diaria
+Órdenes diarias
+Monto de entrada (USDT)
+GAS de retiro
+Límite por retiro (USDT)
+Retiros mensuales
+Estrategia de prueba para el usuario. Sin condiciones de mejora.
+Comprar {0}
+Compra {0} primero
+Compra {0} primero, por favor
+Activo · Ir a Estrategia
+Prueba gratuita completada
+Completar prueba gratuita
+Eres {0}
+Tienes {0} estrategia(s) activa(s)
+Mejorar de {0} a {1}
+Mayor rendimiento y servidores más rápidos
+Confirmar compra
+Se cumplen todas las condiciones. Añade {0} a tus suscripciones: {1} orden diaria con {2}% ~ {3}% de rendimiento. Funciona junto con tus otros planes activos en Estrategia.
+Cumple primero todas las condiciones de mejora
+{0} activado
+Membresía
+Usuario común
+
+# ---- Strategy ----
+Órdenes de estrategia diarias
+Beneficio de estrategia hoy
+Orden de hoy
+{0} de {1} lista
+{0} orden lista
+{0} órdenes listas
+Todas las órdenes hechas
+Estrategia activa
+Tus suscripciones
+{0} plan · desliza
+{0} planes · desliza
+Aún no hay suscripciones desbloqueadas
+Desbloquea una suscripción {0} - {1} para empezar las órdenes de estrategia diarias.
+Ver suscripciones
+Añade {0} para {1}% ~ {2}% de rendimiento, mayor monto por orden y servidores más rápidos.
+{0} está listo para comprar: añádelo para {1}% ~ {2}% de rendimiento, mayor monto por orden y servidores más rápidos.
+Órdenes recientes
+Ver todo
+Listo para crear
+Crear
+Ordenar ahora
+Orden única
+Orden de prueba única
+Próxima orden disponible en
+Próxima orden en
+Próxima orden en {s}
+{0}: próxima orden en {s}
+Monto de la orden
+Beneficio est.
+Seleccionar servidor
+Selecciona un servidor
+Selecciona primero un servidor
+Estándar · ciclo de {0} minuto(s)
+Reducido en {0} segundos
+Este servidor está ocupado, elige otro
+Desbloquea {0} para usar los servidores {1}
+Óptimo
+Moderado
+Ocupado
+La orden de prueba gratuita ya se completó
+Conectando con
+Ejecutando estrategia
+Registrando beneficio
+Orden completada
+Beneficio registrado correctamente
+Abonado en tu billetera flexible
+Ciclo de estrategia
+Tasa de rendimiento aplicada
+Ver facturas
+Hecho
+ID de orden
+Orden de estrategia · {0} · Servidor{1}
+Ingreso de prueba
+Ingreso neto
+Ingreso total
+Comisión de plataforma
+Fecha de inicio
+Fecha de fin
+Aún no hay órdenes. Crea tu primera orden desde Estrategia.
+
+# ---- Partners ----
+TAMAÑO DE LA RED
+Socios efectivos
+Efectivos
+Total de socios efectivos
+{0}% depositantes nivel {1}
+Mi código de invitación
+Estadísticas de socios
+Nuevos socios hoy
+Nuevos depositantes hoy
+Comisión personal total de socios
+Depósitos totales de socios
+Total de puntos canjeados
+Miembros por generación
+Generación {0}
+Generación
+Miembros efectivos (todos)
+Volumen estructural
+Recompensa diaria de socios
+Recompensas diarias de socios en tu billetera
+Lista del equipo ·
+miembros
+en el equipo
+Registrado
+Monto depositado
+Nivel {0}
+Cooperación de agencia
+Alianza de agencias
+Salario
+Programa de salario fijo de liderazgo
+USDT/mes
+{0} socios activos
+Al compartir el enlace de invitación de tu cuenta B-Infinity y reclutar {0} socios que activen una cuenta, B-Infinity te ascenderá al Programa de salario de liderazgo. Recibirás un salario mensual fijo de {1} USDT.
+Nota:
+Los socios que recluten más de {0} miembros activos mediante su enlace de invitación podrán optar a un salario de liderazgo mensual mejorado, con mayores ingresos según su desempeño de reclutamiento.
+Requisito de actividad mensual:
+Tras recibir el salario del primer mes, los miembros deben invitar al menos {0} nuevos socios válidos cada mes para mantener su derecho al salario mensual de liderazgo.
+Entendido
+
+# ---- Six-tier distribution (Agency) ----
+Mecanismo de comisión de distribución en seis niveles
+Para promover rápidamente la app B-Infinity, reforzar el reconocimiento y la reputación de la marca B-Infinity en los sectores cripto e IA y atraer más usuarios, B-Infinity ha adoptado un modelo de distribución en seis niveles. Este modelo busca ampliar la base de usuarios recompensando a los agentes por los beneficios diarios de grid trading automatizado generados por sus redes de referidos.
+¿Cómo funciona el sistema de distribución en seis niveles?
+Cuando invitas al amigo A, y cada amigo siguiente invita a otra persona en la cadena de referidos, puedes formar un equipo de seis niveles con los amigos A, B, C, D, E y F.
+Si los seis amigos completan sus actividades diarias de grid trading automatizado y generan beneficios elegibles, puedes recibir comisiones de agente de cada nivel según estas tasas:
+{0}. Nivel {1} – {2}% de comisión
+Nivel {0} – Amigo A
+Nivel {0} – Amigo B
+Nivel {0} – Amigo C
+Nivel {0} – Amigo D
+Nivel {0} – Amigo E
+Nivel {0} – Amigo F
+Total de las seis tasas
+en todos los niveles
+El mecanismo de comisión de distribución en seis niveles funciona así:
+Nivel {0}:
+Cuando usas tu enlace de referido para invitar a tu amigo A a unirse a B-Infinity, recibes el {0}% de los beneficios diarios de grid trading automatizado del amigo A como comisión de referido.
+Cuando el amigo A usa su enlace de referido para invitar al amigo B a unirse a B-Infinity, recibes el {0}% de los beneficios diarios de grid trading automatizado del amigo B como comisión de agente de nivel {1}.
+Cuando el amigo B usa su enlace de referido para invitar al amigo C a unirse a B-Infinity, recibes el {0}% de los beneficios diarios de grid trading automatizado del amigo C como comisión de agente de nivel {1}.
+Cuando el amigo C usa su enlace de referido para invitar al amigo D a unirse a B-Infinity, recibes el {0}% de los beneficios diarios de grid trading automatizado del amigo D como comisión de agente de nivel {1}.
+Cuando el amigo D usa su enlace de referido para invitar al amigo E a unirse a B-Infinity, recibes el {0}% de los beneficios diarios de grid trading automatizado del amigo E como comisión de agente de nivel {1}.
+Cuando el amigo E usa su enlace de referido para invitar al amigo F a unirse a B-Infinity, recibes el {0}% de los beneficios diarios de grid trading automatizado del amigo F como comisión de agente de nivel {1}.
+El total de las seis tasas de comisión es {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+Esto significa que puedes ganar comisiones sobre los beneficios diarios elegibles de grid trading automatizado generados por los miembros de los seis niveles de referidos, según la tasa aplicable a cada nivel.
+Aclaración importante:
+La tasa de comisión total del {0}% es la suma de las seis tasas por nivel. No significa que recibas el {1}% de los beneficios de cada miembro. Los beneficios elegibles de cada miembro están sujetos a la tasa de comisión de su nivel de referido.
+Sobre los agentes de la plataforma:
+Amigo
+
+# ---- Points mall ----
+Tienda de puntos
+Canje en la tienda de puntos
+TOTAL DE PUNTOS GANADOS
+{0} / {1} PM
+{0} PM para Estrella {1} · {2} USDT/semana
+Nivel máximo alcanzado
+Aún no eres Estrella
+Estrella {0}
+Coleccionista de puntos Estrella {0}
+Estrella
+Esta semana
+Socios del equipo
+Del nivel {0}
+Gana recompensas de la tienda de puntos
+Gana puntos formando tu equipo
+Crea y amplía tu red de referidos en hasta {0} generaciones para ganar recompensas de la tienda de puntos (PM). Recibirás puntos por cada miembro elegible añadido a tu red, calculados según su nivel de generación.
+Crea y amplía tu red de referidos en hasta {0} niveles de generación para ganar recompensas de la tienda de puntos (PM). Recibirás puntos por cada miembro elegible añadido a tu red, calculados según su nivel de generación.
+Cómo ganan puntos los usuarios:
+[Hasta la generación de nivel {0}]
+{0} puntos por persona.
+{0}  puntos por persona.
+Cómo ser coleccionista de puntos Estrella en la tienda de puntos:
+Puntos requeridos:
+Salario semanal:
+Cuanto más crezca tu equipo, más puntos ganarás y más cerca estarás de desbloquear niveles Estrella superiores y salarios semanales.
+{0} pts
+
+# ---- Assets ----
+Activos totales · USDT
+Activos de estrategia activos
+Billetera flexible (retiro)
+Ganancias acumuladas
+Ingreso acumulado
+Acumulado
+Ganancias de hoy
+Recarga
+Retiro
+Transferencia
+Calendario de ingresos
+Ganancias del {0}
+Este mes
+Composición de ingresos
+Semana
+Mes
+Todo
+Estrategia + socios + admin
+Estrategia, socios, admin
+Estrategia, socios, recompensas
+Beneficio total
+Ingreso de estrategia
+Comisión de equipo
+Recompensas admin
+Las ganancias de hoy incluyen {0} USDT de órdenes de estrategia, {1} USDT de comisión de equipo diaria y un bono admin de {2} USDT.
+Historial de facturas
+Ingreso de estrategia
+Ganancias de estrategia diarias
+Ganancias de ingreso de prueba
+Comisión de socios gen. {0}
+Las recompensas de socios gen. {0} se abonan a diario
+Recompensa admin
+Bono
+Flexible → billetera de depósito
+Transferencia a UUID {0}
+Recibido de UUID {0}
+Retiro · {s}
+Depósito · {s}
+Abonado
+Procesando
+Pendiente
+Rechazado
+A otro usuario
+Entre billeteras
+UUID del destinatario
+UUID de {0} dígitos
+Monto (USDT)
+Disponible
+Máx.
+La transferencia mínima a otro usuario es de {0} USDT.
+La transferencia mínima entre billeteras es de {0} USDT.
+Transferencia mínima: {0} USDT a otro usuario, {1} USDT entre billeteras
+Confirmar transferencia
+De
+A
+Billetera flexible
+Billetera de depósito
+Seleccionar billetera
+Transferencia realizada
+El monto mínimo de transferencia es {0} USDT
+No puedes transferir a tu propia cuenta
+Introduce un UUID válido de 7 dígitos
+Saldo insuficiente
+Introduce tu contraseña de fondos
+{0} USDT disponibles
+{0} USDT estrategia + {1} USDT retiro
+Distribución de fondos
+Guía de la billetera flexible:
+Los fondos de la billetera flexible provienen de recompensas de trading, de tareas, diarias, de referidos, de equipo y otras conformes a las reglas de la plataforma.
+El saldo de tu billetera flexible puede retirarse en cualquier momento (según las reglas de retiro de B-Infinity).
+Los fondos de la billetera flexible pueden transferirse a tu billetera de activos de estrategia para funciones y compras designadas de la plataforma.
+Puedes retirar fondos de tu billetera flexible a tu billetera cripto vinculada en cualquier momento.
+Billetera de activos de estrategia activos:
+Los fondos depositados por el usuario se asignan a la billetera de activos de estrategia activos y pueden usarse para comprar suscripciones, membresías y trading de estrategia.
+B-Infinity se reserva el derecho de actualizar las reglas de la billetera cuando sea necesario. Prevalecen los últimos anuncios de la plataforma.
+
+# ---- Deposit ----
+Depositar USDT
+Introduce el monto del depósito
+Mín. {0} USDT
+Monto
+Continuar
+Instrucciones de recarga (activos digitales)
+La dirección de depósito solo admite la red y la moneda seleccionadas.
+Copia o escanea la dirección indicada y realiza el depósito con la red y la moneda correctas.
+Tras recargar a la dirección anterior, debe ser confirmada por todos los nodos de la red antes de que los fondos se abonen en tu cuenta.
+El monto mínimo de recarga es {0} USDT. Los depósitos requieren confirmación en la red blockchain y suelen abonarse en {1}-{2} minutos.
+Depósito USDT TRC{0}
+Dirección de depósito
+Dirección de depósito copiada
+Monto a enviar
+dirección
+Red
+Envía solo por la red
+a esta dirección. Otros activos o redes se perderán.
+Caduca en
+Dirección caducada
+Generar nueva dirección
+Ya realicé el pago
+Pago detectado
+Esperando confirmación de la red
+Confirmación de la red
+Red confirmada
+Confirmaciones de blockchain completadas
+Confirmando
+Confirmando tu depósito
+Recibimos la señal de pago. Los nodos de la red están confirmando la transacción, normalmente en {0}–{1} minutos.
+Fondos abonados
+Abonar en la cuenta
+Abonado en la cuenta
+Depósito realizado
+Añadido a tus activos de estrategia activos. Ya puedes iniciar la tarea de hoy.
+Total pagado
+Hash de la transacción
+Transferencia on-chain
+Introduce un monto de depósito
+El depósito mínimo es {0} USDT
+Las opciones de depósito aún se están cargando
+No hay redes de depósito disponibles
+No se pudo comprobar el pago.
+No se recibió ningún pago antes de que caducara la dirección
+Copiado
+
+# ---- Withdraw ----
+Retirar USDT
+Retiro a billetera
+Dirección de billetera · USDT por BEP{0} y TRC{1}
+Pegar dirección
+Dirección de recepción
+Monto del retiro
+El monto de retiro por transacción va de {0} USDT a {1} USDT.
+El monto de retiro por transacción va de — USDT a {0} USDT.
+Instrucciones de retiro (activos digitales)
+Antes de enviar una solicitud de retiro, verifica con cuidado el monto, las comisiones, la dirección de recepción y la red blockchain. Una vez confirmada en la cadena, la transacción suele ser irreversible.
+La plataforma cobra una comisión GAS de retiro del {0}%.
+Los retiros se procesan normalmente en {0} - {1} horas.
+Atención al cliente: si tienes algún problema durante el retiro, contacta con el centro de atención al cliente. Ofrecemos soporte en línea {0}/{1}.
+Introduce una dirección TRC20 válida
+Introduce un monto
+Solicitud enviada
+Solicitud enviada · En revisión
+Retiro en revisión
+Tu solicitud está con nuestro equipo de revisión. Los retiros se procesan normalmente en {0}–{1} horas.
+Normalmente en {0}–{1} horas
+ID de solicitud
+Enviado a tu billetera
+Recibirás
+Recibes
+Estado
+En revisión
+
+# ---- Profile ----
+UUID:
+UUID copiado
+Número de teléfono copiado
+KYC verificado
+KYC no verificado
+KYC en revisión
+✓ KYC verificado
+No verificado
+Verificado
+Verificación de identidad
+Verifica tu identidad en minutos
+Verificación KYC
+Cambiar contraseña de acceso
+Contraseña actual
+Introduce la contraseña actual
+Nueva contraseña
+Confirmar nueva contraseña
+Vuelve a introducir la nueva contraseña
+Actualizar contraseña
+Contraseña de acceso actualizada
+Las nuevas contraseñas no coinciden
+Introduce una nueva contraseña
+Centro de ayuda
+Sobre nosotros
+Acerca de
+Acerca de B-Infinity
+Cerrar sesión
+Has cerrado sesión
+Canal de Telegram
+Soporte por Telegram
+Soporte por WhatsApp
+Novedades en Telegram
+Escribe a nuestro soporte
+Chat individual con un agente
+Soporte B-Infinity
+En línea · chat individual
+Equipo de soporte en línea {0}/{1}
+CHATEA CON NOSOTROS
+Hola, somos el soporte de B-Infinity. ¿En qué podemos ayudarte hoy?
+Gracias, un agente recibió tu mensaje y responderá en breve.
+Escribe un mensaje
+Hola
+Abrir WhatsApp
+Abriendo WhatsApp…
+Abriendo el canal de Telegram de B-Infinity
+El enlace de {s} aún no está disponible
+Aviso oficial de atención al cliente:
+Idioma: {s}
+Próximamente
+Centro de misiones
+Actividades, bonos y beneficios adicionales (centro de tareas)
+Yo
+Tú
+Cambiar
+Cerrar
+
+# ---- KYC ----
+Paso {0} de {1} · Datos personales
+Paso {0} de {1} · Datos del documento
+Nacionalidad
+Nombre
+Nombre completo (debe coincidir con el documento de identidad)
+Tal como aparece en tu documento
+Tipo de documento
+Documento de identidad
+Pasaporte
+Permiso de conducir
+Número del documento
+Introduce tu número de identidad
+Número de identidad correspondiente para completar la verificación.
+Anverso del documento
+Reverso del documento
+Toca para subir
+Siguiente paso
+Enviar
+Enviar a revisión
+Enviado a revisión
+Tras el envío, nuestro equipo revisa tus documentos manualmente. La revisión se completa en {0} horas.
+Revisado en {0} horas
+Nuestro equipo revisará tus documentos en {0} horas. Verás la etiqueta de verificado en tu perfil una vez aprobado.
+Tu identidad ha sido verificada. La etiqueta de verificado ya aparece en tu perfil.
+Iniciar KYC
+Introduce tu nombre completo
+Introduce el número de tu documento
+Sube ambas fotos para continuar
+Verificación de identidad:
+Solo necesitas aportar:
+
+# ---- Help center ----
+Cómo funciona B-Infinity
+Cómo ser un usuario efectivo de B-Infinity
+Cuando recargas tu cuenta B-Infinity con ${0}, te conviertes de inmediato en miembro válido.
+Los usuarios válidos pueden usar el trading de estrategia de forma permanente y optar a retiros.
+Disfruta del derecho a crear un equipo comunitario.
+Suscripción de miembro válido:
+Un suscriptor válido es un usuario que completó una suscripción y sigue dentro del periodo de suscripción activo. Solo los usuarios con suscripción válida se incluyen en los datos del equipo y en las estadísticas de ganancias relacionadas.
+¿Cuáles son las fuentes de ingresos de B-Infinity?
+Las ganancias de B-Infinity van de la mano con las de los usuarios, y todas provienen del mercado. Con el sistema de estrategia inteligente ayudamos a los usuarios a obtener beneficios en el mercado cripto, y B-Infinity también recibe el rendimiento correspondiente.
+Canje en la tienda de puntos:
+Consejo de seguridad:
+
+# ---- About us ----
+SOBRE NOSOTROS
+Presentación de B-Infinity
+B-Infinity es una plataforma de trading financiero que da acceso a los mercados financieros globales mediante tecnología moderna y un entorno de trading fácil de usar. Nuestra plataforma simplifica el trading reuniendo información de mercado, herramientas e instrumentos financieros en un solo lugar.
+Nos centramos en el análisis de mercado, soluciones de trading basadas en tecnología y el desarrollo continuo de la plataforma para ayudar a los usuarios a entender los movimientos del mercado y tomar decisiones mejor informadas. Creemos que la transparencia, la fiabilidad y la gestión responsable del riesgo son esenciales para relaciones duraderas con nuestros usuarios.
+Nuestra misión
+Nuestra misión es desarrollar una plataforma de trading financiero fiable y tecnológica al servicio de usuarios de los mercados globales.
+Queremos ofrecer una plataforma donde los usuarios accedan a los instrumentos financieros disponibles, sigan los movimientos del mercado y usen herramientas modernas con mayor comodidad. Con foco en la fiabilidad, la información transparente y el trading responsable, creamos un entorno en el que cada usuario decide según sus objetivos y su tolerancia al riesgo.
+Creemos que el acceso a la tecnología de trading moderna debe ir acompañado de información clara, prácticas responsables y el compromiso de proteger los intereses de los usuarios dentro de los servicios que ofrecemos.
+Productos de trading
+Nuestra oferta se centra en los principales mercados financieros, como divisas, criptomonedas e índices globales seleccionados, según la disponibilidad de productos y los requisitos regionales aplicables.
+Trading de criptomonedas
+Nuestra oferta cripto incluye los principales activos digitales y pares de trading, como:
+Los pares disponibles y las condiciones del mercado pueden variar según la disponibilidad de la plataforma.
+Divisas e índices globales
+Donde esté disponible, los usuarios pueden acceder a pares de divisas e índices globales seleccionados, para seguir distintos mercados y diversificar sus estrategias.
+B-Infinity quiere dar acceso a una amplia variedad de mercados financieros desde una sola plataforma. En lugar de gestionar cuentas separadas en distintos servicios, nuestra plataforma ofrece una forma cómoda de explorar varios instrumentos en un solo lugar.
+Ventajas tecnológicas y de trading
+B-Infinity utiliza tecnología de trading moderna y herramientas de monitorización del mercado para analizar los precios, detectar oportunidades y apoyar una ejecución eficiente.
+Nuestro enfoque tecnológico incluye:
+Soluciones de trading automatizado:
+Reglas de trading predefinidas y procesos de ejecución sistemáticos para reducir la intervención manual constante.
+Monitorización del mercado en tiempo real:
+Seguimiento de los movimientos del mercado y de los precios para detectar oportunidades de trading.
+Gestión del riesgo:
+Controles de trading y procesos de supervisión adecuados para gestionar la exposición en periodos de volatilidad.
+Gestión de la liquidez:
+Supervisión de la liquidez disponible para apoyar una ejecución eficiente.
+Eficiencia de ejecución:
+Procesamiento fiable de órdenes en condiciones de mercado cambiantes, según la liquidez y la infraestructura disponibles.
+Los mercados financieros son impredecibles por naturaleza. Las herramientas de trading automatizado no pueden garantizar beneficios ni eliminar la posibilidad de pérdidas. Un enfoque responsable debe equilibrar la búsqueda de oportunidades con una comprensión clara del riesgo.
+Nuestro objetivo
+Nuestro objetivo es que el trading financiero sea más accesible, comprensible y eficiente gracias a la tecnología y a un entorno bien estructurado.
+Sabemos que las condiciones del mercado pueden cambiar con rapidez. Por eso nuestro enfoque prioriza la disciplina, la ejecución eficiente y la conciencia del riesgo, no las promesas de rendimientos garantizados.
+B-Infinity se compromete con la innovación continua, los servicios centrados en el usuario y el desarrollo responsable de la plataforma. Queremos generar confianza duradera comunicando con claridad, mejorando la experiencia de trading y situando la transparencia y la conciencia del riesgo en el centro.
+Con estos principios aspiramos a contribuir a un ecosistema financiero digital más accesible e informado.
+
+# ---- Maintenance ----
+Mantenimiento programado
+Estamos actualizando B-Infinity
+Las órdenes y los depósitos están en pausa mientras mejoramos nuestros servidores. Tus activos están seguros y no se pierde nada.
+Tiempo restante estimado
+Ver página de mantenimiento
+Salir de la vista de mantenimiento
+Segundos
+
+# ---- Market (coin detail) ----
+Último precio
+Capitalización
+Volumen {0}h
+Máximo {0}h
+Mínimo {0}h
+Comprar
+Vender
+Desliza para comprar
+Desliza para vender
+Desliza para comprar BTC
+Orden ejecutada
+Compraste
+Vendiste
+Ver
+Precio
+Beneficio
+Favoritos
+Al alza
+A la baja
+última hora
+última semana
+último mes
+último año
+
+# ---- Messages ----
+Cuenta creada correctamente
+Vuelve a iniciar sesión
+Vuelve a iniciar sesión.
+Error al iniciar sesión. Inténtalo de nuevo.
+No se puede conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.
+Algo salió mal. Inténtalo de nuevo.
+Esta cuenta no está activa. Contacta con soporte.
+No se pudo realizar la orden. Inténtalo de nuevo.
+Código de verificación incorrecto
+Introduce un número de teléfono válido
+Introduce una contraseña de acceso
+Introduce una contraseña de fondos (solo números)
+Por tu seguridad, nuestro equipo de soporte restablece las contraseñas de acceso. Habla con atención al cliente y verificaremos tu cuenta.
+Olvidé la contraseña
+Contactar con atención al cliente
+OK
+
+# ---- Short labels ----
+Mis socios
+Gama de productos
+{0} generaciones
+Mínimo {0}
+· Monto de la orden
+TRC{0} y BEP{1}, abono rápido
+La billetera flexible y la billetera de activos de estrategia tienen propósitos distintos. Úsalas según tus necesidades.
+Caduca en {0}:{1}
+Envía solo {s} por la red {t} a esta dirección. Otros activos o redes se perderán.

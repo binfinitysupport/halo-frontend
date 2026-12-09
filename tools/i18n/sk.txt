@@ -1,0 +1,674 @@
+# Slovak (Slovenčina) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Vytvoriť účet
+Zaregistrujte sa a začnite na B-Infinity
+Telefónne číslo
+Zadajte telefónne číslo
+E-mail
+Zadajte platný e-mail
+Prihlasovacie heslo
+Ľubovoľné znaky
+Heslo k prostriedkom
+Iba číslice
+Kód pozvánky
+Zadajte kód pozvánky
+Vyplnené automaticky z odkazu pozvánky
+Overovací kód
+Zadajte kód
+Súhlasím so
+Zmluvou o službách
+a
+Zásadami ochrany súkromia
+Podmienky používania
+Zaregistrovať sa
+Už máte účet?
+Prihlásiť sa
+Prihlásenie
+Heslo
+Zadajte heslo
+Zapamätať účet
+Zabudli ste heslo?
+Nemáte účet?
+Prihlásením súhlasím s podmienkami B-Infinity
+Hľadať krajinu alebo predvoľbu
+Vyberte krajinu / oblasť
+Vyberte štátnu príslušnosť
+Gmail
+
+# ---- Header, navigation ----
+Domov
+Predplatné
+Stratégia
+Partneri
+Aktíva
+Profil
+Podpora
+Jazyk
+Zákaznícka podpora
+Načítava sa…
+Späť na profil
+
+# ---- Home ----
+Aktívny zostatok stratégie · USDT
+dnes
+{0}% dnes
+Vitajte na platforme B-Infinity
+Vitajte v B-Infinity — dokončite KYC a odomknite výbery
+Akcia airdrop: vrátenie {0} USDT je aktívne
+Používateľ {0} {1}****{2} vložil {3} USDT
+VKLAD
+Vklad USDT {0}/{1}
+Rýchle pripísanie TRC{0} a BEP{1}
+Sieť TRC{0}, rýchle pripísanie
+OBCHOD S BODMI
+Vymeňte body za odmeny
+ODPORÚČANIE
+Pozvite priateľov a zarábajte cez {0} generácií
+BUĎTE V OBRAZE
+Oficiálne novinky a oznámenia
+BEZPEČNOSŤ
+Oficiálni pracovníci nikdy nežiadajú vaše heslo, overovací kód ani súkromný kľúč peňaženky.
+Vklad
+Pridajte USDT, USDC alebo ETH cez sieť BEP{0}.
+Prostriedky sa pripisujú {0}/{1}.
+Výber
+Do vašej kryptopeňaženky
+Denník príkazov
+Vaše príkazy stratégie
+Odporučte priateľov
+Skopírujte svoj odporúčací odkaz
+Kopírovať odporúčací odkaz
+Pozvať priateľov · Kopírovať odkaz
+Dôveryhodní partneri
+Od prvého dňa
+AKCIA AIRDROP
+Akcia airdrop
+Vrátenie pre všetkých používateľov
+Ako poďakovanie komunite vracia B-Infinity {0} USDT. Na účasť dokončite KYC a urobte jeden vklad do {1}. októbra. Odmeny sa pripisujú do vašej flexibilnej peňaženky.
+Pridať sa
+NOVÉ · {0}
+Pozvať
+DENNÁ STRATÉGIA
+Spustiť stratégiu
+Preskočiť
+Zistiť viac
+Pozvite priateľov a zarábajte spolu
+Zdieľajte svoj odkaz. Províziu získate vždy, keď pozvaný priateľ vloží prostriedky, a dennú tímovú províziu až {0}% cez {1} generácií.
+ID odporúčania
+Váš odporúčací odkaz
+Kopírovať odkaz
+Odporúčací odkaz skopírovaný do schránky
+Kód pozvánky skopírovaný
+Pridajte sa k B-Infinity
+ZA HRANICE.
+ZA HRANICE MOŽNÉHO.
+Úvodná animácia
+Video projektu bude pridané z administrácie
+
+# ---- Subscription ----
+Úroveň členstva
+ČLENSTVO V STRATÉGII
+SKÚŠOBNÁ VERZIA ZADARMO
+Vstup zadarmo
+Skúšobná verzia zadarmo
+Zadarmo
+Zamknuté
+Aktívne
+Dokončené
+Pripravené na kúpu
+Splňte podmienky na kúpu
+Miera výnosu
+Príkazy
+{0}/deň
+{0}×
+Podmienky povýšenia
+Podmienky povýšenia: žiadne
+Bez podmienok povýšenia
+Splnené {0} z {1}
+Podmienka
+Zostatok účtu
+Zostatok účtu ({0} ~ {1})
+Celkové vklady
+Pozvanie partnerov
+Prebieha
+✓ Splnené
+Aktuálny postup
+Výhody úrovne
+Výhody skúšobnej úrovne
+Limit transakcie (USDT)
+Denný príkaz
+Počet denných príkazov
+Vstupná suma (USDT)
+GAS za výber
+Limit na výber (USDT)
+Počet výberov mesačne
+Skúšobná stratégia pre používateľov. Bez podmienok povýšenia.
+Kúpiť {0}
+Najprv kúpte {0}
+Najprv si, prosím, kúpte {0}
+Aktívne · Prejsť na stratégiu
+Skúšobná verzia dokončená
+Dokončiť skúšobnú verziu
+Ste {0}
+Máte {0} aktívnych stratégií
+Povýšenie z {0} na {1}
+Vyšší výnos a rýchlejšie servery
+Potvrdiť kúpu
+Všetky podmienky sú splnené. Pridajte {0} k svojim predplatným: {1} denný príkaz s výnosom {2}% ~ {3}%. Beží súbežne s ostatnými aktívnymi plánmi v stratégii.
+Najprv splňte všetky podmienky povýšenia
+{0} aktivované
+Členstvo
+Bežný používateľ
+
+# ---- Strategy ----
+Denné príkazy stratégie
+Dnešný zisk stratégie
+Dnešný príkaz
+Pripravené {0} z {1}
+{0} príkaz pripravený
+{0} príkazov pripravených
+Všetky príkazy dokončené
+Aktívna stratégia
+Vaše predplatné
+{0} plán · potiahnite
+{0} plánov · potiahnite
+Zatiaľ žiadne odomknuté predplatné
+Odomknite predplatné {0} - {1} a začnite denné príkazy stratégie.
+Zobraziť predplatné
+Pridajte {0} pre výnos {1}% ~ {2}%, vyššiu sumu príkazu a rýchlejšie servery.
+{0} je pripravené na kúpu: pridajte ho pre výnos {1}% ~ {2}%, vyššiu sumu príkazu a rýchlejšie servery.
+Nedávne príkazy
+Zobraziť všetko
+Pripravené na vytvorenie
+Vytvoriť
+Zadať príkaz
+Jednorazový príkaz
+Jednorazový skúšobný príkaz
+Ďalší príkaz dostupný o
+Ďalší príkaz o
+Ďalší príkaz o {s}
+{0}: ďalší príkaz o {s}
+Suma príkazu
+Odhad. zisk
+Vyberte server
+Vyberte server
+Najprv vyberte server
+Štandard · cyklus {0} min
+Skrátené o {0} sekúnd
+Server je vyťažený, vyberte iný
+Odomknite {0} pre servery {1}
+Optimálny
+Stredný
+Vyťažený
+Skúšobný príkaz zadarmo už prebehol
+Pripájanie k
+Vykonávanie stratégie
+Zaúčtovanie zisku
+Príkaz dokončený
+Zisk úspešne zaúčtovaný
+Pripísané do flexibilnej peňaženky
+Cyklus stratégie
+Použitá miera výnosu
+Zobraziť výpisy
+Hotovo
+ID príkazu
+Príkaz stratégie · {0} · Server{1}
+Skúšobný príjem
+Čistý príjem
+Celkový príjem
+Poplatok platformy
+Dátum začiatku
+Dátum konca
+Zatiaľ žiadne príkazy. Vytvorte prvý príkaz v stratégii.
+
+# ---- Partners ----
+VEĽKOSŤ SIETE
+Efektívni partneri
+Efektívni
+Celkom efektívnych partnerov
+{0}% vkladatelia úrovne {1}
+Môj kód pozvánky
+Štatistiky partnerov
+Noví partneri dnes
+Noví vkladatelia dnes
+Celková osobná provízia partnerov
+Celkové vklady partnerov
+Celkom uplatnených bodov
+Členovia podľa generácií
+Generácia {0}
+Generácia
+Efektívni členovia (všetci)
+Štrukturálny objem
+Denná odmena partnerov
+Denné odmeny partnerov do vašej peňaženky
+Zoznam tímu ·
+členov
+v tíme
+Registrovaný
+Vložená suma
+Úroveň {0}
+Spolupráca agentúr
+Aliancia agentúr
+Plat
+Program pevného platu pre lídrov
+USDT/mes.
+{0} aktívnych partnerov
+Zdieľaním odkazu pozvánky účtu B-Infinity a získaním {0} partnerov, ktorí si aktivujú účet, budete povýšení do Programu platu pre lídrov B-Infinity. Budete dostávať pevný mesačný plat {1} USDT.
+Poznámka:
+Partneri, ktorí cez svoj odkaz získajú viac ako {0} aktívnych členov, majú nárok na vyšší mesačný plat lídra s vyššími zárobkami podľa výsledkov náboru.
+Mesačná požiadavka na aktivitu:
+Po prijatí platu za prvý mesiac musia členovia každý mesiac pozvať aspoň {0} nových platných partnerov, aby si udržali nárok na mesačný plat lídra.
+Rozumiem
+
+# ---- Six-tier distribution (Agency) ----
+Mechanizmus provízií šesťúrovňovej distribúcie
+Aby rýchlo propagovala aplikáciu B-Infinity, posilnila povedomie o značke B-Infinity a jej povesť v kryptomenovom odvetví a AI a prilákala viac používateľov, zaviedla B-Infinity šesťúrovňový distribučný model. Model rozširuje používateľskú základňu tým, že odmeňuje agentov za denné zisky z automatizovaného grid tradingu, ktoré vytvárajú ich odporúčacie siete.
+Ako funguje šesťúrovňový distribučný systém?
+Keď pozvete priateľa A a každý ďalší priateľ pozve ďalšieho človeka v reťazci odporúčaní, môžete vybudovať šesťúrovňový tím z priateľov A, B, C, D, E a F.
+Ak všetkých šesť priateľov dokončí denný automatizovaný grid trading a dosiahne oprávnený zisk, môžete z každej úrovne dostávať agentskú províziu podľa týchto sadzieb:
+{0}. Úroveň {1} – provízia {2}%
+Úroveň {0} – priateľ A
+Úroveň {0} – priateľ B
+Úroveň {0} – priateľ C
+Úroveň {0} – priateľ D
+Úroveň {0} – priateľ E
+Úroveň {0} – priateľ F
+Súčet šiestich sadzieb
+na všetkých úrovniach
+Mechanizmus provízií šesťúrovňovej distribúcie funguje takto:
+Úroveň {0}:
+Keď pomocou svojho odporúčacieho odkazu pozvete priateľa A do B-Infinity, dostanete {0}% z denných ziskov priateľa A z automatizovaného grid tradingu ako odporúčaciu províziu.
+Keď priateľ A pomocou svojho odkazu pozve priateľa B do B-Infinity, dostanete {0}% z denných ziskov priateľa B z automatizovaného grid tradingu ako agentskú províziu úrovne {1}.
+Keď priateľ B pomocou svojho odkazu pozve priateľa C do B-Infinity, dostanete {0}% z denných ziskov priateľa C z automatizovaného grid tradingu ako agentskú províziu úrovne {1}.
+Keď priateľ C pomocou svojho odkazu pozve priateľa D do B-Infinity, dostanete {0}% z denných ziskov priateľa D z automatizovaného grid tradingu ako agentskú províziu úrovne {1}.
+Keď priateľ D pomocou svojho odkazu pozve priateľa E do B-Infinity, dostanete {0}% z denných ziskov priateľa E z automatizovaného grid tradingu ako agentskú províziu úrovne {1}.
+Keď priateľ E pomocou svojho odkazu pozve priateľa F do B-Infinity, dostanete {0}% z denných ziskov priateľa F z automatizovaného grid tradingu ako agentskú províziu úrovne {1}.
+Súčet šiestich províznych sadzieb je {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+To znamená, že môžete získavať provízie z oprávnených denných ziskov z automatizovaného grid tradingu členov na všetkých šiestich úrovniach odporúčaní, podľa sadzby platnej pre danú úroveň.
+Dôležité upresnenie:
+Celková provízna sadzba {0}% je súčtom šiestich sadzieb jednotlivých úrovní. Neznamená to, že dostanete {1}% zo zisku každého člena. Na oprávnený zisk každého člena sa vzťahuje sadzba jeho úrovne odporúčania.
+O agentoch platformy:
+Priateľ
+
+# ---- Points mall ----
+Obchod s bodmi
+Uplatnenie v obchode s bodmi
+CELKOM ZÍSKANÝCH BODOV
+{0} / {1} PM
+{0} PM do hviezdy {1} · {2} USDT/týždeň
+Dosiahnutá najvyššia úroveň
+Zatiaľ bez hviezdy
+Hviezda {0}
+Zberateľ bodov hviezda {0}
+Hviezda
+Tento týždeň
+Partneri v tíme
+Od úrovne {0}
+Získajte odmeny z obchodu s bodmi
+Získajte body budovaním tímu
+Budujte a rozširujte svoju odporúčaciu sieť až do {0} generácií a získavajte odmeny z obchodu s bodmi (PM). Za každého oprávneného člena pridaného do siete získate body vypočítané podľa jeho generačnej úrovne.
+Budujte a rozširujte svoju odporúčaciu sieť až do {0} generačných úrovní a získavajte odmeny z obchodu s bodmi (PM). Za každého oprávneného člena pridaného do siete získate body vypočítané podľa jeho generačnej úrovne.
+Ako používatelia získavajú body:
+[Až do generácie úrovne {0}]
+{0} bodov za osobu.
+{0}  bodov za osobu.
+Ako sa stať hviezdnym zberateľom bodov v obchode s bodmi:
+Požadované body:
+Týždenný plat:
+Čím väčší je váš tím, tým viac bodov získate a tým bližšie ste k vyšším hviezdnym úrovniam a týždennému platu.
+{0} b.
+
+# ---- Assets ----
+Celkové aktíva · USDT
+Aktíva aktívnej stratégie
+Flexibilná peňaženka (výber)
+Kumulované zárobky
+Kumulovaný príjem
+Kumulované
+Dnešné zárobky
+Dobitie
+Výber
+Prevod
+Kalendár príjmov
+Zárobky {0}
+Tento mesiac
+Zloženie príjmov
+Týždeň
+Mesiac
+Všetko
+Stratégia + partneri + admin
+Stratégia, partneri, admin
+Stratégia, partneri, odmeny
+Celkový zisk
+Príjem zo stratégie
+Tímová provízia
+Odmeny od admina
+Dnešné zárobky zahŕňajú {0} USDT z príkazov stratégie, {1} USDT z dennej tímovej provízie a bonus od admina {2} USDT.
+História výpisov
+Príjem zo stratégie
+Denné zárobky zo stratégie
+Zárobky zo skúšobného príjmu
+Provízia partnerov gen. {0}
+Odmeny partnerov gen. {0} pripisované denne
+Odmena od admina
+Bonus
+Flexibilná → vkladová peňaženka
+Prevod na UUID {0}
+Prijaté od UUID {0}
+Výber · {s}
+Vklad · {s}
+Pripísané
+Spracúva sa
+Čaká
+Zamietnuté
+Inému používateľovi
+Medzi peňaženkami
+UUID príjemcu
+{0}-miestne UUID
+Suma (USDT)
+K dispozícii
+Max.
+Minimálny prevod inému používateľovi je {0} USDT.
+Minimálny prevod medzi peňaženkami je {0} USDT.
+Minimálny prevod: {0} USDT inému používateľovi, {1} USDT medzi peňaženkami
+Potvrdiť prevod
+Z
+Na
+Flexibilná peňaženka
+Vkladová peňaženka
+Vyberte peňaženku
+Prevod bol úspešný
+Minimálna suma prevodu je {0} USDT
+Nemôžete prevádzať na vlastný účet
+Zadajte platné 7-miestne UUID
+Nedostatočný zostatok
+Zadajte heslo k prostriedkom
+K dispozícii {0} USDT
+{0} USDT stratégia + {1} USDT výber
+Rozdelenie prostriedkov
+Sprievodca flexibilnou peňaženkou:
+Prostriedky vo flexibilnej peňaženke pochádzajú z obchodných, úlohových, denných, odporúčacích, tímových a ďalších odmien v súlade s pravidlami platformy.
+Zostatok flexibilnej peňaženky možno kedykoľvek vybrať (podľa pravidiel výberu B-Infinity).
+Prostriedky z flexibilnej peňaženky možno previesť do peňaženky aktív stratégie pre určené funkcie a nákupy na platforme.
+Prostriedky z flexibilnej peňaženky môžete kedykoľvek vybrať do prepojenej kryptopeňaženky.
+Peňaženka aktív aktívnej stratégie:
+Prostriedky vložené používateľom sa prideľujú do peňaženky aktív aktívnej stratégie a možno ich použiť na kúpu predplatného, členstva a obchodovanie stratégie.
+B-Infinity si vyhradzuje právo podľa potreby aktualizovať pravidlá peňaženky. Rozhodujúce sú najnovšie oznámenia platformy.
+
+# ---- Deposit ----
+Vložiť USDT
+Zadajte sumu vkladu
+Min. {0} USDT
+Suma
+Pokračovať
+Pokyny na dobitie (digitálne aktíva)
+Vkladová adresa podporuje iba aktuálne zvolenú sieť a menu.
+Skopírujte alebo naskenujte uvedenú adresu a vklad urobte v správnej sieti a mene.
+Po dobití na uvedenú adresu musia transakciu potvrdiť uzly siete, kým budú prostriedky pripísané na váš účet.
+Minimálna suma dobitia je {0} USDT. Vklady vyžadujú potvrdenie v blockchainovej sieti a zvyčajne sú pripísané do {1}-{2} minút.
+Vklad USDT TRC{0}
+Vkladová adresa
+Vkladová adresa skopírovaná
+Suma na odoslanie
+adresa
+Sieť
+Posielajte iba cez sieť
+na túto adresu. Iné aktíva alebo siete sa stratia.
+Vyprší o
+Platnosť adresy vypršala
+Vygenerovať novú adresu
+Zaplatil(a) som
+Platba zistená
+Čaká sa na potvrdenie siete
+Potvrdenie siete
+Sieť potvrdila
+Potvrdenia blockchainu dokončené
+Potvrdzovanie
+Potvrdzujeme váš vklad
+Prijali sme signál o platbe. Uzly siete potvrdzujú transakciu, zvyčajne do {0}–{1} minút.
+Prostriedky pripísané
+Pripísať na účet
+Pripísané na účet
+Vklad úspešný
+Pridané k aktívam aktívnej stratégie. Teraz môžete spustiť dnešnú úlohu.
+Celkom zaplatené
+Hash transakcie
+Prevod v blockchaine
+Zadajte sumu vkladu
+Minimálny vklad je {0} USDT
+Možnosti vkladu sa ešte načítavajú
+Nie je dostupná žiadna sieť pre vklad
+Platbu nemožno overiť.
+Pred vypršaním adresy neprišla žiadna platba
+Skopírované
+
+# ---- Withdraw ----
+Vybrať USDT
+Výber do peňaženky
+Adresa peňaženky · USDT cez BEP{0} a TRC{1}
+Vložiť adresu
+Prijímacia adresa
+Suma výberu
+Suma výberu na transakciu je od {0} USDT do {1} USDT.
+Suma výberu na transakciu je od — USDT do {0} USDT.
+Pokyny na výber (digitálne aktíva)
+Pred odoslaním žiadosti o výber starostlivo skontrolujte sumu, poplatky, prijímaciu adresu a blockchainovú sieť. Transakcia potvrdená v blockchaine je zvyčajne nevratná.
+Platforma účtuje poplatok GAS za výber {0}%.
+Výbery sa zvyčajne spracujú do {0} - {1} hodín.
+Zákaznícka podpora: ak pri výbere narazíte na problém, kontaktujte centrum zákazníckej podpory. Ponúkame online podporu {0}/{1}.
+Zadajte platnú adresu TRC20
+Zadajte sumu
+Žiadosť odoslaná
+Žiadosť odoslaná · Prebieha kontrola
+Výber sa kontroluje
+Vašu žiadosť má náš kontrolný tím. Výbery sa zvyčajne spracujú do {0}–{1} hodín.
+Zvyčajne do {0}–{1} hodín
+ID žiadosti
+Odoslané do vašej peňaženky
+Dostanete
+Dostanete
+Stav
+Kontroluje sa
+
+# ---- Profile ----
+UUID:
+UUID skopírované
+Telefónne číslo skopírované
+KYC overené
+KYC neoverené
+KYC sa kontroluje
+✓ KYC overené
+Neoverené
+Overené
+Overenie totožnosti
+Overte svoju totožnosť v priebehu niekoľkých minút
+Overenie KYC
+Zmeniť prihlasovacie heslo
+Súčasné heslo
+Zadajte súčasné heslo
+Nové heslo
+Potvrdiť nové heslo
+Znova zadajte nové heslo
+Aktualizovať heslo
+Prihlasovacie heslo aktualizované
+Nové heslá sa nezhodujú
+Zadajte nové heslo
+Centrum pomoci
+O nás
+O aplikácii
+O B-Infinity
+Odhlásiť sa
+Boli ste odhlásení
+Kanál Telegram
+Podpora cez Telegram
+Podpora cez WhatsApp
+Novinky na Telegrame
+Napíšte podpore
+Chat 1:1 s pracovníkom
+Podpora B-Infinity
+Online · chat 1:1
+Tím podpory online {0}/{1}
+NAPÍŠTE NÁM
+Dobrý deň, tu podpora B-Infinity. S čím vám dnes môžeme pomôcť?
+Ďakujeme, pracovník vašu správu dostal a čoskoro odpovie.
+Napíšte správu
+Dobrý deň
+Otvoriť WhatsApp
+Otvára sa WhatsApp…
+Otvára sa kanál B-Infinity na Telegrame
+Odkaz {s} zatiaľ nie je k dispozícii
+Oficiálne oznámenie zákazníckej podpory:
+Jazyk: {s}
+Už čoskoro
+Centrum misií
+Ďalšie aktivity, bonusy a výhody (centrum úloh)
+Ja
+Vy
+Zmeniť
+Zavrieť
+
+# ---- KYC ----
+Krok {0} z {1} · Osobné údaje
+Krok {0} z {1} · Údaje dokladu
+Štátna príslušnosť
+Meno
+Celé meno (musí sa zhodovať s dokladom totožnosti)
+Ako je uvedené v doklade
+Typ dokladu
+Občiansky preukaz
+Cestovný pas
+Vodičský preukaz
+Číslo dokladu
+Zadajte číslo dokladu
+Zodpovedajúce číslo dokladu na dokončenie overenia.
+Predná strana dokladu
+Zadná strana dokladu
+Ťuknutím nahrajte
+Ďalší krok
+Odoslať
+Odoslať na kontrolu
+Odoslané na kontrolu
+Po odoslaní náš tím ručne skontroluje vaše doklady. Kontrola prebehne do {0} hodín.
+Kontrola do {0} hodín
+Náš tím skontroluje vaše doklady do {0} hodín. Po schválení sa na profile zobrazí štítok overenia.
+Vaša totožnosť bola overená. Štítok overenia sa teraz zobrazuje na vašom profile.
+Spustiť KYC
+Zadajte celé meno
+Zadajte číslo dokladu
+Na pokračovanie nahrajte obe fotografie
+Overenie totožnosti:
+Stačí poskytnúť:
+
+# ---- Help center ----
+Ako B-Infinity funguje
+Ako sa stať efektívnym používateľom B-Infinity
+Keď si dobijete účet B-Infinity sumou ${0}, okamžite sa stanete platným členom.
+Platní používatelia môžu trvalo používať obchodovanie stratégie a majú nárok na výbery.
+Získate právo založiť komunitný tím.
+Predplatné platného člena:
+Platný predplatiteľ je používateľ, ktorý úspešne dokončil predplatné a je stále v aktívnom období predplatného. Do údajov tímu a súvisiacich štatistík zárobkov sa započítavajú iba používatelia s platným predplatným.
+Aké sú zdroje príjmov B-Infinity?
+Príjmy B-Infinity idú ruka v ruke s príjmami používateľov a všetky naše príjmy pochádzajú z trhu. Pomocou inteligentného systému stratégie pomáhame používateľom dosahovať zisk na kryptomenovom trhu a B-Infinity zároveň získava zodpovedajúci výnos.
+Uplatnenie v obchode s bodmi:
+Bezpečnostný tip:
+
+# ---- About us ----
+O NÁS
+B-Infinity v skratke
+B-Infinity je platforma na finančné obchodovanie, ktorá poskytuje prístup ku globálnym finančným trhom prostredníctvom moderných technológií a používateľsky prívetivého obchodného prostredia. Naša platforma zjednodušuje obchodovanie tým, že na jednom mieste spája trhové informácie, obchodné nástroje a rôzne finančné inštrumenty.
+Zameriavame sa na prieskum trhu, technologické obchodné riešenia a neustály vývoj platformy, aby sme používateľom pomohli porozumieť pohybom trhu a rozhodovať sa informovanejšie. Veríme, že transparentnosť, spoľahlivosť a zodpovedné riadenie rizík sú základom dlhodobých vzťahov s používateľmi.
+Naša misia
+Naším poslaním je vyvíjať spoľahlivú, technologicky vyspelú platformu na finančné obchodovanie pre používateľov na globálnych trhoch.
+Chceme ponúknuť platformu, kde používatelia majú prístup k dostupným finančným inštrumentom, sledujú pohyby trhu a pohodlnejšie využívajú moderné obchodné nástroje. So zameraním na spoľahlivosť, transparentné informácie a zodpovedné obchodovanie vytvárame prostredie, kde sa každý rozhoduje podľa svojich cieľov a tolerancie k riziku.
+Veríme, že prístup k modernej obchodnej technológii musia sprevádzať jasné informácie, zodpovedná prax a záväzok chrániť záujmy používateľov v rámci našich služieb.
+Obchodné produkty
+Naša ponuka sa zameriava na hlavné finančné trhy vrátane devízového trhu, kryptomien a vybraných globálnych indexov, v závislosti od dostupnosti produktov a regionálnych požiadaviek.
+Obchodovanie s kryptomenami
+Naša ponuka kryptomien zahŕňa hlavné digitálne aktíva a obchodné páry, napríklad:
+Dostupné obchodné páry a trhové podmienky sa môžu líšiť podľa dostupnosti platformy.
+Devízy a globálne indexy
+Kde je to možné, majú používatelia prístup k vybraným menovým párom a hlavným globálnym indexom, môžu sledovať rôzne trhy a diverzifikovať svoje stratégie.
+B-Infinity chce poskytovať prístup k širokému spektru finančných trhov prostredníctvom jedinej platformy. Namiesto správy samostatných účtov pri rôznych službách ponúka naša platforma pohodlný spôsob, ako preskúmať viac inštrumentov na jednom mieste.
+Technologické a obchodné výhody
+B-Infinity využíva moderné obchodné technológie a nástroje na sledovanie trhu na analýzu cenových pohybov, hľadanie príležitostí a podporu efektívneho vykonávania obchodov.
+Náš technologický prístup zahŕňa:
+Automatizované obchodné riešenia:
+Vopred definované obchodné pravidlá a systematické procesy vykonávania, ktoré znižujú potrebu neustálych ručných zásahov.
+Sledovanie trhu v reálnom čase:
+Sledovanie pohybov trhu a zmien cien na hľadanie obchodných príležitostí.
+Riadenie rizík:
+Vhodné obchodné kontroly a monitorovacie procesy na riadenie expozície v obdobiach volatility.
+Riadenie likvidity:
+Sledovanie dostupnej trhovej likvidity na podporu efektívneho vykonávania.
+Efektivita vykonávania:
+Spoľahlivé spracovanie príkazov v meniacich sa trhových podmienkach, v závislosti od dostupnej likvidity a infraštruktúry.
+Finančné trhy sú zo svojej podstaty nepredvídateľné. Automatizované obchodné nástroje nemôžu zaručiť zisk ani vylúčiť možnosť straty. Zodpovedný prístup musí vyvažovať hľadanie príležitostí s jasným pochopením rizika.
+Náš cieľ
+Naším cieľom je vďaka technológiám a dobre štruktúrovanému obchodnému prostrediu urobiť finančné obchodovanie dostupnejším, zrozumiteľnejším a efektívnejším.
+Vieme, že trhové podmienky sa môžu rýchlo meniť. Preto náš prístup kladie dôraz na disciplínu, efektívne vykonávanie a povedomie o riziku, nie na sľuby zaručených výnosov.
+B-Infinity sa zaväzuje k neustálym inováciám, službám zameraným na používateľa a zodpovednému rozvoju platformy. Chceme budovať dlhodobú dôveru jasnou komunikáciou, zlepšovaním obchodného zážitku a tým, že transparentnosť a povedomie o riziku staviame do stredu nášho prístupu.
+Prostredníctvom týchto zásad chceme prispieť k dostupnejšiemu a informovanejšiemu digitálnemu finančnému ekosystému.
+
+# ---- Maintenance ----
+Plánovaná údržba
+Vylepšujeme B-Infinity
+Príkazy a vklady sú pozastavené, kým vylepšujeme servery. Vaše aktíva sú v bezpečí a nič sa nestratí.
+Odhadovaný zostávajúci čas
+Náhľad stránky údržby
+Ukončiť náhľad údržby
+Sekundy
+
+# ---- Market (coin detail) ----
+Posledná cena
+Trhová kapitalizácia
+Objem {0}h
+Maximum {0}h
+Minimum {0}h
+Kúpiť
+Predať
+Potiahnite na kúpu
+Potiahnite na predaj
+Potiahnite na kúpu BTC
+Príkaz vyplnený
+Kúpili ste
+Predali ste
+Zobraziť
+Cena
+Zisk
+Obľúbené
+Rastúce
+Klesajúce
+posledná hodina
+posledný týždeň
+posledný mesiac
+posledný rok
+
+# ---- Messages ----
+Účet úspešne vytvorený
+Prihláste sa, prosím, znova
+Prihláste sa, prosím, znova.
+Prihlásenie zlyhalo. Skúste to znova.
+Server je nedostupný. Skontrolujte pripojenie a skúste to znova.
+Niečo sa pokazilo. Skúste to znova.
+Tento účet nie je aktívny. Kontaktujte podporu.
+Príkaz sa nepodarilo zadať. Skúste to znova.
+Nesprávny overovací kód
+Zadajte platné telefónne číslo
+Zadajte prihlasovacie heslo
+Zadajte heslo k prostriedkom (iba číslice)
+Kvôli vašej bezpečnosti prihlasovacie heslá obnovuje náš tím podpory. Napíšte zákazníckej podpore a overíme váš účet.
+Zabudnuté heslo
+Kontaktovať zákaznícku podporu
+OK
+
+# ---- Short labels ----
+Moji partneri
+Ponuka produktov
+{0} generácií
+Minimum {0}
+· Suma príkazu
+TRC{0} a BEP{1}, rýchle pripísanie
+Flexibilná peňaženka a peňaženka aktív stratégie majú rôzne účely. Používajte ich podľa svojich potrieb.
+Vyprší o {0}:{1}
+Na túto adresu posielajte iba {s} v sieti {t}. Iné aktíva alebo siete sa stratia.

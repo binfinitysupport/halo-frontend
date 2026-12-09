@@ -1,0 +1,679 @@
+# English source text of the user journey, one text per line (the key of every translation).
+# Each <code>.txt in this folder has the translation of every line, in the same order (lines starting with # and
+# empty lines are skipped). {0}, {1}, … are numbers, plan names (BI Core…BI Ace), B0–B4 and server codes (GS-0);
+# {s} is any text. A translation must keep the same placeholders; it may move them.
+# Countries, language names, weekdays and month dates are added for every language by tools/i18n/build.js.
+# After changing a file: node tools/i18n/build.js  (writes src/assets/i18n/<code>.json)
+
+# ---- Sign in / register ----
+Create account
+Register to start on B-Infinity
+Phone number
+Enter phone number
+Email
+Enter a valid email
+Login password
+Any characters
+Fund password
+Numbers only
+Invitation code
+Enter invitation code
+Auto-filled from invite link
+Verification code
+Enter code
+I agree to the
+Service Agreement
+and
+Privacy Policy
+Term of Use
+Register now
+Already have an account?
+Login now
+Login
+Password
+Enter password
+Remember account
+Forgot password?
+Don't have an account?
+By logging in, I agree to the B-Infinity
+Search country or code
+Select country / region
+Select nationality
+Gmail
+
+# ---- Header, navigation ----
+Home
+Subscription
+Strategy
+Partners
+Assets
+Profile
+Support
+Language
+Customer care
+Loading…
+Back to profile
+
+# ---- Home ----
+Active strategy balance · USDT
+today
+{0}% today
+Welcome to the B-Infinity platform
+Welcome to B-Infinity — complete KYC to unlock withdrawals
+Airdrop event: {0} USDT giveback is live
+User {0} {1}****{2} deposited {3} USDT
+DEPOSIT
+Deposit USDT {0}/{1}
+TRC{0} & BEP{1} fast credit
+TRC{0} network, fast credit
+POINTS MALL
+Redeem points for rewards
+REFERRAL
+Invite friends, earn across {0} generations
+STAY UPDATED
+Official news and announcements
+SECURITY
+Official staff will never ask for your password, verification code or wallet private key.
+Deposit
+Add USDT, USDC or ETH via the BEP{0} network.
+Funds are credited {0}/{1}.
+Withdraw
+To your digital Crypto wallet
+Order logs
+Your strategy order records
+Refer friends
+Copy your referral link
+Copy referral link
+Invite friends · Copy link
+Trusted partners
+Since day one
+AIRDROP EVENT
+Airdrop event
+Giveback to all users
+To thank our community, B-Infinity is giving back {0} USDT. Complete KYC and make one deposit before Oct {1} to qualify. Rewards are credited to your Flexible wallet.
+Join now
+NEW · {0}
+Invite now
+DAILY STRATEGY
+Start strategy
+Skip
+Learn more
+Invite friends, earn together
+Share your link. You earn commission each time a friend you invited makes a deposit and earn daily team commission upto {0}% accross {1} Generations.
+Referral ID
+Your referral link
+Copy link
+Referral link has been successfully copied to clipboard
+Invitation code copied
+Join B-Infinity
+BEYOND LIMITS.
+BEYOND POSSIBILITIES.
+Opening animation
+Project video will be added from the admin panel
+
+# ---- Subscription ----
+Membership level
+STRATEGY MEMBERSHIP
+FREE TRIAL
+Free entry
+Free trial
+Free
+Locked
+Active
+Completed
+Ready to buy
+Complete conditions to buy
+Yield rate
+Orders
+{0}/day
+{0} time
+Upgrade conditions
+Upgrade conditions: None
+No upgrade conditions
+{0} of {1} met
+Condition
+Account balance
+Account balance ({0} ~ {1})
+Total deposits
+Partners invitation
+In progress
+✓ Met
+Current progress
+Level benefits
+Free-trial level benefits
+Transaction limit (USDT)
+Daily order
+Daily order times
+In amount (USDT)
+Withdrawal GAS
+Single withdrawal limit (USDT)
+Monthly withdrawal times
+User trial experience strategy. No upgrade conditions applied.
+Buy {0}
+Buy {0} first
+Please buy {0} first
+Active · Go to Strategy
+Free trial completed
+Complete free trial
+You are {0}
+You have {0} active Strategy
+Upgrade from {0} to {1}
+Higher yield and faster servers
+Confirm purchase
+All conditions are met. Add {0} to your subscriptions: {1} daily order at {2}% ~ {3}% yield. It runs alongside your other active plans in Strategy.
+Complete all upgrade conditions first
+{0} activated
+Membership
+Ordinary User
+
+# ---- Strategy ----
+Daily strategy orders
+Strategy profit today
+Today's order
+{0} of {1} ready
+{0} order ready
+{0} orders ready
+All orders done
+Active strategy
+Your subscriptions
+{0} plan · swipe
+{0} plans · swipe
+No subscription unlocked yet
+Unlock {0} - {1} Subscription to start daily strategy orders.
+View subscriptions
+Add {0} for {1}% ~ {2}% yield, higher order amount and faster servers.
+{0} is ready to buy: add it for {1}% ~ {2}% yield, higher order amount and faster servers.
+Recent orders
+View all
+Ready to create
+Create
+Order now
+One-time order
+One-time trial order
+Next order available in
+Next order in
+Next order in {s}
+{0} next order in {s}
+Order amount
+Est. profit
+Select server
+Select a server
+Select a server first
+Standard · {0} minute cycle
+Reduced by {0} seconds
+This server is busy, choose another
+Unlock {0} to use {1} servers
+Optimal
+Moderate
+Busy
+Free trial order already completed
+Connecting to
+Executing strategy
+Booking profit
+Order completed
+Profit booked successfully
+Credited to your Flexible wallet
+Strategy cycle
+Yield rate applied
+View bills
+Done
+Order ID
+Strategy order · {0} · Server{1}
+Trial Income
+Net Income
+Total income
+Platform fee
+Start date
+End date
+No orders yet. Create your first order from Strategy.
+
+# ---- Partners ----
+PARTNERS SIZE
+Effective Partners
+Effective
+Total effective Partners
+{0}% Level {1} depositors
+My invitation code
+Partner statistics
+Today's new Partners
+Today's new depositors
+Total partner personal commission
+Total partner deposits
+Total Points Redemption
+Members by generation
+Generation {0}
+Generation
+Effective members (all)
+Structural volume
+Daily partner reward
+Daily partner rewards to your wallet
+Team list ·
+members
+in team
+Registered
+Deposited amount
+Level {0}
+Agency Cooperation
+Agency Alliance
+Salary
+Fixed Position Leadership Salary Programme
+USDT/mo
+{0} active partners
+By sharing your B-Infinity account invitation link and recruiting {0} partners who activate an account, you will be promoted to the Leadership Salary Programme by B-Infinity. You will receive a fixed monthly salary of {1} USDT.
+Note:
+Partners who successfully recruit more than {0} active members through their invitation link will become eligible for an enhanced monthly leadership salary, with higher earnings based on their recruitment performance.
+Monthly Activity Requirement:
+After receiving the first month's salary, members must invite at least {0} new valid partners every month to maintain their eligibility for the monthly leadership salary.
+Got it
+
+# ---- Six-tier distribution (Agency) ----
+Six-Tier Distribution Commission Mechanism
+To rapidly promote the B-Infinity App, strengthen B-Infinity's brand awareness and reputation in the cryptocurrency and AI industries, and attract more users, B-Infinity has adopted a six-tier distribution model. This model is designed to expand the platform's user base by rewarding agents for the daily automated grid trading profits generated by their referral networks.
+How the Six-Tier Distribution System Works?
+When you invite Friend A, and each subsequent friend invites another person in the referral chain, you can build a six-tier team consisting of Friends A, B, C, D, E, and F.
+If all six friends complete their daily automated grid trading activities and generate eligible profits, you can receive agent commissions from each level according to the following rates:
+{0}. Level {1} – {2}% Commission
+Level {0} – Friend A
+Level {0} – Friend B
+Level {0} – Friend C
+Level {0} – Friend D
+Level {0} – Friend E
+Level {0} – Friend F
+Total of the six rates
+across all levels
+The six-tier distribution commission mechanism works as follows:
+Level {0}:
+When you use your referral link to invite your friend A to join B-Infinity, you will receive {0}% of Friend A's daily automated grid trading profits as a referral commission.
+When Friend A uses their referral link to invite Friend B to join B-Infinity, you will receive {0}% of Friend B's daily automated grid trading profits as a Level {1} agent commission.
+When Friend B uses their referral link to invite Friend C to join B-Infinity, you will receive {0}% of Friend C's daily automated grid trading profits as a Level {1} agent commission.
+When Friend C uses their referral link to invite Friend D to join B-Infinity, you will receive {0}% of Friend D's daily automated grid trading profits as a Level {1} agent commission.
+When Friend D uses their referral link to invite Friend E to join B-Infinity, you will receive {0}% of Friend E's daily automated grid trading profits as a Level {1} agent commission.
+When Friend E uses their referral link to invite Friend F to join B-Infinity, you will receive {0}% of Friend F's daily automated grid trading profits as a Level {1} agent commission.
+The total of the six commission rates is {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+This means you may earn commissions from the eligible daily automated grid trading profits generated by members across all six referral levels, according to the applicable commission rate for each level.
+Important clarification:
+The total commission rate of {0}% represents the sum of the six different level-based rates. It does not mean that you receive {1}% of every member's profits. Each member's eligible profits are subject to the commission rate assigned to their respective referral level.
+Regarding platform agents:
+Friend
+
+# ---- Points mall ----
+Points mall
+Points Mall Redemption
+TOTAL POINTS EARNED
+{0} / {1} PM
+{0} PM to Star {1} · {2} USDT/week
+Top level reached
+Not a Star yet
+Star {0}
+Star {0} Points collector
+Star
+This week
+Team Partners
+From Level {0}
+Earn Points Mall Rewards
+Earn Points by Building Your Team
+Build and grow your referral network across up to {0} generations to earn Points Mall (PM) rewards. You will receive points for every eligible member added to your network, with rewards calculated according to their respective generation levels.
+Build and grow your referral network across up to {0} Level generations to earn Points Mall (PM) rewards. You will receive points for every eligible member added to your network, with rewards calculated according to their respective generation levels.
+How users can earn points:
+[Up to the {0} Level generation ]
+{0} Points per person.
+{0}  Points per person.
+How to become a Star points collecter in the Points Mall Redemption :
+Points requirement:
+Weekly salary:
+The more your team grows, the more points you can earn and the closer you get to unlocking higher Star Collector levels and weekly salary rewards.
+{0} pts
+
+# ---- Assets ----
+Total assets · USDT
+Active strategy assets
+Flexible wallet (Withdrawal)
+Cumulative earnings
+Cumulative income
+Cumulative
+Today's earnings
+Recharge
+Withdrawal
+Transfer
+Income calendar
+{0} earnings
+This month
+Income composition
+Week
+Month
+All
+Strategy + partners + admin
+Strategy, partners, admin
+Strategy, partners, rewards
+Overall profit
+Strategy income
+Team commission
+Admin rewards
+Today's earnings include {0} USDT from Strategy Orders, {1} USDT from Daily team commission and a {2} USDT admin bonus.
+Billing history
+Strategy Income
+Daily strategy earnings
+Trial Income Earnings
+Gen {0} partner commission
+Gen {0} partner rewards are credited daily
+Admin reward
+Bonus
+Flexible → Deposit wallet
+Transfer to UUID {0}
+Received from UUID {0}
+Withdrawal · {s}
+Deposit · {s}
+Credited
+Processing
+Pending
+Rejected
+To another user
+Between wallets
+Recipient UUID
+{0}-digit UUID
+Amount (USDT)
+Available
+Max
+Minimum transfer to another user is {0} USDT.
+Minimum transfer between wallets is {0} USDT.
+Minimum transfer: {0} USDT to another user, {1} USDT between wallets
+Confirm transfer
+From
+To
+Flexible wallet
+Deposit wallet
+Select wallet
+Transfer successful
+Minimum transfer amount is {0} USDT
+You cannot transfer to your own account
+Enter a valid 7-digit UUID
+Insufficient balance
+Enter your fund password
+{0} USDT available
+{0} USDT Strategy + {1} USDT Withdrawal
+Funds distribution
+Flexible Wallet Guide:
+Funds in the Flexible Wallet come from Trade rewards, Task rewards, daily rewards, referral rewards, team rewards, and other rewards that comply with the platform rules.
+The balance in your Flexible Wallet can be withdrawn at any time. (subject to the B-Infinity's withdrawal rules).
+Funds in the Flexible Wallet can be transferred to your Strategy Assets Wallet for designated platform features and purchases.
+You can withdraw funds from your Flexible Wallet to your linked cryptocurrency wallet at any time.
+Active Strategy Assets Wallet:
+The user deposited funds will be allocated in the Active Strategy Assets Wallet and can be used to purchase Subscriptions, Memberships and Strategy Trade.
+B-Infinity reserves the right to update wallet rules when necessary. The latest platform announcements shall prevail.
+
+# ---- Deposit ----
+Deposit USDT
+Enter Deposit amount
+Min. {0} USDT
+Amount
+Continue
+Top-up Instructions (Digital Assets)
+The deposit address only supports the currently selected chain and currency.
+Please copy the address or scan the provided address and initiate the deposit using the correct chain and currency.
+After you recharge to the above address, it needs to be confirmed by the entire network node before the funds are credited to your account.
+The minimum recharge amount is {0} USDT. Deposits require confirmation through the blockchain network and are typically credited within {1}-{2} minutes.
+USDT TRC{0} deposit
+Deposit address
+Deposit address copied
+Amount to send
+address
+Network
+Send only
+network to this address. Other assets or networks will be lost.
+Expires in
+Address expired
+Generate new address
+I have made the payment
+Payment detected
+Awaiting network confirmation
+Network confirmation
+Network confirmed
+Blockchain confirmations complete
+Confirming
+Confirming your deposit
+We received the payment signal. Network nodes are confirming the transaction, usually within {0}–{1} minutes.
+Funds credited
+Credit to account
+Credited to account
+Deposit successful
+Added to your Active strategy assets. You can start today's task now.
+Total paid
+Transaction hash
+On-chain transfer
+Enter a deposit amount
+Minimum deposit is {0} USDT
+Deposit options are still loading
+No deposit networks are available
+Could not check the payment.
+No payment was received before the address expired
+Copied
+
+# ---- Withdraw ----
+Withdraw USDT
+Wallet withdrawal
+Wallet address · USDT via BEP{0} & TRC{1}
+Paste address
+Receiving address
+Withdrawal amount
+The minimum withdrawal amount per transaction is {0} USDT to {1} USDT.
+The minimum withdrawal amount per transaction is — USDT to {0} USDT.
+Withdrawal Instructions (Digital Assets)
+Before submitting a withdrawal request, please carefully verify the withdrawal amount, transaction fees, receiving address, and blockchain network. Once an on-chain transaction is confirmed, it is generally irreversible.
+The platform charges a {0}% withdrawal GAS fee.
+Withdrawals are normally processed within {0} - {1} hours.
+Customer Service: If you encounter any problems during the withdrawal process, please contact the customer service center. We provide {0}/{1} online support.
+Enter a valid TRC20 address
+Enter an amount
+Request submitted
+Request submitted · Under review
+Withdrawal under review
+Your request is with our review team. Withdrawals are normally processed within {0}–{1} hours.
+Usually within {0}–{1} hours
+Request ID
+Sent to your wallet
+You will receive
+You receive
+Status
+Under review
+
+# ---- Profile ----
+UUID:
+UUID copied
+Phone number copied
+KYC verified
+KYC not verified
+KYC under review
+✓ KYC verified
+Not verified
+Verified
+Identity verification
+Verify your identity in minutes
+KYC verification
+Change login password
+Current password
+Enter current password
+New password
+Confirm new password
+Re-enter new password
+Update password
+Login password updated
+New passwords do not match
+Enter a new password
+Help center
+About Us
+About
+About B-Infinity
+Log out
+You have been logged out
+Telegram channel
+Telegram support
+WhatsApp support
+Updates on Telegram
+Message our support desk
+Chat one-to-one with an agent
+B-Infinity Support
+Online · one-to-one chat
+Support team online {0}/{1}
+CHAT WITH US
+Hi, this is B-Infinity Support. How can we help you today?
+Thanks, an agent has received your message and will reply shortly.
+Type a message
+Hello
+Open WhatsApp
+Opening WhatsApp…
+Opening B-Infinity Telegram channel
+{s} link is not available yet
+Official Customer Support Notice:
+Language set to {s}
+Coming soon
+Mission center
+Provide you with additional activities, bonuses, and benefits (task center)
+Me
+You
+Change
+Close
+
+# ---- KYC ----
+Step {0} of {1} · Personal details
+Step {0} of {1} · Certificate information
+Nationality
+Name
+Full name (must match the information on the ID document)
+As shown on your document
+Certificate type
+ID card
+Passport
+Driver's license
+Certificate number
+Enter your ID number
+Corresponding ID number to complete the verification process.
+Front of certificate
+Back of certificate
+Tap to upload
+Next step
+Submit
+Submit for review
+Submitted for review
+After submission, our team reviews your documents manually. Review is completed within {0} hours.
+Reviewed within {0} hours
+Our team will review your documents within {0} hours. You will see the verified label on your profile once approved.
+Your identity has been verified. The verified label now shows on your profile.
+Start KYC
+Enter your full name
+Enter your certificate number
+Upload both photos to continue
+Identity Verification:
+You only need to provide:
+
+# ---- Help center ----
+How B-Infinity works
+How to become an effective user of B-Infinity
+When you recharge your B-Infinity account with ${0}, you will immediately become a valid member.
+Valid users can permanently use strategy trading and qualify for withdrawals.
+Enjoy the qualification to establish a community team.
+Valid Member Subscription:
+A valid subscribed user refers to a user who has successfully completed a subscription and is still within the active subscription period. Only users with a valid subscription status will be included in team data and related earnings statistics.
+What are the sources of revenue for B-Infinity?
+B-Infinity's earnings are the same as user earnings, and each of our earnings comes from the trading market. Through the intelligent strategy system, we help users gain profits in the cryptocurrency market, while B-Infinity also receives corresponding returns.
+Point Mall Redemption:
+Security Tip:
+
+# ---- About us ----
+ABOUT US
+B-Infinity Overview
+B-Infinity is a financial trading platform focused on providing users with access to global financial markets through modern technology and a user-friendly trading environment. Our platform aims to simplify the trading experience by bringing market information, trading tools, and multiple financial instruments together in one convenient place.
+We focus on market research, technology-driven trading solutions, and continuous platform development to help users understand market movements and make more informed trading decisions. We believe that transparency, reliability, and responsible risk management are essential to building long-term relationships with our users.
+Our Mission
+Our mission is to develop a reliable and technology-driven financial trading platform that serves users across global markets.
+We aim to provide a platform where users can access available financial instruments, monitor market movements, and use modern trading tools with greater convenience. By focusing on platform reliability, transparent information, and responsible trading practices, we strive to create an environment in which users can make decisions based on their individual objectives and risk tolerance.
+We believe that access to modern trading technology should be accompanied by clear information, responsible practices, and a commitment to protecting users' interests within the limits of the services we provide.
+Trading Products
+Our product offering focuses on major financial markets, including foreign exchange, cryptocurrencies, and selected global market indices, subject to product availability and applicable regional requirements.
+Cryptocurrency Trading
+Our cryptocurrency offering includes major digital assets and trading pairs, such as:
+The available trading pairs and market conditions may vary depending on platform availability.
+Foreign Exchange and Global Indices
+Where available, users can access selected foreign exchange pairs and major global indices, providing opportunities to follow different markets and diversify their trading strategies.
+B-Infinity aims to provide access to a diverse range of financial markets through a single platform. Instead of requiring users to manage separate accounts across different services, our platform is designed to offer a convenient way to explore multiple trading instruments in one place.
+Technology and Trading Advantages
+B-Infinity uses modern trading technology and market-monitoring tools to analyse price movements, identify potential trading opportunities, and support efficient trade execution.
+Our technology-focused approach includes:
+Automated Trading Solutions:
+Using predefined trading rules and systematic execution processes to reduce the need for constant manual intervention.
+Real-Time Market Monitoring:
+Tracking market movements and price changes to help identify potential trading opportunities.
+Risk Management:
+Applying appropriate trading controls and monitoring processes to help manage exposure during periods of market volatility.
+Liquidity Management:
+Monitoring available market liquidity to support efficient trade execution.
+Execution Efficiency:
+Working to provide reliable order processing under changing market conditions, subject to available liquidity and market infrastructure.
+Financial markets are inherently unpredictable. Automated trading tools cannot guarantee profits or eliminate the possibility of losses. We believe that a responsible trading approach should balance opportunity identification with a clear understanding of risk.
+Our Goal
+Our goal is to make financial trading more accessible, understandable, and efficient through technology and a well-structured trading environment.
+We recognise that market conditions can change rapidly. Our approach therefore emphasises disciplined trading, efficient execution, and risk awareness rather than promises of guaranteed returns.
+B-Infinity is committed to continuous innovation, user-focused services, and responsible platform development. We aim to build lasting trust by communicating clearly, improving the trading experience, and placing transparency and risk awareness at the centre of our approach.
+Through these principles, we aspire to contribute to a more accessible and informed digital financial ecosystem.
+
+# ---- Maintenance ----
+Scheduled maintenance
+We're upgrading B-Infinity
+Orders and deposits are paused while we improve our servers. Your assets are safe and nothing is lost.
+Estimated time left
+Preview maintenance page
+Exit maintenance preview
+Seconds
+
+# ---- Market (coin detail) ----
+Last price
+Market cap
+Volume {0}h
+{0}h high
+{0}h low
+Buy
+Sell
+Slide to buy
+Slide to sell
+Slide to buy BTC
+Order filled
+You bought
+You sold
+View
+Price
+Profit
+Favorites
+Gainers
+Losers
+past hour
+past week
+past month
+past year
+
+# ---- Messages ----
+Account created successfully
+Please log in again
+Please log in again.
+Login failed. Please try again.
+Cannot reach the server. Check your connection and try again.
+Something went wrong. Please try again.
+This account is not active. Please contact support.
+The order could not be placed. Please try again.
+Incorrect verification code
+Enter a valid phone number
+Enter a login password
+Enter a fund password (numbers only)
+For your security, login passwords are reset by our support team. Chat with customer care and we will verify your account.
+Forgot password
+Contact customer care
+OK
+
+# ---- Short labels ----
+My partners
+Product Range
+{0} generations
+Minimum {0}
+· Order amount
+TRC{0} & BEP{1}, fast credit
+The Flexible Wallet and the Strategy Assets Wallet have different purposes. Please use them according to your needs.
+Expires in {0}:{1}
+Send only {s} on the {t} network to this address. Other assets or networks will be lost.

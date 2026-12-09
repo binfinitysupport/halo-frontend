@@ -1,0 +1,674 @@
+# German (Deutsch) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Konto erstellen
+Registrieren Sie sich, um mit B-Infinity zu starten
+Telefonnummer
+Telefonnummer eingeben
+E-Mail
+Gültige E-Mail eingeben
+Login-Passwort
+Beliebige Zeichen
+Fonds-Passwort
+Nur Zahlen
+Einladungscode
+Einladungscode eingeben
+Automatisch aus dem Einladungslink übernommen
+Bestätigungscode
+Code eingeben
+Ich stimme zu:
+Servicevereinbarung
+und
+Datenschutzrichtlinie
+Nutzungsbedingungen
+Jetzt registrieren
+Sie haben bereits ein Konto?
+Jetzt anmelden
+Anmelden
+Passwort
+Passwort eingeben
+Konto merken
+Passwort vergessen?
+Noch kein Konto?
+Mit der Anmeldung stimme ich zu: B-Infinity
+Land oder Vorwahl suchen
+Land / Region auswählen
+Nationalität auswählen
+Gmail
+
+# ---- Header, navigation ----
+Startseite
+Abonnement
+Strategie
+Partner
+Vermögen
+Profil
+Support
+Sprache
+Kundenservice
+Wird geladen…
+Zurück zum Profil
+
+# ---- Home ----
+Aktives Strategieguthaben · USDT
+heute
+{0}% heute
+Willkommen auf der B-Infinity-Plattform
+Willkommen bei B-Infinity — schließen Sie die KYC ab, um Auszahlungen freizuschalten
+Airdrop-Aktion: {0} USDT Rückgabe ist live
+Nutzer {0} {1}****{2} hat {3} USDT eingezahlt
+EINZAHLUNG
+USDT einzahlen {0}/{1}
+TRC{0} & BEP{1} schnelle Gutschrift
+TRC{0}-Netzwerk, schnelle Gutschrift
+PUNKTE-SHOP
+Punkte gegen Prämien einlösen
+EMPFEHLUNG
+Freunde einladen, über {0} Generationen verdienen
+BLEIBEN SIE INFORMIERT
+Offizielle Neuigkeiten und Ankündigungen
+SICHERHEIT
+Offizielle Mitarbeiter fragen niemals nach Ihrem Passwort, Bestätigungscode oder privaten Wallet-Schlüssel.
+Einzahlen
+Fügen Sie USDT, USDC oder ETH über das BEP{0}-Netzwerk hinzu.
+Gelder werden {0}/{1} gutgeschrieben.
+Auszahlen
+An Ihre digitale Krypto-Wallet
+Auftragsprotokoll
+Ihre Strategie-Auftragsdaten
+Freunde werben
+Kopieren Sie Ihren Empfehlungslink
+Empfehlungslink kopieren
+Freunde einladen · Link kopieren
+Vertrauenswürdige Partner
+Seit dem ersten Tag
+AIRDROP-AKTION
+Airdrop-Aktion
+Rückgabe an alle Nutzer
+Als Dank an unsere Community gibt B-Infinity {0} USDT zurück. Schließen Sie die KYC ab und tätigen Sie vor dem {1}. Okt. eine Einzahlung, um teilzunehmen. Prämien werden Ihrer Flexiblen Wallet gutgeschrieben.
+Jetzt mitmachen
+NEU · {0}
+Jetzt einladen
+TÄGLICHE STRATEGIE
+Strategie starten
+Überspringen
+Mehr erfahren
+Freunde einladen, gemeinsam verdienen
+Teilen Sie Ihren Link. Sie erhalten eine Provision, wenn ein von Ihnen eingeladener Freund einzahlt, und täglich eine Team-Provision von bis zu {0}% über {1} Generationen.
+Empfehlungs-ID
+Ihr Empfehlungslink
+Link kopieren
+Der Empfehlungslink wurde in die Zwischenablage kopiert
+Einladungscode kopiert
+B-Infinity beitreten
+JENSEITS DER GRENZEN.
+JENSEITS DES MÖGLICHEN.
+Eröffnungsanimation
+Das Projektvideo wird über das Admin-Panel hinzugefügt
+
+# ---- Subscription ----
+Mitgliedsstufe
+STRATEGIE-MITGLIEDSCHAFT
+GRATIS-TEST
+Kostenloser Einstieg
+Gratis-Test
+Kostenlos
+Gesperrt
+Aktiv
+Abgeschlossen
+Kaufbereit
+Bedingungen für den Kauf erfüllen
+Renditesatz
+Aufträge
+{0}/Tag
+{0}-mal
+Upgrade-Bedingungen
+Upgrade-Bedingungen: keine
+Keine Upgrade-Bedingungen
+{0} von {1} erfüllt
+Bedingung
+Kontostand
+Kontostand ({0} ~ {1})
+Gesamteinzahlungen
+Partnereinladungen
+In Bearbeitung
+✓ Erfüllt
+Aktueller Fortschritt
+Stufenvorteile
+Vorteile der Teststufe
+Transaktionslimit (USDT)
+Täglicher Auftrag
+Tägliche Aufträge
+Ertrag (USDT)
+Auszahlungs-GAS
+Limit pro Auszahlung (USDT)
+Monatliche Auszahlungen
+Test-Strategie für Nutzer. Keine Upgrade-Bedingungen.
+{0} kaufen
+Zuerst {0} kaufen
+Bitte kaufen Sie zuerst {0}
+Aktiv · Zur Strategie
+Gratis-Test abgeschlossen
+Gratis-Test abschließen
+Sie sind {0}
+Sie haben {0} aktive Strategie(n)
+Upgrade von {0} auf {1}
+Höhere Rendite und schnellere Server
+Kauf bestätigen
+Alle Bedingungen sind erfüllt. Fügen Sie {0} zu Ihren Abonnements hinzu: {1} täglicher Auftrag mit {2}% ~ {3}% Rendite. Es läuft parallel zu Ihren anderen aktiven Plänen in der Strategie.
+Erfüllen Sie zuerst alle Upgrade-Bedingungen
+{0} aktiviert
+Mitgliedschaft
+Normaler Nutzer
+
+# ---- Strategy ----
+Tägliche Strategieaufträge
+Strategiegewinn heute
+Heutiger Auftrag
+{0} von {1} bereit
+{0} Auftrag bereit
+{0} Aufträge bereit
+Alle Aufträge erledigt
+Aktive Strategie
+Ihre Abonnements
+{0} Plan · wischen
+{0} Pläne · wischen
+Noch kein Abonnement freigeschaltet
+Schalten Sie ein {0} - {1} Abonnement frei, um tägliche Strategieaufträge zu starten.
+Abonnements ansehen
+Fügen Sie {0} für {1}% ~ {2}% Rendite, höhere Auftragsbeträge und schnellere Server hinzu.
+{0} ist kaufbereit: Fügen Sie es für {1}% ~ {2}% Rendite, höhere Auftragsbeträge und schnellere Server hinzu.
+Letzte Aufträge
+Alle anzeigen
+Bereit zum Erstellen
+Erstellen
+Jetzt beauftragen
+Einmaliger Auftrag
+Einmaliger Testauftrag
+Nächster Auftrag verfügbar in
+Nächster Auftrag in
+Nächster Auftrag in {s}
+{0}: nächster Auftrag in {s}
+Auftragsbetrag
+Gesch. Gewinn
+Server auswählen
+Einen Server auswählen
+Wählen Sie zuerst einen Server
+Standard · {0}-Minuten-Zyklus
+Um {0} Sekunden verkürzt
+Dieser Server ist ausgelastet, wählen Sie einen anderen
+Schalten Sie {0} frei, um {1}-Server zu nutzen
+Optimal
+Mittel
+Ausgelastet
+Der Testauftrag wurde bereits abgeschlossen
+Verbinde mit
+Strategie wird ausgeführt
+Gewinn wird gebucht
+Auftrag abgeschlossen
+Gewinn erfolgreich gebucht
+Ihrer Flexiblen Wallet gutgeschrieben
+Strategiezyklus
+Angewandter Renditesatz
+Abrechnungen ansehen
+Fertig
+Auftrags-ID
+Strategieauftrag · {0} · Server{1}
+Testertrag
+Nettoertrag
+Gesamtertrag
+Plattformgebühr
+Startdatum
+Enddatum
+Noch keine Aufträge. Erstellen Sie Ihren ersten Auftrag unter Strategie.
+
+# ---- Partners ----
+PARTNERANZAHL
+Effektive Partner
+Effektiv
+Effektive Partner gesamt
+{0}% Einzahler der Stufe {1}
+Mein Einladungscode
+Partnerstatistik
+Neue Partner heute
+Neue Einzahler heute
+Persönliche Partnerprovision gesamt
+Partnereinzahlungen gesamt
+Eingelöste Punkte gesamt
+Mitglieder nach Generation
+Generation {0}
+Generation
+Effektive Mitglieder (alle)
+Strukturvolumen
+Tägliche Partnerprämie
+Tägliche Partnerprämien in Ihre Wallet
+Teamliste ·
+Mitglieder
+im Team
+Registriert
+Eingezahlter Betrag
+Stufe {0}
+Agentur-Kooperation
+Agentur-Allianz
+Gehalt
+Festes Führungsgehalt-Programm
+USDT/Monat
+{0} aktive Partner
+Wenn Sie Ihren B-Infinity-Einladungslink teilen und {0} Partner werben, die ein Konto aktivieren, werden Sie von B-Infinity in das Führungsgehalt-Programm aufgenommen. Sie erhalten ein festes Monatsgehalt von {1} USDT.
+Hinweis:
+Partner, die über ihren Einladungslink mehr als {0} aktive Mitglieder werben, haben Anspruch auf ein erhöhtes monatliches Führungsgehalt mit höheren Einnahmen je nach Werbeleistung.
+Monatliche Aktivitätsanforderung:
+Nach Erhalt des ersten Monatsgehalts müssen Mitglieder jeden Monat mindestens {0} neue gültige Partner einladen, um weiterhin Anspruch auf das monatliche Führungsgehalt zu haben.
+Verstanden
+
+# ---- Six-tier distribution (Agency) ----
+Sechsstufiger Vertriebs-Provisionsmechanismus
+Um die B-Infinity-App schnell zu verbreiten, die Markenbekanntheit und den Ruf von B-Infinity in der Krypto- und KI-Branche zu stärken und mehr Nutzer zu gewinnen, hat B-Infinity ein sechsstufiges Vertriebsmodell eingeführt. Dieses Modell soll die Nutzerbasis der Plattform erweitern, indem Agenten für die täglichen automatisierten Grid-Trading-Gewinne ihrer Empfehlungsnetzwerke belohnt werden.
+Wie funktioniert das sechsstufige Vertriebssystem?
+Wenn Sie Freund A einladen und jeder weitere Freund eine andere Person in der Empfehlungskette einlädt, können Sie ein sechsstufiges Team aus den Freunden A, B, C, D, E und F aufbauen.
+Wenn alle sechs Freunde ihre täglichen automatisierten Grid-Trading-Aktivitäten abschließen und berechtigte Gewinne erzielen, erhalten Sie von jeder Stufe Agentenprovisionen zu folgenden Sätzen:
+{0}. Stufe {1} – {2}% Provision
+Stufe {0} – Freund A
+Stufe {0} – Freund B
+Stufe {0} – Freund C
+Stufe {0} – Freund D
+Stufe {0} – Freund E
+Stufe {0} – Freund F
+Summe der sechs Sätze
+über alle Stufen
+Der sechsstufige Vertriebs-Provisionsmechanismus funktioniert wie folgt:
+Stufe {0}:
+Wenn Sie Ihren Freund A über Ihren Empfehlungslink zu B-Infinity einladen, erhalten Sie {0}% der täglichen automatisierten Grid-Trading-Gewinne von Freund A als Empfehlungsprovision.
+Wenn Freund A Freund B über seinen Empfehlungslink zu B-Infinity einlädt, erhalten Sie {0}% der täglichen automatisierten Grid-Trading-Gewinne von Freund B als Agentenprovision der Stufe {1}.
+Wenn Freund B Freund C über seinen Empfehlungslink zu B-Infinity einlädt, erhalten Sie {0}% der täglichen automatisierten Grid-Trading-Gewinne von Freund C als Agentenprovision der Stufe {1}.
+Wenn Freund C Freund D über seinen Empfehlungslink zu B-Infinity einlädt, erhalten Sie {0}% der täglichen automatisierten Grid-Trading-Gewinne von Freund D als Agentenprovision der Stufe {1}.
+Wenn Freund D Freund E über seinen Empfehlungslink zu B-Infinity einlädt, erhalten Sie {0}% der täglichen automatisierten Grid-Trading-Gewinne von Freund E als Agentenprovision der Stufe {1}.
+Wenn Freund E Freund F über seinen Empfehlungslink zu B-Infinity einlädt, erhalten Sie {0}% der täglichen automatisierten Grid-Trading-Gewinne von Freund F als Agentenprovision der Stufe {1}.
+Die Summe der sechs Provisionssätze beträgt {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+Das bedeutet, dass Sie Provisionen aus den berechtigten täglichen automatisierten Grid-Trading-Gewinnen der Mitglieder aller sechs Empfehlungsstufen verdienen können, gemäß dem jeweils geltenden Provisionssatz jeder Stufe.
+Wichtiger Hinweis:
+Der Gesamtprovisionssatz von {0}% ist die Summe der sechs stufenbezogenen Sätze. Er bedeutet nicht, dass Sie {1}% der Gewinne jedes Mitglieds erhalten. Für die berechtigten Gewinne jedes Mitglieds gilt der Provisionssatz seiner jeweiligen Empfehlungsstufe.
+Zu Plattform-Agenten:
+Freund
+
+# ---- Points mall ----
+Punkte-Shop
+Punkte-Shop-Einlösung
+GESAMT VERDIENTE PUNKTE
+{0} / {1} PM
+{0} PM bis Stern {1} · {2} USDT/Woche
+Höchste Stufe erreicht
+Noch kein Stern
+Stern {0}
+Stern-{0}-Punktesammler
+Stern
+Diese Woche
+Team-Partner
+Aus Stufe {0}
+Punkte-Shop-Prämien verdienen
+Punkte durch Teamaufbau verdienen
+Bauen Sie Ihr Empfehlungsnetzwerk über bis zu {0} Generationen auf, um Punkte-Shop-Prämien (PM) zu verdienen. Sie erhalten Punkte für jedes berechtigte Mitglied in Ihrem Netzwerk, berechnet nach dessen Generationsstufe.
+Bauen Sie Ihr Empfehlungsnetzwerk über bis zu {0} Generationsstufen auf, um Punkte-Shop-Prämien (PM) zu verdienen. Sie erhalten Punkte für jedes berechtigte Mitglied in Ihrem Netzwerk, berechnet nach dessen Generationsstufe.
+So verdienen Nutzer Punkte:
+[Bis zur Generation der Stufe {0}]
+{0} Punkte pro Person.
+{0}  Punkte pro Person.
+So werden Sie Stern-Punktesammler bei der Punkte-Shop-Einlösung:
+Punkteanforderung:
+Wöchentliches Gehalt:
+Je größer Ihr Team wird, desto mehr Punkte können Sie verdienen und desto näher kommen Sie höheren Stern-Sammler-Stufen und wöchentlichen Gehaltsprämien.
+{0} Pkt.
+
+# ---- Assets ----
+Gesamtvermögen · USDT
+Aktives Strategievermögen
+Flexible Wallet (Auszahlung)
+Kumulierte Einnahmen
+Kumuliertes Einkommen
+Kumuliert
+Heutige Einnahmen
+Einzahlung
+Auszahlung
+Überweisung
+Einnahmenkalender
+Einnahmen am {0}
+Diesen Monat
+Zusammensetzung der Einnahmen
+Woche
+Monat
+Alle
+Strategie + Partner + Admin
+Strategie, Partner, Admin
+Strategie, Partner, Prämien
+Gesamtgewinn
+Strategieeinnahmen
+Team-Provision
+Admin-Prämien
+Die heutigen Einnahmen umfassen {0} USDT aus Strategieaufträgen, {1} USDT aus täglicher Team-Provision und einen Admin-Bonus von {2} USDT.
+Abrechnungsverlauf
+Strategieeinnahmen
+Tägliche Strategieeinnahmen
+Testeinnahmen
+Partnerprovision Gen {0}
+Partnerprämien der Gen {0} werden täglich gutgeschrieben
+Admin-Prämie
+Bonus
+Flexibel → Einzahlungs-Wallet
+Überweisung an UUID {0}
+Erhalten von UUID {0}
+Auszahlung · {s}
+Einzahlung · {s}
+Gutgeschrieben
+In Bearbeitung
+Ausstehend
+Abgelehnt
+An einen anderen Nutzer
+Zwischen Wallets
+Empfänger-UUID
+{0}-stellige UUID
+Betrag (USDT)
+Verfügbar
+Max
+Mindestbetrag für Überweisungen an andere Nutzer: {0} USDT.
+Mindestbetrag zwischen Wallets: {0} USDT.
+Mindestüberweisung: {0} USDT an andere Nutzer, {1} USDT zwischen Wallets
+Überweisung bestätigen
+Von
+An
+Flexible Wallet
+Einzahlungs-Wallet
+Wallet auswählen
+Überweisung erfolgreich
+Der Mindestbetrag für Überweisungen ist {0} USDT
+Sie können nicht an Ihr eigenes Konto überweisen
+Geben Sie eine gültige 7-stellige UUID ein
+Unzureichendes Guthaben
+Geben Sie Ihr Fonds-Passwort ein
+{0} USDT verfügbar
+{0} USDT Strategie + {1} USDT Auszahlung
+Mittelverteilung
+Leitfaden zur Flexiblen Wallet:
+Das Guthaben der Flexiblen Wallet stammt aus Trading-Prämien, Aufgabenprämien, täglichen Prämien, Empfehlungsprämien, Teamprämien und anderen Prämien gemäß den Plattformregeln.
+Das Guthaben Ihrer Flexiblen Wallet kann jederzeit ausgezahlt werden (gemäß den Auszahlungsregeln von B-Infinity).
+Guthaben der Flexiblen Wallet kann für bestimmte Plattformfunktionen und Käufe in Ihre Strategievermögens-Wallet übertragen werden.
+Sie können Guthaben aus Ihrer Flexiblen Wallet jederzeit an Ihre verknüpfte Krypto-Wallet auszahlen.
+Aktive Strategievermögens-Wallet:
+Eingezahlte Gelder werden der Aktiven Strategievermögens-Wallet zugewiesen und können für Abonnements, Mitgliedschaften und Strategie-Trading verwendet werden.
+B-Infinity behält sich das Recht vor, die Wallet-Regeln bei Bedarf zu ändern. Es gelten die neuesten Plattformankündigungen.
+
+# ---- Deposit ----
+USDT einzahlen
+Einzahlungsbetrag eingeben
+Min. {0} USDT
+Betrag
+Weiter
+Einzahlungsanleitung (digitale Vermögenswerte)
+Die Einzahlungsadresse unterstützt nur die aktuell gewählte Chain und Währung.
+Kopieren oder scannen Sie die angegebene Adresse und führen Sie die Einzahlung mit der richtigen Chain und Währung durch.
+Nach der Einzahlung an die obige Adresse muss diese von allen Netzwerkknoten bestätigt werden, bevor die Gelder Ihrem Konto gutgeschrieben werden.
+Der Mindesteinzahlungsbetrag ist {0} USDT. Einzahlungen müssen über das Blockchain-Netzwerk bestätigt werden und werden in der Regel innerhalb von {1}-{2} Minuten gutgeschrieben.
+USDT TRC{0}-Einzahlung
+Einzahlungsadresse
+Einzahlungsadresse kopiert
+Zu sendender Betrag
+Adresse
+Netzwerk
+Senden Sie nur
+-Netzwerk an diese Adresse. Andere Vermögenswerte oder Netzwerke gehen verloren.
+Läuft ab in
+Adresse abgelaufen
+Neue Adresse erzeugen
+Ich habe bezahlt
+Zahlung erkannt
+Warte auf Netzwerkbestätigung
+Netzwerkbestätigung
+Netzwerk bestätigt
+Blockchain-Bestätigungen abgeschlossen
+Wird bestätigt
+Ihre Einzahlung wird bestätigt
+Wir haben das Zahlungssignal erhalten. Netzwerkknoten bestätigen die Transaktion, in der Regel innerhalb von {0}–{1} Minuten.
+Gelder gutgeschrieben
+Dem Konto gutschreiben
+Dem Konto gutgeschrieben
+Einzahlung erfolgreich
+Ihrem Aktiven Strategievermögen hinzugefügt. Sie können die heutige Aufgabe jetzt starten.
+Insgesamt bezahlt
+Transaktions-Hash
+On-Chain-Überweisung
+Geben Sie einen Einzahlungsbetrag ein
+Die Mindesteinzahlung beträgt {0} USDT
+Einzahlungsoptionen werden noch geladen
+Keine Einzahlungsnetzwerke verfügbar
+Die Zahlung konnte nicht geprüft werden.
+Vor Ablauf der Adresse ist keine Zahlung eingegangen
+Kopiert
+
+# ---- Withdraw ----
+USDT auszahlen
+Wallet-Auszahlung
+Wallet-Adresse · USDT über BEP{0} & TRC{1}
+Adresse einfügen
+Empfangsadresse
+Auszahlungsbetrag
+Der Mindestauszahlungsbetrag pro Transaktion liegt bei {0} USDT bis {1} USDT.
+Der Mindestauszahlungsbetrag pro Transaktion liegt bei — USDT bis {0} USDT.
+Auszahlungsanleitung (digitale Vermögenswerte)
+Prüfen Sie vor dem Absenden einer Auszahlung sorgfältig Betrag, Transaktionsgebühren, Empfangsadresse und Blockchain-Netzwerk. Eine bestätigte On-Chain-Transaktion ist in der Regel unumkehrbar.
+Die Plattform erhebt eine Auszahlungs-GAS-Gebühr von {0}%.
+Auszahlungen werden normalerweise innerhalb von {0} - {1} Stunden bearbeitet.
+Kundenservice: Wenn bei der Auszahlung Probleme auftreten, wenden Sie sich bitte an das Kundenservicecenter. Wir bieten {0}/{1} Online-Support.
+Geben Sie eine gültige TRC20-Adresse ein
+Geben Sie einen Betrag ein
+Anfrage gesendet
+Anfrage gesendet · In Prüfung
+Auszahlung in Prüfung
+Ihre Anfrage liegt unserem Prüfteam vor. Auszahlungen werden normalerweise innerhalb von {0}–{1} Stunden bearbeitet.
+In der Regel innerhalb von {0}–{1} Stunden
+Anfrage-ID
+An Ihre Wallet gesendet
+Sie erhalten
+Sie erhalten
+Status
+In Prüfung
+
+# ---- Profile ----
+UUID:
+UUID kopiert
+Telefonnummer kopiert
+KYC verifiziert
+KYC nicht verifiziert
+KYC in Prüfung
+✓ KYC verifiziert
+Nicht verifiziert
+Verifiziert
+Identitätsprüfung
+Bestätigen Sie Ihre Identität in Minuten
+KYC-Verifizierung
+Login-Passwort ändern
+Aktuelles Passwort
+Aktuelles Passwort eingeben
+Neues Passwort
+Neues Passwort bestätigen
+Neues Passwort erneut eingeben
+Passwort aktualisieren
+Login-Passwort aktualisiert
+Die neuen Passwörter stimmen nicht überein
+Geben Sie ein neues Passwort ein
+Hilfecenter
+Über uns
+Über
+Über B-Infinity
+Abmelden
+Sie wurden abgemeldet
+Telegram-Kanal
+Telegram-Support
+WhatsApp-Support
+Neuigkeiten auf Telegram
+Schreiben Sie unserem Support
+Persönlicher Chat mit einem Mitarbeiter
+B-Infinity-Support
+Online · persönlicher Chat
+Support-Team online {0}/{1}
+CHATTEN SIE MIT UNS
+Hallo, hier ist der B-Infinity-Support. Wie können wir Ihnen heute helfen?
+Danke, ein Mitarbeiter hat Ihre Nachricht erhalten und antwortet in Kürze.
+Nachricht eingeben
+Hallo
+WhatsApp öffnen
+WhatsApp wird geöffnet…
+B-Infinity-Telegram-Kanal wird geöffnet
+Der Link für {s} ist noch nicht verfügbar
+Offizieller Hinweis des Kundensupports:
+Sprache: {s}
+Demnächst verfügbar
+Missionszentrum
+Zusätzliche Aktivitäten, Boni und Vorteile für Sie (Aufgabenzentrum)
+Ich
+Sie
+Ändern
+Schließen
+
+# ---- KYC ----
+Schritt {0} von {1} · Persönliche Angaben
+Schritt {0} von {1} · Ausweisdaten
+Nationalität
+Name
+Vollständiger Name (muss mit dem Ausweisdokument übereinstimmen)
+Wie auf Ihrem Dokument angegeben
+Dokumenttyp
+Personalausweis
+Reisepass
+Führerschein
+Dokumentnummer
+Geben Sie Ihre Ausweisnummer ein
+Die entsprechende Ausweisnummer, um die Verifizierung abzuschließen.
+Vorderseite des Dokuments
+Rückseite des Dokuments
+Zum Hochladen tippen
+Nächster Schritt
+Absenden
+Zur Prüfung einreichen
+Zur Prüfung eingereicht
+Nach dem Einreichen prüft unser Team Ihre Dokumente manuell. Die Prüfung ist innerhalb von {0} Stunden abgeschlossen.
+Prüfung innerhalb von {0} Stunden
+Unser Team prüft Ihre Dokumente innerhalb von {0} Stunden. Nach der Freigabe sehen Sie das Verifiziert-Label in Ihrem Profil.
+Ihre Identität wurde bestätigt. Das Verifiziert-Label wird jetzt in Ihrem Profil angezeigt.
+KYC starten
+Geben Sie Ihren vollständigen Namen ein
+Geben Sie Ihre Dokumentnummer ein
+Laden Sie beide Fotos hoch, um fortzufahren
+Identitätsprüfung:
+Sie müssen nur Folgendes angeben:
+
+# ---- Help center ----
+So funktioniert B-Infinity
+So werden Sie ein effektiver Nutzer von B-Infinity
+Wenn Sie Ihr B-Infinity-Konto mit ${0} aufladen, werden Sie sofort ein gültiges Mitglied.
+Gültige Nutzer können das Strategie-Trading dauerhaft nutzen und sind für Auszahlungen berechtigt.
+Sie erhalten die Berechtigung, ein Community-Team aufzubauen.
+Gültiges Mitgliedsabonnement:
+Ein gültiger Abonnent ist ein Nutzer, der ein Abonnement erfolgreich abgeschlossen hat und sich noch im aktiven Abonnementzeitraum befindet. Nur Nutzer mit gültigem Abonnementstatus werden in Teamdaten und zugehörigen Einnahmestatistiken berücksichtigt.
+Was sind die Einnahmequellen von B-Infinity?
+Die Einnahmen von B-Infinity entsprechen den Einnahmen der Nutzer, und alle unsere Einnahmen stammen aus dem Handelsmarkt. Mit dem intelligenten Strategiesystem helfen wir Nutzern, am Kryptomarkt Gewinne zu erzielen, während B-Infinity ebenfalls entsprechende Erträge erhält.
+Punkte-Shop-Einlösung:
+Sicherheitstipp:
+
+# ---- About us ----
+ÜBER UNS
+B-Infinity im Überblick
+B-Infinity ist eine Finanzhandelsplattform, die Nutzern mit moderner Technologie und einer benutzerfreundlichen Handelsumgebung Zugang zu den globalen Finanzmärkten bietet. Unsere Plattform vereinfacht das Trading, indem sie Marktinformationen, Handelswerkzeuge und verschiedene Finanzinstrumente an einem praktischen Ort zusammenführt.
+Wir konzentrieren uns auf Marktforschung, technologiegestützte Handelslösungen und die ständige Weiterentwicklung der Plattform, damit Nutzer Marktbewegungen verstehen und fundiertere Handelsentscheidungen treffen können. Wir sind überzeugt, dass Transparenz, Zuverlässigkeit und verantwortungsvolles Risikomanagement für langfristige Beziehungen zu unseren Nutzern unerlässlich sind.
+Unsere Mission
+Unsere Mission ist es, eine zuverlässige, technologiegestützte Finanzhandelsplattform zu entwickeln, die Nutzern auf den globalen Märkten dient.
+Wir möchten eine Plattform bieten, auf der Nutzer verfügbare Finanzinstrumente nutzen, Marktbewegungen verfolgen und moderne Handelswerkzeuge bequemer einsetzen können. Mit dem Fokus auf Zuverlässigkeit, transparente Informationen und verantwortungsvolles Trading schaffen wir ein Umfeld, in dem Nutzer Entscheidungen nach ihren persönlichen Zielen und ihrer Risikobereitschaft treffen können.
+Wir sind überzeugt, dass der Zugang zu moderner Handelstechnologie mit klaren Informationen, verantwortungsvollem Handeln und dem Schutz der Nutzerinteressen im Rahmen unserer Dienste einhergehen sollte.
+Handelsprodukte
+Unser Angebot konzentriert sich auf die wichtigsten Finanzmärkte, darunter Devisen, Kryptowährungen und ausgewählte globale Marktindizes, abhängig von der Produktverfügbarkeit und regionalen Anforderungen.
+Kryptowährungshandel
+Unser Kryptoangebot umfasst wichtige digitale Vermögenswerte und Handelspaare wie:
+Die verfügbaren Handelspaare und Marktbedingungen können je nach Plattformverfügbarkeit variieren.
+Devisen und globale Indizes
+Wo verfügbar, können Nutzer ausgewählte Devisenpaare und wichtige globale Indizes handeln, verschiedene Märkte verfolgen und ihre Handelsstrategien diversifizieren.
+B-Infinity möchte über eine einzige Plattform Zugang zu einer Vielzahl von Finanzmärkten bieten. Statt separate Konten bei verschiedenen Diensten verwalten zu müssen, bietet unsere Plattform eine bequeme Möglichkeit, mehrere Handelsinstrumente an einem Ort zu erkunden.
+Technologie- und Handelsvorteile
+B-Infinity nutzt moderne Handelstechnologie und Marktüberwachungswerkzeuge, um Preisbewegungen zu analysieren, mögliche Handelschancen zu erkennen und eine effiziente Ausführung zu unterstützen.
+Unser technologieorientierter Ansatz umfasst:
+Automatisierte Handelslösungen:
+Vordefinierte Handelsregeln und systematische Ausführungsprozesse, die ständige manuelle Eingriffe reduzieren.
+Marktüberwachung in Echtzeit:
+Verfolgung von Marktbewegungen und Preisänderungen, um mögliche Handelschancen zu erkennen.
+Risikomanagement:
+Geeignete Handelskontrollen und Überwachungsprozesse, um das Risiko in Phasen hoher Marktvolatilität zu steuern.
+Liquiditätsmanagement:
+Überwachung der verfügbaren Marktliquidität zur Unterstützung einer effizienten Ausführung.
+Ausführungseffizienz:
+Zuverlässige Auftragsabwicklung bei wechselnden Marktbedingungen, abhängig von verfügbarer Liquidität und Marktinfrastruktur.
+Finanzmärkte sind von Natur aus unvorhersehbar. Automatisierte Handelswerkzeuge können weder Gewinne garantieren noch Verluste ausschließen. Wir sind überzeugt, dass ein verantwortungsvoller Handelsansatz Chancen und ein klares Risikoverständnis in Einklang bringen sollte.
+Unser Ziel
+Unser Ziel ist es, den Finanzhandel durch Technologie und eine gut strukturierte Handelsumgebung zugänglicher, verständlicher und effizienter zu machen.
+Wir wissen, dass sich Marktbedingungen schnell ändern können. Unser Ansatz setzt daher auf diszipliniertes Trading, effiziente Ausführung und Risikobewusstsein statt auf Versprechen garantierter Renditen.
+B-Infinity setzt auf kontinuierliche Innovation, nutzerorientierte Dienste und verantwortungsvolle Plattformentwicklung. Wir möchten dauerhaftes Vertrauen aufbauen, indem wir klar kommunizieren, das Trading-Erlebnis verbessern und Transparenz sowie Risikobewusstsein in den Mittelpunkt stellen.
+Mit diesen Grundsätzen möchten wir zu einem zugänglicheren und besser informierten digitalen Finanzökosystem beitragen.
+
+# ---- Maintenance ----
+Geplante Wartung
+Wir aktualisieren B-Infinity
+Aufträge und Einzahlungen sind pausiert, während wir unsere Server verbessern. Ihr Vermögen ist sicher und nichts geht verloren.
+Geschätzte Restzeit
+Wartungsseite ansehen
+Wartungsvorschau beenden
+Sekunden
+
+# ---- Market (coin detail) ----
+Letzter Preis
+Marktkapitalisierung
+Volumen {0}h
+{0}h-Hoch
+{0}h-Tief
+Kaufen
+Verkaufen
+Zum Kaufen wischen
+Zum Verkaufen wischen
+Zum Kaufen von BTC wischen
+Auftrag ausgeführt
+Sie haben gekauft
+Sie haben verkauft
+Ansehen
+Preis
+Gewinn
+Favoriten
+Gewinner
+Verlierer
+letzte Stunde
+letzte Woche
+letzter Monat
+letztes Jahr
+
+# ---- Messages ----
+Konto erfolgreich erstellt
+Bitte melden Sie sich erneut an
+Bitte melden Sie sich erneut an.
+Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut.
+Server nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
+Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.
+Dieses Konto ist nicht aktiv. Bitte wenden Sie sich an den Support.
+Der Auftrag konnte nicht erteilt werden. Bitte versuchen Sie es erneut.
+Falscher Bestätigungscode
+Geben Sie eine gültige Telefonnummer ein
+Geben Sie ein Login-Passwort ein
+Geben Sie ein Fonds-Passwort ein (nur Zahlen)
+Zu Ihrer Sicherheit werden Login-Passwörter von unserem Support-Team zurückgesetzt. Chatten Sie mit dem Kundenservice, und wir verifizieren Ihr Konto.
+Passwort vergessen
+Kundenservice kontaktieren
+OK
+
+# ---- Short labels ----
+Meine Partner
+Produktpalette
+{0} Generationen
+Mindestens {0}
+· Auftragsbetrag
+TRC{0} & BEP{1}, schnelle Gutschrift
+Die Flexible Wallet und die Strategie-Asset-Wallet haben unterschiedliche Zwecke. Bitte nutzen Sie sie entsprechend Ihren Bedürfnissen.
+Läuft ab in {0}:{1}
+Senden Sie nur {s} über das {t}-Netzwerk an diese Adresse. Andere Assets oder Netzwerke gehen verloren.

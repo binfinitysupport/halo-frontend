@@ -22,6 +22,7 @@ import { UserAppLogic } from './user-logic';
 import { UMorphDirective } from './user-morph.directive';
 import { ProgressBarComponent, LoaderComponent } from '../components/loader.component';
 import { LoadingService } from '../core/loading';
+import { PageTranslator, savedLanguage } from './user-i18n';
 import { userApi, journeyApi, AssetsHistory, DepositOption, HistoryTransaction, JourneySession, KycRecord, PayinStatus, StrategyInfo, StrategyOrder, SubscriptionInfo, TeamInfo, TeamUser, connectLoadingIndicator, formatBillDate, toScreenBill, toScreenUser, toScreenUserFromSession } from './user-api';
 
 // The prototype screens are designed 402px wide. On phones (≤ 600px) the screen is zoomed to the phone's width;
@@ -106,6 +107,8 @@ const PROTOTYPE_POPUP_SLIDES = [
 })
 export class UserAppComponent extends UserAppLogic implements AfterViewInit, AfterViewChecked, OnDestroy {
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  // Shows the user journey in the language picked in the Language sheet (state.lang); see user-i18n.ts.
+  private translator = new PageTranslator();
   private changeDetector = inject(ChangeDetectorRef);
   private router = inject(Router);
   private adminAuth = inject(AdminAuthService);
@@ -1046,6 +1049,11 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     this.fit();
     window.addEventListener('resize', this.fitScreen);
     this.componentDidMount();
+    this.translator.attach(this.host.nativeElement);
+    // The language picked last time (kept in localStorage); English needs nothing. Set after this first check
+    // (the header's flag changes with it; changing it inside the check is NG0100 in development).
+    const language = savedLanguage();
+    if (language !== 'en') queueMicrotask(() => this.setState({ lang: language }));
     this.connectToBackend();
   }
 
@@ -1063,10 +1071,13 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       for (const callback of callbacks) callback();
     }
     this.placeResultCoin();
+    // A language was picked in the Language sheet: show the page in it (and remember it).
+    if (this.state.lang !== this.translator.current) this.translator.use(this.state.lang);
   }
 
   // Runs when the user leaves the user app: stop listening for resizes and stop the prototype's timers.
   ngOnDestroy(): void {
+    this.translator.detach();
     window.removeEventListener('resize', this.fitScreen);
     this.stopDepositWatch();
     this.componentWillUnmount();

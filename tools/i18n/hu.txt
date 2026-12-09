@@ -1,0 +1,674 @@
+# Hungarian (Magyar) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Fiók létrehozása
+Regisztrálj, és kezdj a B-Infinityn
+Telefonszám
+Add meg a telefonszámot
+E-mail
+Adj meg érvényes e-mail-címet
+Bejelentkezési jelszó
+Bármilyen karakter
+Pénzügyi jelszó
+Csak számok
+Meghívókód
+Add meg a meghívókódot
+Automatikusan kitöltve a meghívó linkből
+Ellenőrző kód
+Add meg a kódot
+Elfogadom a(z)
+Szolgáltatási szerződést
+és az
+Adatvédelmi szabályzatot
+Felhasználási feltételek
+Regisztrálok
+Már van fiókod?
+Bejelentkezés
+Bejelentkezés
+Jelszó
+Add meg a jelszót
+Fiók megjegyzése
+Elfelejtetted a jelszót?
+Nincs még fiókod?
+A bejelentkezéssel elfogadom a B-Infinity feltételeit
+Ország vagy hívószám keresése
+Ország / régió kiválasztása
+Állampolgárság kiválasztása
+Gmail
+
+# ---- Header, navigation ----
+Kezdőlap
+Előfizetés
+Stratégia
+Partnerek
+Eszközök
+Profil
+Támogatás
+Nyelv
+Ügyfélszolgálat
+Betöltés…
+Vissza a profilhoz
+
+# ---- Home ----
+Aktív stratégiai egyenleg · USDT
+ma
+ma {0}%
+Üdv a B-Infinity platformon
+Üdv a B-Infinityn — a kifizetésekhez végezd el a KYC-t
+Airdrop akció: {0} USDT visszatérítés érhető el
+{0} {1}****{2} felhasználó {3} USDT-t fizetett be
+BEFIZETÉS
+USDT befizetés {0}/{1}
+Gyors jóváírás TRC{0} és BEP{1}
+TRC{0} hálózat, gyors jóváírás
+PONTÁRUHÁZ
+Váltsd be a pontokat jutalmakra
+AJÁNLÁS
+Hívd meg barátaidat, és keress {0} generáción át
+MARADJ NAPRAKÉSZ
+Hivatalos hírek és közlemények
+BIZTONSÁG
+A hivatalos munkatársak soha nem kérik a jelszavadat, az ellenőrző kódot vagy a tárca privát kulcsát.
+Befizetés
+USDT, USDC vagy ETH befizetése a BEP{0} hálózaton.
+A jóváírás {0}/{1} történik.
+Kifizetés
+A digitális kriptotárcádba
+Megbízásnapló
+Stratégiai megbízásaid
+Barátok meghívása
+Másold ki az ajánló linkedet
+Ajánló link másolása
+Barátok meghívása · Link másolása
+Megbízható partnerek
+Az első naptól
+AIRDROP AKCIÓ
+Airdrop akció
+Visszatérítés minden felhasználónak
+Közösségünknek köszönetképpen a B-Infinity {0} USDT-t ad vissza. A részvételhez végezd el a KYC-t, és fizess be egyszer okt. {1}. előtt. A jutalmat a rugalmas tárcádba írjuk jóvá.
+Csatlakozom
+ÚJ · {0}
+Meghívás
+NAPI STRATÉGIA
+Stratégia indítása
+Kihagyás
+Tudj meg többet
+Hívd meg barátaidat, keressetek együtt
+Oszd meg a linkedet. Jutalékot kapsz minden alkalommal, amikor egy meghívott barátod befizet, és napi csapatjutalékot akár {0}%-ig {1} generáción át.
+Ajánlói azonosító
+Ajánló linked
+Link másolása
+Az ajánló link a vágólapra került
+Meghívókód kimásolva
+Csatlakozz a B-Infinityhez
+A HATÁROKON TÚL.
+A LEHETŐSÉGEKEN TÚL.
+Nyitóanimáció
+A projektvideó az adminfelületről kerül feltöltésre
+
+# ---- Subscription ----
+Tagsági szint
+STRATÉGIAI TAGSÁG
+INGYENES PRÓBA
+Ingyenes belépés
+Ingyenes próba
+Ingyenes
+Zárolva
+Aktív
+Teljesítve
+Megvásárolható
+Teljesítsd a feltételeket a vásárláshoz
+Hozamráta
+Megbízások
+{0}/nap
+{0} alkalom
+Szintlépési feltételek
+Szintlépési feltételek: nincs
+Nincs szintlépési feltétel
+{1}-ből {0} teljesítve
+Feltétel
+Számlaegyenleg
+Számlaegyenleg ({0} ~ {1})
+Összes befizetés
+Partnerek meghívása
+Folyamatban
+✓ Teljesítve
+Jelenlegi haladás
+Szintelőnyök
+A próbaszint előnyei
+Tranzakciós limit (USDT)
+Napi megbízás
+Napi megbízások száma
+Bejövő összeg (USDT)
+Kifizetési GAS
+Egyszeri kifizetési limit (USDT)
+Havi kifizetések száma
+Próbastratégia felhasználóknak. Nincs szintlépési feltétel.
+{0} vásárlása
+Előbb vásárold meg: {0}
+Kérjük, előbb vásárold meg: {0}
+Aktív · Tovább a stratégiához
+Az ingyenes próba befejeződött
+Ingyenes próba befejezése
+Szinted: {0}
+Aktív stratégiák: {0}
+Szintlépés: {0} → {1}
+Magasabb hozam és gyorsabb szerverek
+Vásárlás megerősítése
+Minden feltétel teljesült. Add hozzá a(z) {0} csomagot az előfizetéseidhez: napi {1} megbízás {2}% ~ {3}% hozammal. A Stratégiában a többi aktív csomagod mellett fut.
+Előbb teljesítsd az összes szintlépési feltételt
+{0} aktiválva
+Tagság
+Normál felhasználó
+
+# ---- Strategy ----
+Napi stratégiai megbízások
+Mai stratégiai nyereség
+Mai megbízás
+{1}-ből {0} kész
+{0} megbízás kész
+{0} megbízás kész
+Minden megbízás teljesítve
+Aktív stratégia
+Előfizetéseid
+{0} csomag · lapozz
+{0} csomag · lapozz
+Még nincs feloldott előfizetés
+Oldd fel a(z) {0} - {1} előfizetést a napi stratégiai megbízások indításához.
+Előfizetések megtekintése
+Add hozzá a(z) {0} csomagot: {1}% ~ {2}% hozam, nagyobb megbízási összeg és gyorsabb szerverek.
+A(z) {0} megvásárolható: add hozzá {1}% ~ {2}% hozamért, nagyobb megbízási összegért és gyorsabb szerverekért.
+Legutóbbi megbízások
+Összes
+Létrehozható
+Létrehozás
+Megbízás most
+Egyszeri megbízás
+Egyszeri próbamegbízás
+A következő megbízás ennyi idő múlva érhető el:
+Következő megbízás:
+Következő megbízás: {s}
+{0}: következő megbízás {s} múlva
+Megbízási összeg
+Becsült nyereség
+Szerver kiválasztása
+Válassz szervert
+Előbb válassz szervert
+Normál · {0} perces ciklus
+{0} másodperccel rövidebb
+Ez a szerver foglalt, válassz másikat
+A(z) {1} szerverekhez oldd fel a(z) {0} csomagot
+Optimális
+Közepes
+Foglalt
+Az ingyenes próbamegbízás már teljesült
+Csatlakozás:
+Stratégia végrehajtása
+Nyereség könyvelése
+Megbízás teljesítve
+Nyereség sikeresen könyvelve
+Jóváírva a rugalmas tárcádban
+Stratégiai ciklus
+Alkalmazott hozamráta
+Számlák megtekintése
+Kész
+Megbízás azonosító
+Stratégiai megbízás · {0} · Szerver{1}
+Próbabevétel
+Nettó bevétel
+Teljes bevétel
+Platformdíj
+Kezdő dátum
+Záró dátum
+Még nincs megbízás. Hozd létre az elsőt a Stratégiában.
+
+# ---- Partners ----
+PARTNERHÁLÓZAT MÉRETE
+Hatékony partnerek
+Hatékony
+Összes hatékony partner
+{0}% {1}. szintű befizető
+Meghívókódom
+Partnerstatisztika
+Mai új partnerek
+Mai új befizetők
+Partnerek összes személyes jutaléka
+Partnerek összes befizetése
+Összes beváltott pont
+Tagok generációnként
+{0}. generáció
+Generáció
+Hatékony tagok (összes)
+Strukturális volumen
+Napi partnerjutalom
+Napi partnerjutalmak a tárcádba
+Csapatlista ·
+tag
+a csapatban
+Regisztrált
+Befizetett összeg
+{0}. szint
+Ügynöki együttműködés
+Ügynöki szövetség
+Fizetés
+Fix vezetői fizetési program
+USDT/hó
+{0} aktív partner
+Ha megosztod B-Infinity fiókod meghívó linkjét, és {0} olyan partnert szerzel, akik aktiválják a fiókjukat, a B-Infinity előléptet a Vezetői fizetési programba. Havi {1} USDT fix fizetést kapsz.
+Megjegyzés:
+Azok a partnerek, akik a meghívó linkjükkel {0}-nál több aktív tagot szereznek, emelt havi vezetői fizetésre jogosultak, a toborzási eredménytől függően magasabb bevétellel.
+Havi aktivitási követelmény:
+Az első havi fizetés után a tagoknak havonta legalább {0} új érvényes partnert kell meghívniuk, hogy jogosultak maradjanak a havi vezetői fizetésre.
+Értem
+
+# ---- Six-tier distribution (Agency) ----
+Hatszintű értékesítési jutalékrendszer
+A B-Infinity alkalmazás gyors népszerűsítése, a B-Infinity márka ismertségének és hírnevének erősítése a kripto- és MI-iparágban, valamint több felhasználó vonzása érdekében a B-Infinity hatszintű értékesítési modellt alkalmaz. A modell célja a felhasználói bázis bővítése azzal, hogy jutalmazza az ügynököket az ajánlói hálózatuk által termelt napi automatikus grid trading nyereségért.
+Hogyan működik a hatszintű értékesítési rendszer?
+Ha meghívod A barátodat, és minden további barát meghív valakit az ajánlói láncban, A, B, C, D, E és F barátokból álló hatszintű csapatot építhetsz.
+Ha mind a hat barát elvégzi a napi automatikus grid trading tevékenységet, és jogosult nyereséget termel, minden szintről ügynöki jutalékot kaphatsz az alábbi kulcsok szerint:
+{0}. {1}. szint – {2}% jutalék
+{0}. szint – A barát
+{0}. szint – B barát
+{0}. szint – C barát
+{0}. szint – D barát
+{0}. szint – E barát
+{0}. szint – F barát
+A hat kulcs összege
+minden szinten
+A hatszintű értékesítési jutalékrendszer így működik:
+{0}. szint:
+Ha az ajánló linkeddel meghívod A barátodat a B-Infinitybe, A barát napi automatikus grid trading nyereségének {0}%-át kapod ajánlói jutalékként.
+Ha A barát a saját ajánló linkjével meghívja B barátot a B-Infinitybe, B barát napi automatikus grid trading nyereségének {0}%-át kapod {1}. szintű ügynöki jutalékként.
+Ha B barát a saját ajánló linkjével meghívja C barátot a B-Infinitybe, C barát napi automatikus grid trading nyereségének {0}%-át kapod {1}. szintű ügynöki jutalékként.
+Ha C barát a saját ajánló linkjével meghívja D barátot a B-Infinitybe, D barát napi automatikus grid trading nyereségének {0}%-át kapod {1}. szintű ügynöki jutalékként.
+Ha D barát a saját ajánló linkjével meghívja E barátot a B-Infinitybe, E barát napi automatikus grid trading nyereségének {0}%-át kapod {1}. szintű ügynöki jutalékként.
+Ha E barát a saját ajánló linkjével meghívja F barátot a B-Infinitybe, F barát napi automatikus grid trading nyereségének {0}%-át kapod {1}. szintű ügynöki jutalékként.
+A hat jutalékkulcs összege {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+Ez azt jelenti, hogy mind a hat ajánlói szint tagjainak jogosult napi automatikus grid trading nyereségéből jutalékot kereshetsz, az adott szintre érvényes kulcs szerint.
+Fontos tudnivaló:
+A {0}%-os teljes jutalékkulcs a hat szintkulcs összege. Ez nem jelenti azt, hogy minden tag nyereségének {1}%-át kapod. Az egyes tagok jogosult nyereségére a saját ajánlói szintjük kulcsa vonatkozik.
+A platform ügynökeiről:
+Barát
+
+# ---- Points mall ----
+Pontáruház
+Pontáruházas beváltás
+ÖSSZES SZERZETT PONT
+{0} / {1} PM
+{0} PM a(z) {1}. csillagig · {2} USDT/hét
+Elérted a legmagasabb szintet
+Még nem vagy csillag
+{0}. csillag
+{0}. csillagos pontgyűjtő
+Csillag
+Ezen a héten
+Csapatpartnerek
+{0}. szinttől
+Szerezz pontáruházas jutalmakat
+Szerezz pontokat a csapatépítéssel
+Építsd és bővítsd ajánlói hálózatodat legfeljebb {0} generációig, hogy pontáruházas (PM) jutalmakat szerezz. Minden jogosult tag után, aki a hálózatodba kerül, a generációs szintje alapján számított pontokat kapsz.
+Építsd és bővítsd ajánlói hálózatodat legfeljebb {0} generációs szintig, hogy pontáruházas (PM) jutalmakat szerezz. Minden jogosult tag után, aki a hálózatodba kerül, a generációs szintje alapján számított pontokat kapsz.
+Így szerezhetsz pontokat:
+[A(z) {0}. szintű generációig]
+{0} pont fejenként.
+{0}  pont fejenként.
+Így lehetsz csillagos pontgyűjtő a pontáruházban:
+Pontkövetelmény:
+Heti fizetés:
+Minél nagyobb a csapatod, annál több pontot szerezhetsz, és annál közelebb kerülsz a magasabb csillagszintekhez és a heti fizetéshez.
+{0} pont
+
+# ---- Assets ----
+Összes eszköz · USDT
+Aktív stratégiai eszközök
+Rugalmas tárca (kifizetés)
+Halmozott kereset
+Halmozott bevétel
+Halmozott
+Mai kereset
+Feltöltés
+Kifizetés
+Átutalás
+Bevételi naptár
+{0} kereset
+Ez a hónap
+Bevétel összetétele
+Hét
+Hónap
+Összes
+Stratégia + partnerek + admin
+Stratégia, partnerek, admin
+Stratégia, partnerek, jutalmak
+Teljes nyereség
+Stratégiai bevétel
+Csapatjutalék
+Adminjutalmak
+A mai kereset {0} USDT-t tartalmaz a stratégiai megbízásokból, {1} USDT-t a napi csapatjutalékból és {2} USDT admin bónuszt.
+Számlatörténet
+Stratégiai bevétel
+Napi stratégiai kereset
+Próbabevétel
+{0}. gen. partnerjutalék
+A(z) {0}. gen. partnerjutalmakat naponta írjuk jóvá
+Adminjutalom
+Bónusz
+Rugalmas → befizetési tárca
+Átutalás ide: UUID {0}
+Beérkezett innen: UUID {0}
+Kifizetés · {s}
+Befizetés · {s}
+Jóváírva
+Feldolgozás alatt
+Függőben
+Elutasítva
+Másik felhasználónak
+Tárcák között
+Címzett UUID
+{0} számjegyű UUID
+Összeg (USDT)
+Elérhető
+Max.
+A minimális átutalás másik felhasználónak {0} USDT.
+A minimális átutalás tárcák között {0} USDT.
+Minimális átutalás: {0} USDT másik felhasználónak, {1} USDT tárcák között
+Átutalás megerősítése
+Honnan
+Hová
+Rugalmas tárca
+Befizetési tárca
+Tárca kiválasztása
+Sikeres átutalás
+A minimális átutalási összeg {0} USDT
+Saját fiókodba nem utalhatsz
+Adj meg érvényes 7 számjegyű UUID-t
+Nincs elég egyenleg
+Add meg a pénzügyi jelszavadat
+{0} USDT elérhető
+{0} USDT stratégia + {1} USDT kifizetés
+Pénzeszközök megoszlása
+Rugalmas tárca útmutató:
+A rugalmas tárcában lévő pénz kereskedési, feladat-, napi, ajánlói, csapat- és egyéb, a platform szabályainak megfelelő jutalmakból származik.
+A rugalmas tárca egyenlege bármikor kifizethető (a B-Infinity kifizetési szabályai szerint).
+A rugalmas tárca pénze átutalható a stratégiai eszköztárcába meghatározott platformfunkciókhoz és vásárlásokhoz.
+A rugalmas tárcából bármikor kifizethetsz a csatolt kriptotárcádba.
+Aktív stratégiai eszköztárca:
+A felhasználó által befizetett pénz az aktív stratégiai eszköztárcába kerül, és előfizetések, tagságok, valamint stratégiai kereskedés vásárlására használható.
+A B-Infinity fenntartja a jogot, hogy szükség esetén módosítsa a tárcaszabályokat. A platform legfrissebb közleményei az irányadók.
+
+# ---- Deposit ----
+USDT befizetése
+Add meg a befizetés összegét
+Min. {0} USDT
+Összeg
+Tovább
+Feltöltési útmutató (digitális eszközök)
+A befizetési cím csak a kiválasztott hálózatot és pénznemet támogatja.
+Másold ki vagy olvasd be a megadott címet, és a megfelelő hálózaton és pénznemben fizess be.
+A fenti címre történő feltöltés után a hálózat csomópontjainak meg kell erősíteniük a tranzakciót, mielőtt a pénz a számládra kerül.
+A minimális feltöltési összeg {0} USDT. A befizetéseket a blokklánc-hálózatnak meg kell erősítenie, a jóváírás általában {1}-{2} percen belül megtörténik.
+USDT TRC{0} befizetés
+Befizetési cím
+Befizetési cím kimásolva
+Küldendő összeg
+cím
+Hálózat
+Csak ezen a hálózaton küldj:
+erre a címre. Más eszközök vagy hálózatok elvesznek.
+Lejár:
+A cím lejárt
+Új cím generálása
+Kifizettem
+Fizetés észlelve
+Hálózati megerősítésre vár
+Hálózati megerősítés
+Hálózat megerősítette
+Blokklánc-megerősítések kész
+Megerősítés
+Befizetésed megerősítése
+Megkaptuk a fizetési jelzést. A hálózat csomópontjai megerősítik a tranzakciót, általában {0}–{1} percen belül.
+Pénz jóváírva
+Jóváírás a számlán
+Jóváírva a számlán
+Sikeres befizetés
+Hozzáadva az aktív stratégiai eszközeidhez. Most elkezdheted a mai feladatot.
+Összesen fizetve
+Tranzakció hash
+Láncon belüli átutalás
+Adj meg befizetési összeget
+A minimális befizetés {0} USDT
+A befizetési lehetőségek még töltődnek
+Nincs elérhető befizetési hálózat
+Nem sikerült ellenőrizni a fizetést.
+A cím lejárta előtt nem érkezett fizetés
+Kimásolva
+
+# ---- Withdraw ----
+USDT kifizetése
+Kifizetés tárcába
+Tárcacím · USDT BEP{0} és TRC{1} hálózaton
+Cím beillesztése
+Fogadó cím
+Kifizetési összeg
+A tranzakciónkénti kifizetési összeg {0} USDT és {1} USDT között van.
+A tranzakciónkénti kifizetési összeg — USDT és {0} USDT között van.
+Kifizetési útmutató (digitális eszközök)
+A kifizetési kérelem beküldése előtt gondosan ellenőrizd az összeget, a díjakat, a fogadó címet és a blokklánc-hálózatot. A láncon megerősített tranzakció általában visszafordíthatatlan.
+A platform {0}% kifizetési GAS díjat számol fel.
+A kifizetéseket általában {0} - {1} órán belül feldolgozzuk.
+Ügyfélszolgálat: ha a kifizetés során problémába ütközöl, fordulj az ügyfélszolgálati központhoz. {0}/{1} online támogatást nyújtunk.
+Adj meg érvényes TRC20-címet
+Adj meg összeget
+Kérelem elküldve
+Kérelem elküldve · Ellenőrzés alatt
+Kifizetés ellenőrzés alatt
+Kérelmed az ellenőrző csapatnál van. A kifizetéseket általában {0}–{1} órán belül feldolgozzuk.
+Általában {0}–{1} órán belül
+Kérelem azonosító
+Elküldve a tárcádba
+Ennyit kapsz
+Kapott összeg
+Állapot
+Ellenőrzés alatt
+
+# ---- Profile ----
+UUID:
+UUID kimásolva
+Telefonszám kimásolva
+KYC ellenőrizve
+KYC nincs ellenőrizve
+KYC ellenőrzés alatt
+✓ KYC ellenőrizve
+Nincs ellenőrizve
+Ellenőrizve
+Személyazonosság ellenőrzése
+Igazold magad percek alatt
+KYC-ellenőrzés
+Bejelentkezési jelszó módosítása
+Jelenlegi jelszó
+Add meg a jelenlegi jelszót
+Új jelszó
+Új jelszó megerősítése
+Add meg újra az új jelszót
+Jelszó frissítése
+Bejelentkezési jelszó frissítve
+Az új jelszavak nem egyeznek
+Adj meg új jelszót
+Súgóközpont
+Rólunk
+Névjegy
+A B-Infinityről
+Kijelentkezés
+Kijelentkeztél
+Telegram-csatorna
+Telegram-támogatás
+WhatsApp-támogatás
+Hírek a Telegramon
+Írj ügyfélszolgálatunknak
+Személyes csevegés egy munkatárssal
+B-Infinity támogatás
+Online · személyes csevegés
+Támogatás online {0}/{1}
+CSEVEGJ VELÜNK
+Szia, itt a B-Infinity ügyfélszolgálata. Miben segíthetünk ma?
+Köszönjük, egy munkatárs megkapta az üzenetedet, és hamarosan válaszol.
+Írj üzenetet
+Szia
+WhatsApp megnyitása
+WhatsApp megnyitása…
+A B-Infinity Telegram-csatornájának megnyitása
+A(z) {s} link még nem érhető el
+Az ügyfélszolgálat hivatalos közleménye:
+Nyelv: {s}
+Hamarosan
+Küldetésközpont
+További tevékenységek, bónuszok és előnyök (feladatközpont)
+Én
+Te
+Módosítás
+Bezárás
+
+# ---- KYC ----
+{0}/{1}. lépés · Személyes adatok
+{0}/{1}. lépés · Okmányadatok
+Állampolgárság
+Név
+Teljes név (meg kell egyeznie az okmányon szereplővel)
+Ahogy az okmányon szerepel
+Okmány típusa
+Személyi igazolvány
+Útlevél
+Jogosítvány
+Okmányszám
+Add meg az okmányszámot
+A megfelelő okmányszám az ellenőrzés befejezéséhez.
+Okmány előlapja
+Okmány hátlapja
+Koppints a feltöltéshez
+Következő lépés
+Küldés
+Beküldés ellenőrzésre
+Ellenőrzésre beküldve
+Beküldés után csapatunk kézzel ellenőrzi az okmányaidat. Az ellenőrzés {0} órán belül lezárul.
+Ellenőrzés {0} órán belül
+Csapatunk {0} órán belül ellenőrzi az okmányaidat. Jóváhagyás után az ellenőrzött címke megjelenik a profilodon.
+Személyazonosságod ellenőrizve. Az ellenőrzött címke most már látható a profilodon.
+KYC indítása
+Add meg a teljes neved
+Add meg az okmányszámot
+A folytatáshoz töltsd fel mindkét fotót
+Személyazonosság ellenőrzése:
+Csak ezt kell megadnod:
+
+# ---- Help center ----
+Hogyan működik a B-Infinity
+Hogyan lehetsz a B-Infinity hatékony felhasználója
+Ha ${0} összeggel töltöd fel B-Infinity fiókodat, azonnal érvényes taggá válsz.
+Az érvényes felhasználók tartósan használhatják a stratégiai kereskedést, és jogosultak a kifizetésre.
+Jogosult leszel közösségi csapat létrehozására.
+Érvényes tagsági előfizetés:
+Érvényes előfizető az a felhasználó, aki sikeresen előfizetett, és még az aktív előfizetési időszakban van. A csapatadatokba és a kapcsolódó kereseti statisztikákba csak érvényes előfizetéssel rendelkező felhasználók számítanak bele.
+Mik a B-Infinity bevételi forrásai?
+A B-Infinity bevétele együtt mozog a felhasználókéval, és minden bevételünk a kereskedési piacról származik. Az intelligens stratégiai rendszerrel segítjük a felhasználókat nyereséghez a kriptopiacon, miközben a B-Infinity is megkapja a megfelelő hozamot.
+Pontáruházas beváltás:
+Biztonsági tipp:
+
+# ---- About us ----
+RÓLUNK
+A B-Infinity áttekintése
+A B-Infinity pénzügyi kereskedési platform, amely modern technológiával és felhasználóbarát kereskedési környezettel biztosít hozzáférést a globális pénzügyi piacokhoz. Platformunk egyszerűsíti a kereskedést azzal, hogy a piaci információkat, kereskedési eszközöket és különféle pénzügyi instrumentumokat egy helyen gyűjti össze.
+A piackutatásra, a technológiai kereskedési megoldásokra és a platform folyamatos fejlesztésére összpontosítunk, hogy segítsünk a felhasználóknak megérteni a piaci mozgásokat és megalapozottabb döntéseket hozni. Hisszük, hogy az átláthatóság, a megbízhatóság és a felelős kockázatkezelés elengedhetetlen a felhasználóinkkal való hosszú távú kapcsolathoz.
+Küldetésünk
+Küldetésünk egy megbízható, technológiára épülő pénzügyi kereskedési platform fejlesztése a globális piacok felhasználói számára.
+Olyan platformot szeretnénk nyújtani, ahol a felhasználók hozzáférnek az elérhető pénzügyi eszközökhöz, követik a piaci mozgásokat, és kényelmesebben használják a modern kereskedési eszközöket. A megbízhatóságra, az átlátható információkra és a felelős kereskedésre összpontosítva olyan környezetet teremtünk, ahol mindenki a saját céljai és kockázattűrése szerint dönt.
+Hisszük, hogy a modern kereskedési technológiához való hozzáférést világos információknak, felelős gyakorlatnak és a felhasználói érdekek védelmének kell kísérnie szolgáltatásaink keretein belül.
+Kereskedési termékek
+Kínálatunk a fő pénzügyi piacokra összpontosít, köztük a devizapiacra, a kriptovalutákra és kiválasztott globális indexekre, a termékek elérhetőségétől és a regionális követelményektől függően.
+Kriptovaluta-kereskedés
+Kriptokínálatunk a fő digitális eszközöket és kereskedési párokat tartalmazza, például:
+Az elérhető kereskedési párok és piaci feltételek a platform elérhetőségétől függően változhatnak.
+Devizapiac és globális indexek
+Ahol elérhető, a felhasználók kiválasztott devizapárokhoz és fő globális indexekhez férhetnek hozzá, követhetik a különböző piacokat és diverzifikálhatják stratégiáikat.
+A B-Infinity célja, hogy egyetlen platformon keresztül biztosítson hozzáférést sokféle pénzügyi piachoz. Ahelyett, hogy különböző szolgáltatásoknál külön fiókokat kellene kezelni, platformunk kényelmes módot kínál több instrumentum egy helyen történő felfedezésére.
+Technológiai és kereskedési előnyök
+A B-Infinity modern kereskedési technológiát és piacfigyelő eszközöket használ az árfolyammozgások elemzésére, a lehetőségek felismerésére és a hatékony végrehajtás támogatására.
+Technológiai megközelítésünk része:
+Automatizált kereskedési megoldások:
+Előre meghatározott kereskedési szabályok és szisztematikus végrehajtás a folyamatos kézi beavatkozás csökkentésére.
+Valós idejű piacfigyelés:
+A piaci mozgások és árváltozások követése a kereskedési lehetőségek felismeréséhez.
+Kockázatkezelés:
+Megfelelő kereskedési kontrollok és megfigyelési folyamatok a kitettség kezelésére volatilis időszakokban.
+Likviditáskezelés:
+Az elérhető piaci likviditás figyelése a hatékony végrehajtás érdekében.
+Végrehajtási hatékonyság:
+Megbízható megbízásfeldolgozás változó piaci körülmények között, az elérhető likviditástól és infrastruktúrától függően.
+A pénzügyi piacok természetüknél fogva kiszámíthatatlanok. Az automatizált kereskedési eszközök nem garantálnak nyereséget, és nem zárják ki a veszteséget. A felelős megközelítésnek egyensúlyt kell teremtenie a lehetőségek keresése és a kockázat világos megértése között.
+Célunk
+Célunk, hogy a technológia és a jól strukturált kereskedési környezet révén a pénzügyi kereskedés elérhetőbb, érthetőbb és hatékonyabb legyen.
+Tudjuk, hogy a piaci körülmények gyorsan változhatnak. Ezért megközelítésünk a fegyelmezett kereskedést, a hatékony végrehajtást és a kockázattudatosságot helyezi előtérbe a garantált hozam ígérete helyett.
+A B-Infinity elkötelezett a folyamatos innováció, a felhasználóközpontú szolgáltatások és a felelős platformfejlesztés mellett. Tartós bizalmat szeretnénk építeni világos kommunikációval, a kereskedési élmény javításával, valamint az átláthatóság és a kockázattudatosság középpontba helyezésével.
+Ezekkel az elvekkel egy elérhetőbb és tájékozottabb digitális pénzügyi ökoszisztémához szeretnénk hozzájárulni.
+
+# ---- Maintenance ----
+Ütemezett karbantartás
+Frissítjük a B-Infinityt
+A megbízások és befizetések szünetelnek, amíg fejlesztjük a szervereinket. Eszközeid biztonságban vannak, semmi sem vész el.
+Becsült hátralévő idő
+Karbantartási oldal előnézete
+Kilépés a karbantartási előnézetből
+Másodperc
+
+# ---- Market (coin detail) ----
+Utolsó ár
+Piaci kapitalizáció
+Forgalom {0}ó
+{0}ó maximum
+{0}ó minimum
+Vétel
+Eladás
+Húzd a vételhez
+Húzd az eladáshoz
+Húzd a BTC vételéhez
+Megbízás teljesült
+Vásároltál
+Eladtál
+Megtekintés
+Ár
+Nyereség
+Kedvencek
+Emelkedők
+Csökkenők
+elmúlt óra
+elmúlt hét
+elmúlt hónap
+elmúlt év
+
+# ---- Messages ----
+Fiók sikeresen létrehozva
+Jelentkezz be újra
+Jelentkezz be újra.
+Sikertelen bejelentkezés. Próbáld újra.
+A szerver nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra.
+Hiba történt. Próbáld újra.
+Ez a fiók nem aktív. Fordulj az ügyfélszolgálathoz.
+A megbízást nem sikerült leadni. Próbáld újra.
+Hibás ellenőrző kód
+Adj meg érvényes telefonszámot
+Adj meg bejelentkezési jelszót
+Adj meg pénzügyi jelszót (csak számok)
+Biztonságod érdekében a bejelentkezési jelszavakat ügyfélszolgálatunk állítja vissza. Írj az ügyfélszolgálatnak, és ellenőrizzük a fiókodat.
+Elfelejtett jelszó
+Ügyfélszolgálat elérése
+OK
+
+# ---- Short labels ----
+Partnereim
+Termékkínálat
+{0} generáció
+Minimum {0}
+· Megbízási összeg
+TRC{0} és BEP{1}, gyors jóváírás
+A rugalmas tárca és a stratégiai eszköztárca más-más célt szolgál. Használd őket az igényeid szerint.
+Lejár: {0}:{1}
+Erre a címre csak {s}-t küldj a(z) {t} hálózaton. Más eszközök vagy hálózatok elvesznek.

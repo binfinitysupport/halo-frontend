@@ -1,0 +1,674 @@
+# Indonesian (Bahasa Indonesia) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Buat akun
+Daftar untuk mulai di B-Infinity
+Nomor telepon
+Masukkan nomor telepon
+Email
+Masukkan email yang valid
+Kata sandi masuk
+Karakter apa saja
+Kata sandi dana
+Hanya angka
+Kode undangan
+Masukkan kode undangan
+Terisi otomatis dari tautan undangan
+Kode verifikasi
+Masukkan kode
+Saya menyetujui
+Perjanjian Layanan
+dan
+Kebijakan Privasi
+Ketentuan Penggunaan
+Daftar sekarang
+Sudah punya akun?
+Masuk sekarang
+Masuk
+Kata sandi
+Masukkan kata sandi
+Ingat akun
+Lupa kata sandi?
+Belum punya akun?
+Dengan masuk, saya menyetujui ketentuan B-Infinity
+Cari negara atau kode
+Pilih negara / wilayah
+Pilih kewarganegaraan
+Gmail
+
+# ---- Header, navigation ----
+Beranda
+Langganan
+Strategi
+Mitra
+Aset
+Profil
+Dukungan
+Bahasa
+Layanan pelanggan
+Memuat…
+Kembali ke profil
+
+# ---- Home ----
+Saldo strategi aktif · USDT
+hari ini
+{0}% hari ini
+Selamat datang di platform B-Infinity
+Selamat datang di B-Infinity — selesaikan KYC untuk membuka penarikan
+Acara airdrop: pengembalian {0} USDT sedang berlangsung
+Pengguna {0} {1}****{2} menyetor {3} USDT
+DEPOSIT
+Deposit USDT {0}/{1}
+Kredit cepat TRC{0} & BEP{1}
+Jaringan TRC{0}, kredit cepat
+TOKO POIN
+Tukarkan poin dengan hadiah
+REFERAL
+Undang teman, raih penghasilan dari {0} generasi
+TETAP TERHUBUNG
+Berita dan pengumuman resmi
+KEAMANAN
+Staf resmi tidak akan pernah meminta kata sandi, kode verifikasi, atau kunci privat dompet Anda.
+Deposit
+Tambahkan USDT, USDC, atau ETH melalui jaringan BEP{0}.
+Dana dikreditkan {0}/{1}.
+Tarik
+Ke dompet kripto Anda
+Log order
+Catatan order strategi Anda
+Ajak teman
+Salin tautan referal Anda
+Salin tautan referal
+Undang teman · Salin tautan
+Mitra tepercaya
+Sejak hari pertama
+ACARA AIRDROP
+Acara airdrop
+Pengembalian untuk semua pengguna
+Sebagai ucapan terima kasih kepada komunitas, B-Infinity mengembalikan {0} USDT. Selesaikan KYC dan lakukan satu deposit sebelum {1} Okt untuk ikut serta. Hadiah dikreditkan ke dompet Fleksibel Anda.
+Gabung sekarang
+BARU · {0}
+Undang sekarang
+STRATEGI HARIAN
+Mulai strategi
+Lewati
+Pelajari lebih lanjut
+Undang teman, raih bersama
+Bagikan tautan Anda. Anda mendapat komisi setiap kali teman yang Anda undang melakukan deposit, serta komisi tim harian hingga {0}% di {1} generasi.
+ID referal
+Tautan referal Anda
+Salin tautan
+Tautan referal berhasil disalin ke papan klip
+Kode undangan disalin
+Gabung B-Infinity
+MELAMPAUI BATAS.
+MELAMPAUI KEMUNGKINAN.
+Animasi pembuka
+Video proyek akan ditambahkan dari panel admin
+
+# ---- Subscription ----
+Level keanggotaan
+KEANGGOTAAN STRATEGI
+UJI COBA GRATIS
+Masuk gratis
+Uji coba gratis
+Gratis
+Terkunci
+Aktif
+Selesai
+Siap dibeli
+Penuhi syarat untuk membeli
+Tingkat hasil
+Order
+{0}/hari
+{0} kali
+Syarat naik level
+Syarat naik level: tidak ada
+Tidak ada syarat naik level
+{0} dari {1} terpenuhi
+Syarat
+Saldo akun
+Saldo akun ({0} ~ {1})
+Total deposit
+Undangan mitra
+Sedang berjalan
+✓ Terpenuhi
+Progres saat ini
+Manfaat level
+Manfaat level uji coba
+Batas transaksi (USDT)
+Order harian
+Jumlah order harian
+Jumlah masuk (USDT)
+GAS penarikan
+Batas per penarikan (USDT)
+Jumlah penarikan bulanan
+Strategi uji coba pengguna. Tidak ada syarat naik level.
+Beli {0}
+Beli {0} dulu
+Silakan beli {0} dulu
+Aktif · Ke Strategi
+Uji coba gratis selesai
+Selesaikan uji coba gratis
+Anda {0}
+Anda punya {0} strategi aktif
+Naik dari {0} ke {1}
+Hasil lebih tinggi dan server lebih cepat
+Konfirmasi pembelian
+Semua syarat terpenuhi. Tambahkan {0} ke langganan Anda: {1} order harian dengan hasil {2}% ~ {3}%. Berjalan bersama paket aktif Anda lainnya di Strategi.
+Penuhi semua syarat naik level dulu
+{0} diaktifkan
+Keanggotaan
+Pengguna biasa
+
+# ---- Strategy ----
+Order strategi harian
+Profit strategi hari ini
+Order hari ini
+{0} dari {1} siap
+{0} order siap
+{0} order siap
+Semua order selesai
+Strategi aktif
+Langganan Anda
+{0} paket · geser
+{0} paket · geser
+Belum ada langganan yang terbuka
+Buka langganan {0} - {1} untuk memulai order strategi harian.
+Lihat langganan
+Tambahkan {0} untuk hasil {1}% ~ {2}%, jumlah order lebih besar, dan server lebih cepat.
+{0} siap dibeli: tambahkan untuk hasil {1}% ~ {2}%, jumlah order lebih besar, dan server lebih cepat.
+Order terbaru
+Lihat semua
+Siap dibuat
+Buat
+Order sekarang
+Order sekali
+Order uji coba sekali
+Order berikutnya tersedia dalam
+Order berikutnya dalam
+Order berikutnya dalam {s}
+{0}: order berikutnya dalam {s}
+Jumlah order
+Perk. profit
+Pilih server
+Pilih server
+Pilih server dulu
+Standar · siklus {0} menit
+Dikurangi {0} detik
+Server ini sibuk, pilih yang lain
+Buka {0} untuk memakai server {1}
+Optimal
+Sedang
+Sibuk
+Order uji coba gratis sudah selesai
+Menghubungkan ke
+Menjalankan strategi
+Mencatat profit
+Order selesai
+Profit berhasil dicatat
+Dikreditkan ke dompet Fleksibel Anda
+Siklus strategi
+Tingkat hasil diterapkan
+Lihat tagihan
+Selesai
+ID order
+Order strategi · {0} · Server{1}
+Pendapatan uji coba
+Pendapatan bersih
+Total pendapatan
+Biaya platform
+Tanggal mulai
+Tanggal selesai
+Belum ada order. Buat order pertama Anda dari Strategi.
+
+# ---- Partners ----
+UKURAN JARINGAN
+Mitra efektif
+Efektif
+Total mitra efektif
+{0}% penyetor level {1}
+Kode undangan saya
+Statistik mitra
+Mitra baru hari ini
+Penyetor baru hari ini
+Total komisi pribadi mitra
+Total deposit mitra
+Total poin ditukar
+Anggota per generasi
+Generasi {0}
+Generasi
+Anggota efektif (semua)
+Volume struktur
+Hadiah mitra harian
+Hadiah mitra harian ke dompet Anda
+Daftar tim ·
+anggota
+dalam tim
+Terdaftar
+Jumlah deposit
+Level {0}
+Kerja sama agensi
+Aliansi agensi
+Gaji
+Program Gaji Tetap Kepemimpinan
+USDT/bln
+{0} mitra aktif
+Dengan membagikan tautan undangan akun B-Infinity Anda dan merekrut {0} mitra yang mengaktifkan akun, Anda akan dipromosikan ke Program Gaji Kepemimpinan oleh B-Infinity. Anda akan menerima gaji bulanan tetap sebesar {1} USDT.
+Catatan:
+Mitra yang berhasil merekrut lebih dari {0} anggota aktif melalui tautan undangan berhak atas gaji kepemimpinan bulanan yang lebih tinggi, sesuai kinerja rekrutmen mereka.
+Syarat aktivitas bulanan:
+Setelah menerima gaji bulan pertama, anggota wajib mengundang minimal {0} mitra valid baru setiap bulan agar tetap berhak atas gaji kepemimpinan bulanan.
+Mengerti
+
+# ---- Six-tier distribution (Agency) ----
+Mekanisme Komisi Distribusi Enam Tingkat
+Untuk mempromosikan aplikasi B-Infinity dengan cepat, memperkuat kesadaran dan reputasi merek B-Infinity di industri kripto dan AI, serta menarik lebih banyak pengguna, B-Infinity menerapkan model distribusi enam tingkat. Model ini dirancang untuk memperluas basis pengguna dengan memberi hadiah kepada agen atas profit grid trading otomatis harian yang dihasilkan jaringan referal mereka.
+Bagaimana Sistem Distribusi Enam Tingkat Bekerja?
+Saat Anda mengundang Teman A, dan setiap teman berikutnya mengundang orang lain dalam rantai referal, Anda dapat membangun tim enam tingkat yang terdiri dari Teman A, B, C, D, E, dan F.
+Jika keenam teman menyelesaikan aktivitas grid trading otomatis harian dan menghasilkan profit yang memenuhi syarat, Anda dapat menerima komisi agen dari setiap level dengan tarif berikut:
+{0}. Level {1} – Komisi {2}%
+Level {0} – Teman A
+Level {0} – Teman B
+Level {0} – Teman C
+Level {0} – Teman D
+Level {0} – Teman E
+Level {0} – Teman F
+Total enam tarif
+di semua level
+Mekanisme komisi distribusi enam tingkat bekerja sebagai berikut:
+Level {0}:
+Saat Anda memakai tautan referal untuk mengundang teman A bergabung ke B-Infinity, Anda menerima {0}% dari profit grid trading otomatis harian Teman A sebagai komisi referal.
+Saat Teman A memakai tautan referalnya untuk mengundang Teman B bergabung ke B-Infinity, Anda menerima {0}% dari profit grid trading otomatis harian Teman B sebagai komisi agen Level {1}.
+Saat Teman B memakai tautan referalnya untuk mengundang Teman C bergabung ke B-Infinity, Anda menerima {0}% dari profit grid trading otomatis harian Teman C sebagai komisi agen Level {1}.
+Saat Teman C memakai tautan referalnya untuk mengundang Teman D bergabung ke B-Infinity, Anda menerima {0}% dari profit grid trading otomatis harian Teman D sebagai komisi agen Level {1}.
+Saat Teman D memakai tautan referalnya untuk mengundang Teman E bergabung ke B-Infinity, Anda menerima {0}% dari profit grid trading otomatis harian Teman E sebagai komisi agen Level {1}.
+Saat Teman E memakai tautan referalnya untuk mengundang Teman F bergabung ke B-Infinity, Anda menerima {0}% dari profit grid trading otomatis harian Teman F sebagai komisi agen Level {1}.
+Total enam tarif komisi adalah {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+Artinya, Anda dapat memperoleh komisi dari profit grid trading otomatis harian yang memenuhi syarat dari anggota di keenam level referal, sesuai tarif komisi yang berlaku untuk tiap level.
+Penjelasan penting:
+Tarif komisi total {0}% adalah jumlah dari enam tarif per level. Ini tidak berarti Anda menerima {1}% dari profit setiap anggota. Profit yang memenuhi syarat dari setiap anggota dikenai tarif komisi sesuai level referalnya.
+Tentang agen platform:
+Teman
+
+# ---- Points mall ----
+Toko poin
+Penukaran Toko Poin
+TOTAL POIN DIPEROLEH
+{0} / {1} PM
+{0} PM menuju Bintang {1} · {2} USDT/minggu
+Level tertinggi tercapai
+Belum menjadi Bintang
+Bintang {0}
+Kolektor poin Bintang {0}
+Bintang
+Minggu ini
+Mitra tim
+Dari level {0}
+Raih hadiah Toko Poin
+Raih poin dengan membangun tim
+Bangun dan kembangkan jaringan referal Anda hingga {0} generasi untuk meraih hadiah Toko Poin (PM). Anda menerima poin untuk setiap anggota yang memenuhi syarat di jaringan Anda, dihitung berdasarkan level generasinya.
+Bangun dan kembangkan jaringan referal Anda hingga {0} level generasi untuk meraih hadiah Toko Poin (PM). Anda menerima poin untuk setiap anggota yang memenuhi syarat di jaringan Anda, dihitung berdasarkan level generasinya.
+Cara pengguna mendapatkan poin:
+[Hingga generasi level {0}]
+{0} poin per orang.
+{0}  poin per orang.
+Cara menjadi kolektor poin Bintang di Penukaran Toko Poin:
+Syarat poin:
+Gaji mingguan:
+Semakin besar tim Anda, semakin banyak poin yang bisa Anda raih dan semakin dekat Anda dengan level Bintang yang lebih tinggi serta gaji mingguan.
+{0} poin
+
+# ---- Assets ----
+Total aset · USDT
+Aset strategi aktif
+Dompet Fleksibel (penarikan)
+Penghasilan kumulatif
+Pendapatan kumulatif
+Kumulatif
+Penghasilan hari ini
+Isi ulang
+Penarikan
+Transfer
+Kalender pendapatan
+Penghasilan {0}
+Bulan ini
+Komposisi pendapatan
+Minggu
+Bulan
+Semua
+Strategi + mitra + admin
+Strategi, mitra, admin
+Strategi, mitra, hadiah
+Profit keseluruhan
+Pendapatan strategi
+Komisi tim
+Hadiah admin
+Penghasilan hari ini mencakup {0} USDT dari Order Strategi, {1} USDT dari komisi tim harian, dan bonus admin {2} USDT.
+Riwayat tagihan
+Pendapatan strategi
+Penghasilan strategi harian
+Penghasilan pendapatan uji coba
+Komisi mitra Gen {0}
+Hadiah mitra Gen {0} dikreditkan setiap hari
+Hadiah admin
+Bonus
+Fleksibel → Dompet deposit
+Transfer ke UUID {0}
+Diterima dari UUID {0}
+Penarikan · {s}
+Deposit · {s}
+Dikreditkan
+Diproses
+Tertunda
+Ditolak
+Ke pengguna lain
+Antar dompet
+UUID penerima
+UUID {0} digit
+Jumlah (USDT)
+Tersedia
+Maks
+Transfer minimum ke pengguna lain adalah {0} USDT.
+Transfer minimum antar dompet adalah {0} USDT.
+Transfer minimum: {0} USDT ke pengguna lain, {1} USDT antar dompet
+Konfirmasi transfer
+Dari
+Ke
+Dompet Fleksibel
+Dompet deposit
+Pilih dompet
+Transfer berhasil
+Jumlah transfer minimum adalah {0} USDT
+Anda tidak dapat mentransfer ke akun sendiri
+Masukkan UUID 7 digit yang valid
+Saldo tidak cukup
+Masukkan kata sandi dana Anda
+{0} USDT tersedia
+{0} USDT Strategi + {1} USDT Penarikan
+Distribusi dana
+Panduan Dompet Fleksibel:
+Dana di Dompet Fleksibel berasal dari hadiah trading, hadiah tugas, hadiah harian, hadiah referal, hadiah tim, dan hadiah lain yang sesuai aturan platform.
+Saldo Dompet Fleksibel dapat ditarik kapan saja (sesuai aturan penarikan B-Infinity).
+Dana di Dompet Fleksibel dapat ditransfer ke Dompet Aset Strategi untuk fitur dan pembelian tertentu di platform.
+Anda dapat menarik dana dari Dompet Fleksibel ke dompet kripto yang tertaut kapan saja.
+Dompet Aset Strategi Aktif:
+Dana yang disetor pengguna dialokasikan ke Dompet Aset Strategi Aktif dan dapat digunakan untuk membeli Langganan, Keanggotaan, dan Trading Strategi.
+B-Infinity berhak memperbarui aturan dompet bila diperlukan. Pengumuman platform terbaru yang berlaku.
+
+# ---- Deposit ----
+Deposit USDT
+Masukkan jumlah deposit
+Min. {0} USDT
+Jumlah
+Lanjut
+Petunjuk isi ulang (aset digital)
+Alamat deposit hanya mendukung jaringan dan mata uang yang sedang dipilih.
+Salin atau pindai alamat yang diberikan, lalu lakukan deposit dengan jaringan dan mata uang yang benar.
+Setelah isi ulang ke alamat di atas, transaksi perlu dikonfirmasi oleh seluruh node jaringan sebelum dana dikreditkan ke akun Anda.
+Jumlah isi ulang minimum adalah {0} USDT. Deposit memerlukan konfirmasi jaringan blockchain dan biasanya dikreditkan dalam {1}-{2} menit.
+Deposit USDT TRC{0}
+Alamat deposit
+Alamat deposit disalin
+Jumlah yang dikirim
+alamat
+Jaringan
+Kirim hanya melalui jaringan
+ke alamat ini. Aset atau jaringan lain akan hilang.
+Kedaluwarsa dalam
+Alamat kedaluwarsa
+Buat alamat baru
+Saya sudah membayar
+Pembayaran terdeteksi
+Menunggu konfirmasi jaringan
+Konfirmasi jaringan
+Jaringan terkonfirmasi
+Konfirmasi blockchain selesai
+Mengonfirmasi
+Mengonfirmasi deposit Anda
+Kami menerima sinyal pembayaran. Node jaringan sedang mengonfirmasi transaksi, biasanya dalam {0}–{1} menit.
+Dana dikreditkan
+Kreditkan ke akun
+Dikreditkan ke akun
+Deposit berhasil
+Ditambahkan ke aset strategi aktif Anda. Anda bisa memulai tugas hari ini sekarang.
+Total dibayar
+Hash transaksi
+Transfer on-chain
+Masukkan jumlah deposit
+Deposit minimum adalah {0} USDT
+Opsi deposit masih dimuat
+Tidak ada jaringan deposit yang tersedia
+Tidak dapat memeriksa pembayaran.
+Tidak ada pembayaran yang diterima sebelum alamat kedaluwarsa
+Disalin
+
+# ---- Withdraw ----
+Tarik USDT
+Penarikan ke dompet
+Alamat dompet · USDT via BEP{0} & TRC{1}
+Tempel alamat
+Alamat penerima
+Jumlah penarikan
+Jumlah penarikan per transaksi adalah {0} USDT hingga {1} USDT.
+Jumlah penarikan per transaksi adalah — USDT hingga {0} USDT.
+Petunjuk penarikan (aset digital)
+Sebelum mengajukan penarikan, periksa dengan cermat jumlah penarikan, biaya transaksi, alamat penerima, dan jaringan blockchain. Setelah dikonfirmasi on-chain, transaksi umumnya tidak dapat dibatalkan.
+Platform mengenakan biaya GAS penarikan {0}%.
+Penarikan biasanya diproses dalam {0} - {1} jam.
+Layanan pelanggan: jika Anda mengalami masalah saat penarikan, hubungi pusat layanan pelanggan. Kami menyediakan dukungan online {0}/{1}.
+Masukkan alamat TRC20 yang valid
+Masukkan jumlah
+Permintaan dikirim
+Permintaan dikirim · Sedang ditinjau
+Penarikan sedang ditinjau
+Permintaan Anda sedang diproses tim peninjau kami. Penarikan biasanya diproses dalam {0}–{1} jam.
+Biasanya dalam {0}–{1} jam
+ID permintaan
+Dikirim ke dompet Anda
+Anda akan menerima
+Anda menerima
+Status
+Sedang ditinjau
+
+# ---- Profile ----
+UUID:
+UUID disalin
+Nomor telepon disalin
+KYC terverifikasi
+KYC belum terverifikasi
+KYC sedang ditinjau
+✓ KYC terverifikasi
+Belum terverifikasi
+Terverifikasi
+Verifikasi identitas
+Verifikasi identitas Anda dalam hitungan menit
+Verifikasi KYC
+Ubah kata sandi masuk
+Kata sandi saat ini
+Masukkan kata sandi saat ini
+Kata sandi baru
+Konfirmasi kata sandi baru
+Masukkan ulang kata sandi baru
+Perbarui kata sandi
+Kata sandi masuk diperbarui
+Kata sandi baru tidak cocok
+Masukkan kata sandi baru
+Pusat bantuan
+Tentang kami
+Tentang
+Tentang B-Infinity
+Keluar
+Anda telah keluar
+Kanal Telegram
+Dukungan Telegram
+Dukungan WhatsApp
+Kabar terbaru di Telegram
+Kirim pesan ke tim dukungan
+Obrolan langsung dengan agen
+Dukungan B-Infinity
+Online · obrolan langsung
+Tim dukungan online {0}/{1}
+CHAT DENGAN KAMI
+Halo, ini Dukungan B-Infinity. Ada yang bisa kami bantu hari ini?
+Terima kasih, agen telah menerima pesan Anda dan akan segera membalas.
+Ketik pesan
+Halo
+Buka WhatsApp
+Membuka WhatsApp…
+Membuka kanal Telegram B-Infinity
+Tautan {s} belum tersedia
+Pemberitahuan resmi layanan pelanggan:
+Bahasa: {s}
+Segera hadir
+Pusat misi
+Menyediakan aktivitas, bonus, dan manfaat tambahan (pusat tugas)
+Saya
+Anda
+Ubah
+Tutup
+
+# ---- KYC ----
+Langkah {0} dari {1} · Data pribadi
+Langkah {0} dari {1} · Data dokumen
+Kewarganegaraan
+Nama
+Nama lengkap (harus sesuai dengan dokumen identitas)
+Sesuai yang tertera di dokumen
+Jenis dokumen
+KTP
+Paspor
+SIM
+Nomor dokumen
+Masukkan nomor identitas Anda
+Nomor identitas terkait untuk menyelesaikan verifikasi.
+Bagian depan dokumen
+Bagian belakang dokumen
+Ketuk untuk mengunggah
+Langkah berikutnya
+Kirim
+Kirim untuk ditinjau
+Dikirim untuk ditinjau
+Setelah dikirim, tim kami meninjau dokumen Anda secara manual. Peninjauan selesai dalam {0} jam.
+Ditinjau dalam {0} jam
+Tim kami akan meninjau dokumen Anda dalam {0} jam. Label terverifikasi akan muncul di profil Anda setelah disetujui.
+Identitas Anda telah terverifikasi. Label terverifikasi kini tampil di profil Anda.
+Mulai KYC
+Masukkan nama lengkap Anda
+Masukkan nomor dokumen Anda
+Unggah kedua foto untuk melanjutkan
+Verifikasi identitas:
+Anda hanya perlu menyediakan:
+
+# ---- Help center ----
+Cara kerja B-Infinity
+Cara menjadi pengguna efektif B-Infinity
+Saat Anda mengisi akun B-Infinity sebesar ${0}, Anda langsung menjadi anggota valid.
+Pengguna valid dapat memakai trading strategi secara permanen dan berhak melakukan penarikan.
+Nikmati hak untuk membentuk tim komunitas.
+Langganan anggota valid:
+Pelanggan valid adalah pengguna yang telah berhasil berlangganan dan masih berada dalam masa langganan aktif. Hanya pengguna dengan status langganan valid yang dihitung dalam data tim dan statistik penghasilan terkait.
+Apa saja sumber pendapatan B-Infinity?
+Penghasilan B-Infinity sejalan dengan penghasilan pengguna, dan setiap penghasilan kami berasal dari pasar. Melalui sistem strategi cerdas, kami membantu pengguna meraih profit di pasar kripto, sementara B-Infinity juga menerima imbal hasil yang sesuai.
+Penukaran Toko Poin:
+Tips keamanan:
+
+# ---- About us ----
+TENTANG KAMI
+Sekilas tentang B-Infinity
+B-Infinity adalah platform trading keuangan yang berfokus memberi pengguna akses ke pasar keuangan global melalui teknologi modern dan lingkungan trading yang mudah digunakan. Platform kami menyederhanakan trading dengan menyatukan informasi pasar, alat trading, dan berbagai instrumen keuangan di satu tempat.
+Kami berfokus pada riset pasar, solusi trading berbasis teknologi, dan pengembangan platform berkelanjutan untuk membantu pengguna memahami pergerakan pasar dan membuat keputusan yang lebih tepat. Kami percaya transparansi, keandalan, dan manajemen risiko yang bertanggung jawab adalah kunci hubungan jangka panjang dengan pengguna.
+Misi kami
+Misi kami adalah mengembangkan platform trading keuangan yang andal dan berbasis teknologi untuk melayani pengguna di pasar global.
+Kami ingin menyediakan platform tempat pengguna dapat mengakses instrumen keuangan yang tersedia, memantau pergerakan pasar, dan memakai alat trading modern dengan lebih nyaman. Dengan fokus pada keandalan, informasi transparan, dan praktik trading yang bertanggung jawab, kami menciptakan lingkungan di mana setiap orang mengambil keputusan sesuai tujuan dan toleransi risikonya.
+Kami percaya akses ke teknologi trading modern harus disertai informasi yang jelas, praktik yang bertanggung jawab, dan komitmen melindungi kepentingan pengguna dalam batas layanan kami.
+Produk trading
+Penawaran kami berfokus pada pasar keuangan utama, termasuk valuta asing, mata uang kripto, dan indeks pasar global pilihan, tergantung ketersediaan produk dan ketentuan regional yang berlaku.
+Trading kripto
+Penawaran kripto kami mencakup aset digital utama dan pasangan trading, seperti:
+Pasangan trading yang tersedia dan kondisi pasar dapat berbeda tergantung ketersediaan platform.
+Valuta asing dan indeks global
+Jika tersedia, pengguna dapat mengakses pasangan valuta asing dan indeks global utama pilihan, untuk mengikuti berbagai pasar dan mendiversifikasi strategi trading.
+B-Infinity ingin memberikan akses ke beragam pasar keuangan melalui satu platform. Alih-alih mengelola akun terpisah di berbagai layanan, platform kami menawarkan cara praktis untuk menjelajahi banyak instrumen di satu tempat.
+Keunggulan teknologi dan trading
+B-Infinity memakai teknologi trading modern dan alat pemantauan pasar untuk menganalisis pergerakan harga, mengenali peluang trading, dan mendukung eksekusi yang efisien.
+Pendekatan berbasis teknologi kami mencakup:
+Solusi trading otomatis:
+Aturan trading yang telah ditetapkan dan proses eksekusi sistematis untuk mengurangi kebutuhan intervensi manual terus-menerus.
+Pemantauan pasar real-time:
+Melacak pergerakan pasar dan perubahan harga untuk membantu mengenali peluang trading.
+Manajemen risiko:
+Menerapkan kontrol trading dan proses pemantauan yang sesuai untuk mengelola eksposur saat pasar bergejolak.
+Manajemen likuiditas:
+Memantau likuiditas pasar yang tersedia untuk mendukung eksekusi yang efisien.
+Efisiensi eksekusi:
+Pemrosesan order yang andal dalam kondisi pasar yang berubah, tergantung likuiditas dan infrastruktur pasar yang tersedia.
+Pasar keuangan pada dasarnya tidak dapat diprediksi. Alat trading otomatis tidak dapat menjamin profit atau menghilangkan kemungkinan rugi. Pendekatan trading yang bertanggung jawab harus menyeimbangkan pencarian peluang dengan pemahaman risiko yang jelas.
+Tujuan kami
+Tujuan kami adalah membuat trading keuangan lebih mudah diakses, dipahami, dan efisien melalui teknologi dan lingkungan trading yang terstruktur dengan baik.
+Kami menyadari kondisi pasar dapat berubah dengan cepat. Karena itu pendekatan kami menekankan disiplin trading, eksekusi efisien, dan kesadaran risiko, bukan janji imbal hasil yang dijamin.
+B-Infinity berkomitmen pada inovasi berkelanjutan, layanan yang berfokus pada pengguna, dan pengembangan platform yang bertanggung jawab. Kami ingin membangun kepercayaan jangka panjang dengan berkomunikasi secara jelas, meningkatkan pengalaman trading, serta menempatkan transparansi dan kesadaran risiko sebagai inti pendekatan kami.
+Melalui prinsip-prinsip ini, kami ingin berkontribusi pada ekosistem keuangan digital yang lebih mudah diakses dan lebih terinformasi.
+
+# ---- Maintenance ----
+Pemeliharaan terjadwal
+Kami sedang meningkatkan B-Infinity
+Order dan deposit dijeda selama kami meningkatkan server. Aset Anda aman dan tidak ada yang hilang.
+Perkiraan sisa waktu
+Pratinjau halaman pemeliharaan
+Keluar dari pratinjau pemeliharaan
+Detik
+
+# ---- Market (coin detail) ----
+Harga terakhir
+Kapitalisasi pasar
+Volume {0}j
+Tertinggi {0}j
+Terendah {0}j
+Beli
+Jual
+Geser untuk membeli
+Geser untuk menjual
+Geser untuk membeli BTC
+Order terisi
+Anda membeli
+Anda menjual
+Lihat
+Harga
+Profit
+Favorit
+Naik
+Turun
+satu jam terakhir
+seminggu terakhir
+sebulan terakhir
+setahun terakhir
+
+# ---- Messages ----
+Akun berhasil dibuat
+Silakan masuk lagi
+Silakan masuk lagi.
+Gagal masuk. Silakan coba lagi.
+Tidak dapat terhubung ke server. Periksa koneksi Anda lalu coba lagi.
+Terjadi kesalahan. Silakan coba lagi.
+Akun ini tidak aktif. Silakan hubungi dukungan.
+Order tidak dapat dibuat. Silakan coba lagi.
+Kode verifikasi salah
+Masukkan nomor telepon yang valid
+Masukkan kata sandi masuk
+Masukkan kata sandi dana (hanya angka)
+Demi keamanan Anda, kata sandi masuk diatur ulang oleh tim dukungan kami. Chat dengan layanan pelanggan dan kami akan memverifikasi akun Anda.
+Lupa kata sandi
+Hubungi layanan pelanggan
+OK
+
+# ---- Short labels ----
+Mitra saya
+Rangkaian produk
+{0} generasi
+Minimum {0}
+· Jumlah order
+TRC{0} & BEP{1}, kredit cepat
+Dompet Fleksibel dan Dompet Aset Strategi memiliki tujuan yang berbeda. Gunakan sesuai kebutuhan Anda.
+Kedaluwarsa dalam {0}:{1}
+Kirim hanya {s} melalui jaringan {t} ke alamat ini. Aset atau jaringan lain akan hilang.

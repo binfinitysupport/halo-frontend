@@ -1,0 +1,674 @@
+# Turkish (Türkçe) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Hesap oluştur
+B-Infinity'de başlamak için kaydolun
+Telefon numarası
+Telefon numarasını girin
+E-posta
+Geçerli bir e-posta girin
+Giriş şifresi
+Herhangi bir karakter
+Fon şifresi
+Yalnızca rakam
+Davet kodu
+Davet kodunu girin
+Davet bağlantısından otomatik dolduruldu
+Doğrulama kodu
+Kodu girin
+Kabul ediyorum:
+Hizmet Sözleşmesi
+ve
+Gizlilik Politikası
+Kullanım Koşulları
+Şimdi kaydol
+Zaten hesabınız var mı?
+Şimdi giriş yap
+Giriş
+Şifre
+Şifreyi girin
+Hesabı hatırla
+Şifremi unuttum?
+Hesabınız yok mu?
+Giriş yaparak B-Infinity koşullarını kabul ediyorum
+Ülke veya kod ara
+Ülke / bölge seçin
+Uyruk seçin
+Gmail
+
+# ---- Header, navigation ----
+Ana sayfa
+Abonelik
+Strateji
+Ortaklar
+Varlıklar
+Profil
+Destek
+Dil
+Müşteri hizmetleri
+Yükleniyor…
+Profile dön
+
+# ---- Home ----
+Aktif strateji bakiyesi · USDT
+bugün
+bugün %{0}
+B-Infinity platformuna hoş geldiniz
+B-Infinity'ye hoş geldiniz — çekimleri açmak için KYC'yi tamamlayın
+Airdrop etkinliği: {0} USDT geri ödeme başladı
+Kullanıcı {0} {1}****{2} {3} USDT yatırdı
+YATIRMA
+USDT yatırma {0}/{1}
+TRC{0} ve BEP{1} hızlı aktarım
+TRC{0} ağı, hızlı aktarım
+PUAN MAĞAZASI
+Puanları ödüllerle değiştirin
+DAVET
+Arkadaşlarınızı davet edin, {0} nesilde kazanın
+GÜNCEL KALIN
+Resmî haberler ve duyurular
+GÜVENLİK
+Resmî personel şifrenizi, doğrulama kodunuzu veya cüzdan özel anahtarınızı asla istemez.
+Yatır
+BEP{0} ağı üzerinden USDT, USDC veya ETH ekleyin.
+Fonlar {0}/{1} aktarılır.
+Çek
+Dijital kripto cüzdanınıza
+Emir kayıtları
+Strateji emir kayıtlarınız
+Arkadaş davet et
+Davet bağlantınızı kopyalayın
+Davet bağlantısını kopyala
+Arkadaş davet et · Bağlantıyı kopyala
+Güvenilir ortaklar
+İlk günden beri
+AIRDROP ETKİNLİĞİ
+Airdrop etkinliği
+Tüm kullanıcılara geri ödeme
+Topluluğumuza teşekkür olarak B-Infinity {0} USDT geri veriyor. Katılmak için KYC'yi tamamlayın ve {1} Ekim'den önce bir yatırma yapın. Ödüller Esnek cüzdanınıza aktarılır.
+Hemen katıl
+YENİ · {0}
+Hemen davet et
+GÜNLÜK STRATEJİ
+Stratejiyi başlat
+Atla
+Daha fazla bilgi
+Arkadaşlarını davet et, birlikte kazanın
+Bağlantınızı paylaşın. Davet ettiğiniz bir arkadaş her yatırma yaptığında komisyon, ayrıca {1} nesil boyunca %{0}'a kadar günlük ekip komisyonu kazanırsınız.
+Davet kimliği
+Davet bağlantınız
+Bağlantıyı kopyala
+Davet bağlantısı panoya kopyalandı
+Davet kodu kopyalandı
+B-Infinity'ye katıl
+SINIRLARIN ÖTESİNDE.
+OLASILIKLARIN ÖTESİNDE.
+Açılış animasyonu
+Proje videosu yönetim panelinden eklenecek
+
+# ---- Subscription ----
+Üyelik seviyesi
+STRATEJİ ÜYELİĞİ
+ÜCRETSİZ DENEME
+Ücretsiz giriş
+Ücretsiz deneme
+Ücretsiz
+Kilitli
+Aktif
+Tamamlandı
+Satın almaya hazır
+Satın almak için koşulları tamamlayın
+Getiri oranı
+Emirler
+{0}/gün
+{0} kez
+Yükseltme koşulları
+Yükseltme koşulları: yok
+Yükseltme koşulu yok
+{1} koşuldan {0} tanesi karşılandı
+Koşul
+Hesap bakiyesi
+Hesap bakiyesi ({0} ~ {1})
+Toplam yatırma
+Ortak daveti
+Devam ediyor
+✓ Karşılandı
+Mevcut ilerleme
+Seviye avantajları
+Deneme seviyesi avantajları
+İşlem limiti (USDT)
+Günlük emir
+Günlük emir sayısı
+Giriş tutarı (USDT)
+Çekim GAS ücreti
+Tek çekim limiti (USDT)
+Aylık çekim sayısı
+Kullanıcı deneme stratejisi. Yükseltme koşulu yok.
+{0} satın al
+Önce {0} satın alın
+Lütfen önce {0} satın alın
+Aktif · Stratejiye git
+Ücretsiz deneme tamamlandı
+Ücretsiz denemeyi tamamla
+Siz {0} seviyesindesiniz
+{0} aktif stratejiniz var
+{0} seviyesinden {1} seviyesine yükselt
+Daha yüksek getiri ve daha hızlı sunucular
+Satın almayı onayla
+Tüm koşullar karşılandı. {0} paketini aboneliklerinize ekleyin: %{2} ~ %{3} getiriyle günde {1} emir. Strateji'deki diğer aktif planlarınızla birlikte çalışır.
+Önce tüm yükseltme koşullarını tamamlayın
+{0} etkinleştirildi
+Üyelik
+Standart kullanıcı
+
+# ---- Strategy ----
+Günlük strateji emirleri
+Bugünkü strateji kârı
+Bugünkü emir
+{1} emirden {0} tanesi hazır
+{0} emir hazır
+{0} emir hazır
+Tüm emirler tamamlandı
+Aktif strateji
+Abonelikleriniz
+{0} plan · kaydırın
+{0} plan · kaydırın
+Henüz açılmış abonelik yok
+Günlük strateji emirlerine başlamak için {0} - {1} aboneliğini açın.
+Abonelikleri gör
+%{1} ~ %{2} getiri, daha yüksek emir tutarı ve daha hızlı sunucular için {0} ekleyin.
+{0} satın almaya hazır: %{1} ~ %{2} getiri, daha yüksek emir tutarı ve daha hızlı sunucular için ekleyin.
+Son emirler
+Tümünü gör
+Oluşturmaya hazır
+Oluştur
+Şimdi emir ver
+Tek seferlik emir
+Tek seferlik deneme emri
+Sonraki emir şu süre sonra hazır
+Sonraki emir
+Sonraki emir {s} sonra
+{0}: sonraki emir {s} sonra
+Emir tutarı
+Tahmini kâr
+Sunucu seç
+Bir sunucu seçin
+Önce bir sunucu seçin
+Standart · {0} dakikalık döngü
+{0} saniye kısaltıldı
+Bu sunucu meşgul, başka birini seçin
+{1} sunucularını kullanmak için {0} açın
+Optimum
+Orta
+Meşgul
+Ücretsiz deneme emri zaten tamamlandı
+Bağlanılıyor:
+Strateji yürütülüyor
+Kâr kaydediliyor
+Emir tamamlandı
+Kâr başarıyla kaydedildi
+Esnek cüzdanınıza aktarıldı
+Strateji döngüsü
+Uygulanan getiri oranı
+Faturaları gör
+Tamam
+Emir kimliği
+Strateji emri · {0} · Sunucu{1}
+Deneme geliri
+Net gelir
+Toplam gelir
+Platform ücreti
+Başlangıç tarihi
+Bitiş tarihi
+Henüz emir yok. İlk emrinizi Strateji'den oluşturun.
+
+# ---- Partners ----
+ORTAK SAYISI
+Etkin ortaklar
+Etkin
+Toplam etkin ortak
+%{0} seviye {1} yatırımcıları
+Davet kodum
+Ortak istatistikleri
+Bugünkü yeni ortaklar
+Bugünkü yeni yatırımcılar
+Toplam ortak kişisel komisyonu
+Toplam ortak yatırmaları
+Toplam puan kullanımı
+Nesillere göre üyeler
+{0}. nesil
+Nesil
+Etkin üyeler (tümü)
+Yapısal hacim
+Günlük ortak ödülü
+Cüzdanınıza günlük ortak ödülleri
+Ekip listesi ·
+üye
+ekipte
+Kayıtlı
+Yatırılan tutar
+Seviye {0}
+Acente işbirliği
+Acente ittifakı
+Maaş
+Sabit Liderlik Maaşı Programı
+USDT/ay
+{0} aktif ortak
+B-Infinity hesap davet bağlantınızı paylaşıp hesabını etkinleştiren {0} ortak kazandırırsanız, B-Infinity tarafından Liderlik Maaşı Programına yükseltilirsiniz. Aylık {1} USDT sabit maaş alırsınız.
+Not:
+Davet bağlantısıyla {0}'ten fazla aktif üye kazandıran ortaklar, kazandırma performansına göre daha yüksek kazançlı artırılmış aylık liderlik maaşına hak kazanır.
+Aylık etkinlik şartı:
+İlk aylık maaşı aldıktan sonra üyeler, aylık liderlik maaşı hakkını korumak için her ay en az {0} yeni geçerli ortak davet etmelidir.
+Anladım
+
+# ---- Six-tier distribution (Agency) ----
+Altı Kademeli Dağıtım Komisyon Mekanizması
+B-Infinity uygulamasını hızla tanıtmak, B-Infinity markasının kripto ve yapay zekâ sektörlerindeki bilinirliğini ve itibarını güçlendirmek ve daha fazla kullanıcı çekmek için B-Infinity altı kademeli bir dağıtım modeli benimsemiştir. Bu model, temsilcileri davet ağlarının ürettiği günlük otomatik grid trading kârları için ödüllendirerek platformun kullanıcı tabanını genişletmeyi amaçlar.
+Altı kademeli dağıtım sistemi nasıl çalışır?
+A arkadaşınızı davet ettiğinizde ve sonraki her arkadaş davet zincirinde başka birini davet ettiğinde, A, B, C, D, E ve F arkadaşlarından oluşan altı kademeli bir ekip kurabilirsiniz.
+Altı arkadaşın tamamı günlük otomatik grid trading işlemlerini tamamlayıp uygun kâr elde ederse, her kademeden aşağıdaki oranlarda temsilci komisyonu alabilirsiniz:
+{0}. Seviye {1} – %{2} komisyon
+Seviye {0} – Arkadaş A
+Seviye {0} – Arkadaş B
+Seviye {0} – Arkadaş C
+Seviye {0} – Arkadaş D
+Seviye {0} – Arkadaş E
+Seviye {0} – Arkadaş F
+Altı oranın toplamı
+tüm seviyelerde
+Altı kademeli dağıtım komisyon mekanizması şöyle çalışır:
+Seviye {0}:
+Davet bağlantınızla A arkadaşınızı B-Infinity'ye davet ettiğinizde, A arkadaşının günlük otomatik grid trading kârının %{0}'ini davet komisyonu olarak alırsınız.
+A arkadaşı kendi davet bağlantısıyla B arkadaşını B-Infinity'ye davet ettiğinde, B arkadaşının günlük otomatik grid trading kârının %{0}'ini seviye {1} temsilci komisyonu olarak alırsınız.
+B arkadaşı kendi davet bağlantısıyla C arkadaşını B-Infinity'ye davet ettiğinde, C arkadaşının günlük otomatik grid trading kârının %{0}'ini seviye {1} temsilci komisyonu olarak alırsınız.
+C arkadaşı kendi davet bağlantısıyla D arkadaşını B-Infinity'ye davet ettiğinde, D arkadaşının günlük otomatik grid trading kârının %{0}'ini seviye {1} temsilci komisyonu olarak alırsınız.
+D arkadaşı kendi davet bağlantısıyla E arkadaşını B-Infinity'ye davet ettiğinde, E arkadaşının günlük otomatik grid trading kârının %{0}'ini seviye {1} temsilci komisyonu olarak alırsınız.
+E arkadaşı kendi davet bağlantısıyla F arkadaşını B-Infinity'ye davet ettiğinde, F arkadaşının günlük otomatik grid trading kârının %{0}'ini seviye {1} temsilci komisyonu olarak alırsınız.
+Altı komisyon oranının toplamı %{0}'dir (%{1} + %{2} + %{3} + %{4} + %{5} + %{6}).
+Bu, altı davet seviyesindeki üyelerin ürettiği uygun günlük otomatik grid trading kârlarından, her seviyenin geçerli oranına göre komisyon kazanabileceğiniz anlamına gelir.
+Önemli açıklama:
+%{0} toplam komisyon oranı, altı seviye oranının toplamıdır. Her üyenin kârının %{1}'ini aldığınız anlamına gelmez. Her üyenin uygun kârı, kendi davet seviyesine atanan komisyon oranına tabidir.
+Platform temsilcileri hakkında:
+Arkadaş
+
+# ---- Points mall ----
+Puan mağazası
+Puan Mağazası Kullanımı
+TOPLAM KAZANILAN PUAN
+{0} / {1} PM
+Yıldız {1} için {0} PM · {2} USDT/hafta
+En üst seviyeye ulaşıldı
+Henüz Yıldız değil
+Yıldız {0}
+Yıldız {0} puan toplayıcı
+Yıldız
+Bu hafta
+Ekip ortakları
+Seviye {0}'den
+Puan Mağazası ödülleri kazanın
+Ekibinizi büyüterek puan kazanın
+Puan Mağazası (PM) ödülleri kazanmak için davet ağınızı {0} nesle kadar kurup büyütün. Ağınıza eklenen her uygun üye için, nesil seviyesine göre hesaplanan puan alırsınız.
+Puan Mağazası (PM) ödülleri kazanmak için davet ağınızı {0} nesil seviyesine kadar kurup büyütün. Ağınıza eklenen her uygun üye için, nesil seviyesine göre hesaplanan puan alırsınız.
+Kullanıcılar nasıl puan kazanır:
+[Seviye {0} nesline kadar]
+Kişi başı {0} puan.
+Kişi başı {0}  puan.
+Puan Mağazasında Yıldız puan toplayıcı nasıl olunur:
+Puan şartı:
+Haftalık maaş:
+Ekibiniz büyüdükçe daha fazla puan kazanır, daha yüksek Yıldız seviyelerine ve haftalık maaş ödüllerine yaklaşırsınız.
+{0} puan
+
+# ---- Assets ----
+Toplam varlık · USDT
+Aktif strateji varlıkları
+Esnek cüzdan (çekim)
+Birikmiş kazanç
+Birikmiş gelir
+Birikmiş
+Bugünkü kazanç
+Yükleme
+Çekim
+Transfer
+Gelir takvimi
+{0} kazancı
+Bu ay
+Gelir dağılımı
+Hafta
+Ay
+Tümü
+Strateji + ortaklar + admin
+Strateji, ortaklar, admin
+Strateji, ortaklar, ödüller
+Toplam kâr
+Strateji geliri
+Ekip komisyonu
+Admin ödülleri
+Bugünkü kazanç; strateji emirlerinden {0} USDT, günlük ekip komisyonundan {1} USDT ve {2} USDT admin bonusunu içerir.
+Fatura geçmişi
+Strateji geliri
+Günlük strateji kazancı
+Deneme geliri kazancı
+{0}. nesil ortak komisyonu
+{0}. nesil ortak ödülleri her gün aktarılır
+Admin ödülü
+Bonus
+Esnek → Yatırma cüzdanı
+UUID {0} hesabına transfer
+UUID {0} hesabından alındı
+Çekim · {s}
+Yatırma · {s}
+Aktarıldı
+İşleniyor
+Beklemede
+Reddedildi
+Başka bir kullanıcıya
+Cüzdanlar arası
+Alıcı UUID
+{0} haneli UUID
+Tutar (USDT)
+Kullanılabilir
+Maks.
+Başka bir kullanıcıya minimum transfer {0} USDT'dir.
+Cüzdanlar arası minimum transfer {0} USDT'dir.
+Minimum transfer: başka kullanıcıya {0} USDT, cüzdanlar arası {1} USDT
+Transferi onayla
+Kimden
+Kime
+Esnek cüzdan
+Yatırma cüzdanı
+Cüzdan seçin
+Transfer başarılı
+Minimum transfer tutarı {0} USDT'dir
+Kendi hesabınıza transfer yapamazsınız
+Geçerli 7 haneli UUID girin
+Yetersiz bakiye
+Fon şifrenizi girin
+{0} USDT kullanılabilir
+{0} USDT strateji + {1} USDT çekim
+Fon dağılımı
+Esnek cüzdan rehberi:
+Esnek cüzdandaki fonlar; işlem ödülleri, görev ödülleri, günlük ödüller, davet ödülleri, ekip ödülleri ve platform kurallarına uygun diğer ödüllerden gelir.
+Esnek cüzdan bakiyeniz istediğiniz zaman çekilebilir (B-Infinity çekim kurallarına tabidir).
+Esnek cüzdandaki fonlar, belirli platform özellikleri ve satın alımlar için Strateji varlık cüzdanınıza aktarılabilir.
+Esnek cüzdanınızdaki fonları istediğiniz zaman bağlı kripto cüzdanınıza çekebilirsiniz.
+Aktif strateji varlık cüzdanı:
+Kullanıcının yatırdığı fonlar Aktif strateji varlık cüzdanına ayrılır ve abonelik, üyelik ve strateji işlemleri satın almak için kullanılabilir.
+B-Infinity gerektiğinde cüzdan kurallarını güncelleme hakkını saklı tutar. En güncel platform duyuruları geçerlidir.
+
+# ---- Deposit ----
+USDT yatır
+Yatırma tutarını girin
+Min. {0} USDT
+Tutar
+Devam
+Yükleme talimatları (dijital varlıklar)
+Yatırma adresi yalnızca seçili ağı ve para birimini destekler.
+Adresi kopyalayın veya tarayın ve doğru ağ ile para birimini kullanarak yatırma yapın.
+Yukarıdaki adrese yükleme yaptıktan sonra, fonlar hesabınıza aktarılmadan önce tüm ağ düğümlerince onaylanması gerekir.
+Minimum yükleme tutarı {0} USDT'dir. Yatırmalar blokzincir ağında onay gerektirir ve genellikle {1}-{2} dakika içinde aktarılır.
+USDT TRC{0} yatırma
+Yatırma adresi
+Yatırma adresi kopyalandı
+Gönderilecek tutar
+adres
+Ağ
+Bu adrese yalnızca
+ağı üzerinden gönderin. Diğer varlıklar veya ağlar kaybolur.
+Süre dolumu
+Adresin süresi doldu
+Yeni adres oluştur
+Ödemeyi yaptım
+Ödeme algılandı
+Ağ onayı bekleniyor
+Ağ onayı
+Ağ onaylandı
+Blokzincir onayları tamamlandı
+Onaylanıyor
+Yatırmanız onaylanıyor
+Ödeme sinyalini aldık. Ağ düğümleri işlemi onaylıyor; bu genellikle {0}–{1} dakika sürer.
+Fonlar aktarıldı
+Hesaba aktar
+Hesaba aktarıldı
+Yatırma başarılı
+Aktif strateji varlıklarınıza eklendi. Bugünkü göreve şimdi başlayabilirsiniz.
+Toplam ödenen
+İşlem hash'i
+Zincir üstü transfer
+Yatırma tutarı girin
+Minimum yatırma {0} USDT'dir
+Yatırma seçenekleri hâlâ yükleniyor
+Kullanılabilir yatırma ağı yok
+Ödeme kontrol edilemedi.
+Adresin süresi dolmadan ödeme alınmadı
+Kopyalandı
+
+# ---- Withdraw ----
+USDT çek
+Cüzdana çekim
+Cüzdan adresi · BEP{0} ve TRC{1} üzerinden USDT
+Adresi yapıştır
+Alıcı adresi
+Çekim tutarı
+İşlem başına çekim tutarı {0} USDT ile {1} USDT arasındadır.
+İşlem başına çekim tutarı — USDT ile {0} USDT arasındadır.
+Çekim talimatları (dijital varlıklar)
+Çekim talebi göndermeden önce çekim tutarını, işlem ücretlerini, alıcı adresini ve blokzincir ağını dikkatle kontrol edin. Zincir üstünde onaylanan bir işlem genellikle geri alınamaz.
+Platform %{0} çekim GAS ücreti alır.
+Çekimler normalde {0} - {1} saat içinde işlenir.
+Müşteri hizmetleri: Çekim sırasında bir sorun yaşarsanız müşteri hizmetleri merkeziyle iletişime geçin. {0}/{1} çevrimiçi destek sunuyoruz.
+Geçerli bir TRC20 adresi girin
+Bir tutar girin
+Talep gönderildi
+Talep gönderildi · İnceleniyor
+Çekim inceleniyor
+Talebiniz inceleme ekibimizde. Çekimler normalde {0}–{1} saat içinde işlenir.
+Genellikle {0}–{1} saat içinde
+Talep kimliği
+Cüzdanınıza gönderildi
+Alacağınız tutar
+Alacağınız
+Durum
+İnceleniyor
+
+# ---- Profile ----
+UUID:
+UUID kopyalandı
+Telefon numarası kopyalandı
+KYC doğrulandı
+KYC doğrulanmadı
+KYC inceleniyor
+✓ KYC doğrulandı
+Doğrulanmadı
+Doğrulandı
+Kimlik doğrulama
+Kimliğinizi dakikalar içinde doğrulayın
+KYC doğrulaması
+Giriş şifresini değiştir
+Mevcut şifre
+Mevcut şifreyi girin
+Yeni şifre
+Yeni şifreyi onayla
+Yeni şifreyi tekrar girin
+Şifreyi güncelle
+Giriş şifresi güncellendi
+Yeni şifreler eşleşmiyor
+Yeni bir şifre girin
+Yardım merkezi
+Hakkımızda
+Hakkında
+B-Infinity hakkında
+Çıkış yap
+Çıkış yaptınız
+Telegram kanalı
+Telegram desteği
+WhatsApp desteği
+Telegram'da güncellemeler
+Destek ekibimize yazın
+Bir temsilciyle birebir sohbet
+B-Infinity Destek
+Çevrimiçi · birebir sohbet
+Destek ekibi çevrimiçi {0}/{1}
+BİZİMLE SOHBET EDİN
+Merhaba, burası B-Infinity Destek. Bugün size nasıl yardımcı olabiliriz?
+Teşekkürler, bir temsilci mesajınızı aldı ve kısa süre içinde yanıtlayacak.
+Bir mesaj yazın
+Merhaba
+WhatsApp'ı aç
+WhatsApp açılıyor…
+B-Infinity Telegram kanalı açılıyor
+{s} bağlantısı henüz kullanılamıyor
+Resmî müşteri desteği duyurusu:
+Dil: {s}
+Yakında
+Görev merkezi
+Size ek etkinlikler, bonuslar ve avantajlar sunar (görev merkezi)
+Ben
+Siz
+Değiştir
+Kapat
+
+# ---- KYC ----
+Adım {0} / {1} · Kişisel bilgiler
+Adım {0} / {1} · Belge bilgileri
+Uyruk
+Ad
+Tam ad (kimlik belgesindeki bilgilerle aynı olmalı)
+Belgenizde yazdığı gibi
+Belge türü
+Kimlik kartı
+Pasaport
+Ehliyet
+Belge numarası
+Kimlik numaranızı girin
+Doğrulamayı tamamlamak için ilgili kimlik numarası.
+Belgenin ön yüzü
+Belgenin arka yüzü
+Yüklemek için dokunun
+Sonraki adım
+Gönder
+İncelemeye gönder
+İncelemeye gönderildi
+Gönderdikten sonra ekibimiz belgelerinizi elle inceler. İnceleme {0} saat içinde tamamlanır.
+{0} saat içinde incelenir
+Ekibimiz belgelerinizi {0} saat içinde inceleyecek. Onaylandığında profilinizde doğrulanmış etiketi görünür.
+Kimliğiniz doğrulandı. Doğrulanmış etiketi artık profilinizde görünüyor.
+KYC'yi başlat
+Tam adınızı girin
+Belge numaranızı girin
+Devam etmek için iki fotoğrafı da yükleyin
+Kimlik doğrulama:
+Yalnızca şunları sağlamanız gerekir:
+
+# ---- Help center ----
+B-Infinity nasıl çalışır
+B-Infinity'nin etkin kullanıcısı nasıl olunur
+B-Infinity hesabınıza ${0} yüklediğinizde hemen geçerli üye olursunuz.
+Geçerli kullanıcılar strateji işlemlerini kalıcı olarak kullanabilir ve çekim hakkı kazanır.
+Bir topluluk ekibi kurma hakkından yararlanın.
+Geçerli üye aboneliği:
+Geçerli abone, aboneliği başarıyla tamamlamış ve hâlâ aktif abonelik süresi içinde olan kullanıcıdır. Ekip verilerine ve ilgili kazanç istatistiklerine yalnızca geçerli abonelik durumundaki kullanıcılar dahil edilir.
+B-Infinity'nin gelir kaynakları nelerdir?
+B-Infinity'nin kazancı kullanıcıların kazancıyla aynıdır ve tüm kazancımız işlem piyasasından gelir. Akıllı strateji sistemiyle kullanıcıların kripto piyasasında kâr elde etmesine yardımcı olurken B-Infinity de karşılık gelen getiriyi elde eder.
+Puan Mağazası Kullanımı:
+Güvenlik ipucu:
+
+# ---- About us ----
+HAKKIMIZDA
+B-Infinity'ye genel bakış
+B-Infinity, modern teknoloji ve kullanıcı dostu bir işlem ortamıyla küresel finans piyasalarına erişim sağlamaya odaklanan bir finansal işlem platformudur. Platformumuz piyasa bilgilerini, işlem araçlarını ve çeşitli finansal enstrümanları tek bir yerde toplayarak işlem deneyimini sadeleştirir.
+Kullanıcıların piyasa hareketlerini anlamasına ve daha bilinçli kararlar vermesine yardımcı olmak için piyasa araştırmasına, teknoloji odaklı işlem çözümlerine ve platformun sürekli gelişimine odaklanırız. Şeffaflık, güvenilirlik ve sorumlu risk yönetiminin kullanıcılarımızla uzun vadeli ilişkiler kurmak için şart olduğuna inanıyoruz.
+Misyonumuz
+Misyonumuz, küresel piyasalardaki kullanıcılara hizmet veren güvenilir ve teknoloji odaklı bir finansal işlem platformu geliştirmektir.
+Kullanıcıların mevcut finansal enstrümanlara erişebildiği, piyasa hareketlerini izleyebildiği ve modern işlem araçlarını daha rahat kullanabildiği bir platform sunmayı hedefliyoruz. Platform güvenilirliği, şeffaf bilgi ve sorumlu işlem uygulamalarına odaklanarak, kullanıcıların kendi hedeflerine ve risk toleranslarına göre karar verebildiği bir ortam yaratıyoruz.
+Modern işlem teknolojisine erişimin; açık bilgiler, sorumlu uygulamalar ve sunduğumuz hizmetler kapsamında kullanıcı çıkarlarını koruma taahhüdüyle birlikte gelmesi gerektiğine inanıyoruz.
+İşlem ürünleri
+Ürün yelpazemiz; döviz, kripto paralar ve seçili küresel piyasa endeksleri dahil başlıca finans piyasalarına odaklanır; ürün bulunabilirliğine ve geçerli bölgesel şartlara tabidir.
+Kripto para işlemleri
+Kripto teklifimiz başlıca dijital varlıkları ve işlem çiftlerini içerir, örneğin:
+Mevcut işlem çiftleri ve piyasa koşulları platform bulunabilirliğine göre değişebilir.
+Döviz ve küresel endeksler
+Mümkün olduğunda kullanıcılar seçili döviz çiftlerine ve başlıca küresel endekslere erişerek farklı piyasaları takip edebilir ve stratejilerini çeşitlendirebilir.
+B-Infinity tek bir platform üzerinden çok çeşitli finans piyasalarına erişim sunmayı amaçlar. Farklı hizmetlerde ayrı hesaplar yönetmek yerine platformumuz, birden fazla enstrümanı tek yerde keşfetmenin pratik bir yolunu sunar.
+Teknoloji ve işlem avantajları
+B-Infinity; fiyat hareketlerini analiz etmek, olası işlem fırsatlarını belirlemek ve verimli işlem gerçekleştirmeyi desteklemek için modern işlem teknolojisi ve piyasa izleme araçları kullanır.
+Teknoloji odaklı yaklaşımımız şunları içerir:
+Otomatik işlem çözümleri:
+Sürekli elle müdahale ihtiyacını azaltmak için önceden tanımlı işlem kuralları ve sistematik yürütme süreçleri.
+Gerçek zamanlı piyasa izleme:
+Olası işlem fırsatlarını belirlemek için piyasa hareketlerini ve fiyat değişimlerini takip etme.
+Risk yönetimi:
+Piyasa oynaklığı dönemlerinde riski yönetmek için uygun işlem kontrolleri ve izleme süreçleri.
+Likidite yönetimi:
+Verimli işlem gerçekleştirmeyi desteklemek için mevcut piyasa likiditesini izleme.
+Yürütme verimliliği:
+Mevcut likidite ve piyasa altyapısına bağlı olarak değişen piyasa koşullarında güvenilir emir işleme.
+Finans piyasaları doğası gereği öngörülemez. Otomatik işlem araçları kâr garantisi veremez veya zarar ihtimalini ortadan kaldıramaz. Sorumlu bir işlem yaklaşımı, fırsat arayışını riskin net biçimde anlaşılmasıyla dengelemelidir.
+Hedefimiz
+Hedefimiz, teknoloji ve iyi yapılandırılmış bir işlem ortamıyla finansal işlemleri daha erişilebilir, anlaşılır ve verimli kılmaktır.
+Piyasa koşullarının hızla değişebileceğinin farkındayız. Bu nedenle yaklaşımımız garantili getiri vaatleri yerine disiplinli işlem, verimli yürütme ve risk bilincini öne çıkarır.
+B-Infinity sürekli yeniliğe, kullanıcı odaklı hizmetlere ve sorumlu platform gelişimine bağlıdır. Açık iletişim kurarak, işlem deneyimini iyileştirerek ve şeffaflık ile risk bilincini yaklaşımımızın merkezine koyarak kalıcı güven oluşturmayı amaçlıyoruz.
+Bu ilkelerle daha erişilebilir ve bilinçli bir dijital finans ekosistemine katkıda bulunmayı hedefliyoruz.
+
+# ---- Maintenance ----
+Planlı bakım
+B-Infinity'yi yükseltiyoruz
+Sunucularımızı iyileştirirken emirler ve yatırmalar duraklatıldı. Varlıklarınız güvende, hiçbir şey kaybolmaz.
+Tahmini kalan süre
+Bakım sayfasını önizle
+Bakım önizlemesinden çık
+Saniye
+
+# ---- Market (coin detail) ----
+Son fiyat
+Piyasa değeri
+Hacim {0}s
+{0}s en yüksek
+{0}s en düşük
+Al
+Sat
+Almak için kaydırın
+Satmak için kaydırın
+BTC almak için kaydırın
+Emir gerçekleşti
+Satın aldınız
+Sattınız
+Gör
+Fiyat
+Kâr
+Favoriler
+Yükselenler
+Düşenler
+son bir saat
+son bir hafta
+son bir ay
+son bir yıl
+
+# ---- Messages ----
+Hesap başarıyla oluşturuldu
+Lütfen tekrar giriş yapın
+Lütfen tekrar giriş yapın.
+Giriş başarısız. Lütfen tekrar deneyin.
+Sunucuya ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.
+Bir şeyler ters gitti. Lütfen tekrar deneyin.
+Bu hesap aktif değil. Lütfen destek ile iletişime geçin.
+Emir verilemedi. Lütfen tekrar deneyin.
+Hatalı doğrulama kodu
+Geçerli bir telefon numarası girin
+Bir giriş şifresi girin
+Bir fon şifresi girin (yalnızca rakam)
+Güvenliğiniz için giriş şifreleri destek ekibimiz tarafından sıfırlanır. Müşteri hizmetleriyle sohbet edin, hesabınızı doğrulayalım.
+Şifremi unuttum
+Müşteri hizmetlerine ulaş
+Tamam
+
+# ---- Short labels ----
+Ortaklarım
+Ürün yelpazesi
+{0} nesil
+Minimum {0}
+· Emir tutarı
+TRC{0} ve BEP{1}, hızlı yatırma
+Esnek cüzdan ile strateji varlık cüzdanının amaçları farklıdır. Lütfen ihtiyaçlarınıza göre kullanın.
+{0}:{1} içinde sona eriyor
+Bu adrese yalnızca {t} ağında {s} gönderin. Diğer varlıklar veya ağlar kaybolur.

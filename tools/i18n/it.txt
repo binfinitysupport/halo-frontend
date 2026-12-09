@@ -1,0 +1,674 @@
+# Italian (Italiano) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Crea account
+Registrati per iniziare su B-Infinity
+Numero di telefono
+Inserisci il numero di telefono
+E-mail
+Inserisci un'e-mail valida
+Password di accesso
+Qualsiasi carattere
+Password fondi
+Solo numeri
+Codice invito
+Inserisci il codice invito
+Compilato automaticamente dal link di invito
+Codice di verifica
+Inserisci il codice
+Accetto il
+Contratto di servizio
+e l'
+Informativa sulla privacy
+Termini d'uso
+Registrati ora
+Hai già un account?
+Accedi ora
+Accedi
+Password
+Inserisci la password
+Ricorda account
+Password dimenticata?
+Non hai un account?
+Accedendo, accetto i termini di B-Infinity
+Cerca paese o prefisso
+Seleziona paese / regione
+Seleziona nazionalità
+Gmail
+
+# ---- Header, navigation ----
+Home
+Abbonamento
+Strategia
+Partner
+Asset
+Profilo
+Assistenza
+Lingua
+Servizio clienti
+Caricamento…
+Torna al profilo
+
+# ---- Home ----
+Saldo strategia attivo · USDT
+oggi
+{0}% oggi
+Benvenuto sulla piattaforma B-Infinity
+Benvenuto su B-Infinity — completa il KYC per sbloccare i prelievi
+Evento airdrop: rimborso di {0} USDT attivo
+L'utente {0} {1}****{2} ha depositato {3} USDT
+DEPOSITO
+Deposito USDT {0}/{1}
+Accredito rapido TRC{0} e BEP{1}
+Rete TRC{0}, accredito rapido
+NEGOZIO PUNTI
+Riscatta i punti in premi
+REFERRAL
+Invita amici, guadagna su {0} generazioni
+RESTA AGGIORNATO
+Notizie e annunci ufficiali
+SICUREZZA
+Il personale ufficiale non ti chiederà mai la password, il codice di verifica o la chiave privata del wallet.
+Deposita
+Aggiungi USDT, USDC o ETH tramite la rete BEP{0}.
+I fondi vengono accreditati {0}/{1}.
+Preleva
+Al tuo wallet crypto
+Registro ordini
+I tuoi ordini di strategia
+Invita amici
+Copia il tuo link referral
+Copia link referral
+Invita amici · Copia link
+Partner affidabili
+Dal primo giorno
+EVENTO AIRDROP
+Evento airdrop
+Rimborso per tutti gli utenti
+Per ringraziare la community, B-Infinity restituisce {0} USDT. Completa il KYC ed effettua un deposito entro il {1} ott. per partecipare. I premi vengono accreditati nel tuo wallet flessibile.
+Partecipa ora
+NUOVO · {0}
+Invita ora
+STRATEGIA GIORNALIERA
+Avvia strategia
+Salta
+Scopri di più
+Invita amici, guadagnate insieme
+Condividi il tuo link. Guadagni una commissione ogni volta che un amico invitato effettua un deposito, più una commissione di team giornaliera fino al {0}% su {1} generazioni.
+ID referral
+Il tuo link referral
+Copia link
+Link referral copiato negli appunti
+Codice invito copiato
+Unisciti a B-Infinity
+OLTRE I LIMITI.
+OLTRE IL POSSIBILE.
+Animazione di apertura
+Il video del progetto verrà aggiunto dal pannello di amministrazione
+
+# ---- Subscription ----
+Livello di iscrizione
+ISCRIZIONE STRATEGIA
+PROVA GRATUITA
+Accesso gratuito
+Prova gratuita
+Gratis
+Bloccato
+Attivo
+Completato
+Pronto per l'acquisto
+Completa le condizioni per acquistare
+Tasso di rendimento
+Ordini
+{0}/giorno
+{0} volta
+Condizioni di upgrade
+Condizioni di upgrade: nessuna
+Nessuna condizione di upgrade
+{0} di {1} soddisfatte
+Condizione
+Saldo del conto
+Saldo del conto ({0} ~ {1})
+Depositi totali
+Invito partner
+In corso
+✓ Soddisfatta
+Avanzamento attuale
+Vantaggi del livello
+Vantaggi del livello di prova
+Limite transazione (USDT)
+Ordine giornaliero
+Ordini giornalieri
+Importo in entrata (USDT)
+GAS di prelievo
+Limite per prelievo (USDT)
+Prelievi mensili
+Strategia di prova per l'utente. Nessuna condizione di upgrade.
+Acquista {0}
+Acquista prima {0}
+Acquista prima {0}, per favore
+Attivo · Vai a Strategia
+Prova gratuita completata
+Completa la prova gratuita
+Sei {0}
+Hai {0} strategia/e attiva/e
+Upgrade da {0} a {1}
+Rendimento più alto e server più veloci
+Conferma acquisto
+Tutte le condizioni sono soddisfatte. Aggiungi {0} ai tuoi abbonamenti: {1} ordine giornaliero con rendimento {2}% ~ {3}%. Funziona insieme agli altri piani attivi in Strategia.
+Completa prima tutte le condizioni di upgrade
+{0} attivato
+Iscrizione
+Utente ordinario
+
+# ---- Strategy ----
+Ordini di strategia giornalieri
+Profitto strategia oggi
+Ordine di oggi
+{0} di {1} pronto
+{0} ordine pronto
+{0} ordini pronti
+Tutti gli ordini completati
+Strategia attiva
+I tuoi abbonamenti
+{0} piano · scorri
+{0} piani · scorri
+Nessun abbonamento ancora sbloccato
+Sblocca un abbonamento {0} - {1} per avviare gli ordini di strategia giornalieri.
+Vedi abbonamenti
+Aggiungi {0} per un rendimento {1}% ~ {2}%, importi d'ordine più alti e server più veloci.
+{0} è pronto per l'acquisto: aggiungilo per un rendimento {1}% ~ {2}%, importi d'ordine più alti e server più veloci.
+Ordini recenti
+Vedi tutti
+Pronto da creare
+Crea
+Ordina ora
+Ordine singolo
+Ordine di prova singolo
+Prossimo ordine disponibile tra
+Prossimo ordine tra
+Prossimo ordine tra {s}
+{0}: prossimo ordine tra {s}
+Importo ordine
+Profitto stim.
+Seleziona server
+Seleziona un server
+Seleziona prima un server
+Standard · ciclo di {0} minuto/i
+Ridotto di {0} secondi
+Questo server è occupato, scegline un altro
+Sblocca {0} per usare i server {1}
+Ottimale
+Moderato
+Occupato
+L'ordine di prova gratuito è già stato completato
+Connessione a
+Esecuzione strategia
+Registrazione profitto
+Ordine completato
+Profitto registrato con successo
+Accreditato nel tuo wallet flessibile
+Ciclo di strategia
+Tasso di rendimento applicato
+Vedi estratti
+Fatto
+ID ordine
+Ordine di strategia · {0} · Server{1}
+Reddito di prova
+Reddito netto
+Reddito totale
+Commissione piattaforma
+Data di inizio
+Data di fine
+Nessun ordine ancora. Crea il tuo primo ordine da Strategia.
+
+# ---- Partners ----
+DIMENSIONE RETE
+Partner effettivi
+Effettivi
+Totale partner effettivi
+{0}% depositanti livello {1}
+Il mio codice invito
+Statistiche partner
+Nuovi partner oggi
+Nuovi depositanti oggi
+Commissione personale totale partner
+Depositi totali partner
+Punti riscattati totali
+Membri per generazione
+Generazione {0}
+Generazione
+Membri effettivi (tutti)
+Volume strutturale
+Premio partner giornaliero
+Premi partner giornalieri nel tuo wallet
+Elenco team ·
+membri
+nel team
+Registrato
+Importo depositato
+Livello {0}
+Cooperazione agenzia
+Alleanza agenzie
+Stipendio
+Programma stipendio fisso leadership
+USDT/mese
+{0} partner attivi
+Condividendo il link di invito del tuo account B-Infinity e reclutando {0} partner che attivano un account, verrai promosso al Programma stipendio leadership di B-Infinity. Riceverai uno stipendio mensile fisso di {1} USDT.
+Nota:
+I partner che reclutano più di {0} membri attivi tramite il proprio link di invito possono ottenere uno stipendio di leadership mensile maggiorato, con guadagni più alti in base ai risultati di reclutamento.
+Requisito di attività mensile:
+Dopo aver ricevuto il primo stipendio mensile, i membri devono invitare almeno {0} nuovi partner validi ogni mese per mantenere il diritto allo stipendio di leadership mensile.
+Ho capito
+
+# ---- Six-tier distribution (Agency) ----
+Meccanismo di commissione di distribuzione a sei livelli
+Per promuovere rapidamente l'app B-Infinity, rafforzare la notorietà e la reputazione del marchio B-Infinity nei settori crypto e IA e attirare più utenti, B-Infinity ha adottato un modello di distribuzione a sei livelli. Il modello mira ad ampliare la base utenti premiando gli agenti per i profitti giornalieri di grid trading automatizzato generati dalle loro reti di referral.
+Come funziona il sistema di distribuzione a sei livelli?
+Quando inviti l'amico A, e ogni amico successivo invita un'altra persona nella catena di referral, puoi costruire un team a sei livelli composto dagli amici A, B, C, D, E e F.
+Se tutti e sei gli amici completano le attività giornaliere di grid trading automatizzato e generano profitti idonei, puoi ricevere commissioni da agente da ogni livello secondo le seguenti percentuali:
+{0}. Livello {1} – commissione {2}%
+Livello {0} – Amico A
+Livello {0} – Amico B
+Livello {0} – Amico C
+Livello {0} – Amico D
+Livello {0} – Amico E
+Livello {0} – Amico F
+Totale delle sei percentuali
+su tutti i livelli
+Il meccanismo di commissione di distribuzione a sei livelli funziona così:
+Livello {0}:
+Quando usi il tuo link referral per invitare il tuo amico A su B-Infinity, ricevi il {0}% dei profitti giornalieri di grid trading automatizzato dell'amico A come commissione referral.
+Quando l'amico A usa il suo link referral per invitare l'amico B su B-Infinity, ricevi il {0}% dei profitti giornalieri di grid trading automatizzato dell'amico B come commissione da agente di livello {1}.
+Quando l'amico B usa il suo link referral per invitare l'amico C su B-Infinity, ricevi il {0}% dei profitti giornalieri di grid trading automatizzato dell'amico C come commissione da agente di livello {1}.
+Quando l'amico C usa il suo link referral per invitare l'amico D su B-Infinity, ricevi il {0}% dei profitti giornalieri di grid trading automatizzato dell'amico D come commissione da agente di livello {1}.
+Quando l'amico D usa il suo link referral per invitare l'amico E su B-Infinity, ricevi il {0}% dei profitti giornalieri di grid trading automatizzato dell'amico E come commissione da agente di livello {1}.
+Quando l'amico E usa il suo link referral per invitare l'amico F su B-Infinity, ricevi il {0}% dei profitti giornalieri di grid trading automatizzato dell'amico F come commissione da agente di livello {1}.
+Il totale delle sei percentuali di commissione è {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+Ciò significa che puoi guadagnare commissioni sui profitti giornalieri idonei di grid trading automatizzato generati dai membri di tutti e sei i livelli di referral, secondo la percentuale applicabile a ciascun livello.
+Chiarimento importante:
+La commissione totale del {0}% è la somma delle sei percentuali per livello. Non significa che ricevi il {1}% dei profitti di ogni membro. I profitti idonei di ciascun membro sono soggetti alla percentuale del rispettivo livello di referral.
+Riguardo agli agenti della piattaforma:
+Amico
+
+# ---- Points mall ----
+Negozio punti
+Riscatto nel negozio punti
+PUNTI TOTALI GUADAGNATI
+{0} / {1} PM
+{0} PM a Stella {1} · {2} USDT/settimana
+Livello massimo raggiunto
+Non ancora Stella
+Stella {0}
+Collezionista punti Stella {0}
+Stella
+Questa settimana
+Partner del team
+Dal livello {0}
+Guadagna premi del negozio punti
+Guadagna punti costruendo il tuo team
+Costruisci e fai crescere la tua rete di referral fino a {0} generazioni per guadagnare premi del negozio punti (PM). Ricevi punti per ogni membro idoneo aggiunto alla rete, calcolati in base al suo livello di generazione.
+Costruisci e fai crescere la tua rete di referral fino a {0} livelli di generazione per guadagnare premi del negozio punti (PM). Ricevi punti per ogni membro idoneo aggiunto alla rete, calcolati in base al suo livello di generazione.
+Come guadagnare punti:
+[Fino alla generazione di livello {0}]
+{0} punti a persona.
+{0}  punti a persona.
+Come diventare collezionista punti Stella nel negozio punti:
+Punti richiesti:
+Stipendio settimanale:
+Più il tuo team cresce, più punti puoi guadagnare e più ti avvicini ai livelli Stella superiori e agli stipendi settimanali.
+{0} pt
+
+# ---- Assets ----
+Asset totali · USDT
+Asset di strategia attivi
+Wallet flessibile (prelievo)
+Guadagni cumulativi
+Reddito cumulativo
+Cumulativo
+Guadagni di oggi
+Ricarica
+Prelievo
+Trasferimento
+Calendario dei redditi
+Guadagni del {0}
+Questo mese
+Composizione dei redditi
+Settimana
+Mese
+Tutto
+Strategia + partner + admin
+Strategia, partner, admin
+Strategia, partner, premi
+Profitto complessivo
+Reddito da strategia
+Commissione di team
+Premi admin
+I guadagni di oggi includono {0} USDT dagli ordini di strategia, {1} USDT dalla commissione di team giornaliera e un bonus admin di {2} USDT.
+Storico estratti
+Reddito da strategia
+Guadagni di strategia giornalieri
+Guadagni reddito di prova
+Commissione partner gen. {0}
+I premi partner gen. {0} vengono accreditati ogni giorno
+Premio admin
+Bonus
+Flessibile → wallet deposito
+Trasferimento a UUID {0}
+Ricevuto da UUID {0}
+Prelievo · {s}
+Deposito · {s}
+Accreditato
+In elaborazione
+In attesa
+Rifiutato
+A un altro utente
+Tra wallet
+UUID del destinatario
+UUID di {0} cifre
+Importo (USDT)
+Disponibile
+Max
+Il trasferimento minimo a un altro utente è {0} USDT.
+Il trasferimento minimo tra wallet è {0} USDT.
+Trasferimento minimo: {0} USDT a un altro utente, {1} USDT tra wallet
+Conferma trasferimento
+Da
+A
+Wallet flessibile
+Wallet deposito
+Seleziona wallet
+Trasferimento riuscito
+L'importo minimo di trasferimento è {0} USDT
+Non puoi trasferire al tuo stesso account
+Inserisci un UUID valido di 7 cifre
+Saldo insufficiente
+Inserisci la tua password fondi
+{0} USDT disponibili
+{0} USDT strategia + {1} USDT prelievo
+Distribuzione dei fondi
+Guida al wallet flessibile:
+I fondi del wallet flessibile provengono da premi di trading, attività, giornalieri, referral, team e altri premi conformi alle regole della piattaforma.
+Il saldo del wallet flessibile può essere prelevato in qualsiasi momento (secondo le regole di prelievo di B-Infinity).
+I fondi del wallet flessibile possono essere trasferiti al wallet asset di strategia per funzioni e acquisti designati della piattaforma.
+Puoi prelevare i fondi dal wallet flessibile al tuo wallet crypto collegato in qualsiasi momento.
+Wallet asset di strategia attivi:
+I fondi depositati dall'utente vengono assegnati al wallet asset di strategia attivi e possono essere usati per acquistare abbonamenti, iscrizioni e trading di strategia.
+B-Infinity si riserva il diritto di aggiornare le regole del wallet quando necessario. Prevalgono gli ultimi annunci della piattaforma.
+
+# ---- Deposit ----
+Deposita USDT
+Inserisci l'importo del deposito
+Min. {0} USDT
+Importo
+Continua
+Istruzioni di ricarica (asset digitali)
+L'indirizzo di deposito supporta solo la rete e la valuta attualmente selezionate.
+Copia o scansiona l'indirizzo fornito ed effettua il deposito con la rete e la valuta corrette.
+Dopo la ricarica all'indirizzo sopra, la transazione deve essere confermata da tutti i nodi della rete prima che i fondi vengano accreditati sul tuo account.
+L'importo minimo di ricarica è {0} USDT. I depositi richiedono la conferma della rete blockchain e vengono di solito accreditati entro {1}-{2} minuti.
+Deposito USDT TRC{0}
+Indirizzo di deposito
+Indirizzo di deposito copiato
+Importo da inviare
+indirizzo
+Rete
+Invia solo tramite la rete
+a questo indirizzo. Altri asset o reti andranno persi.
+Scade tra
+Indirizzo scaduto
+Genera nuovo indirizzo
+Ho effettuato il pagamento
+Pagamento rilevato
+In attesa di conferma della rete
+Conferma della rete
+Rete confermata
+Conferme blockchain completate
+Conferma in corso
+Conferma del deposito in corso
+Abbiamo ricevuto il segnale di pagamento. I nodi della rete stanno confermando la transazione, di solito entro {0}–{1} minuti.
+Fondi accreditati
+Accredita sull'account
+Accreditato sull'account
+Deposito riuscito
+Aggiunto ai tuoi asset di strategia attivi. Ora puoi avviare l'attività di oggi.
+Totale pagato
+Hash della transazione
+Trasferimento on-chain
+Inserisci un importo di deposito
+Il deposito minimo è {0} USDT
+Le opzioni di deposito sono ancora in caricamento
+Nessuna rete di deposito disponibile
+Impossibile verificare il pagamento.
+Nessun pagamento ricevuto prima della scadenza dell'indirizzo
+Copiato
+
+# ---- Withdraw ----
+Preleva USDT
+Prelievo su wallet
+Indirizzo wallet · USDT tramite BEP{0} e TRC{1}
+Incolla indirizzo
+Indirizzo di ricezione
+Importo del prelievo
+L'importo di prelievo per transazione va da {0} USDT a {1} USDT.
+L'importo di prelievo per transazione va da — USDT a {0} USDT.
+Istruzioni di prelievo (asset digitali)
+Prima di inviare una richiesta di prelievo, verifica con attenzione importo, commissioni, indirizzo di ricezione e rete blockchain. Una volta confermata on-chain, la transazione è generalmente irreversibile.
+La piattaforma applica una commissione GAS di prelievo del {0}%.
+I prelievi vengono normalmente elaborati entro {0} - {1} ore.
+Servizio clienti: in caso di problemi durante il prelievo, contatta il centro assistenza clienti. Offriamo supporto online {0}/{1}.
+Inserisci un indirizzo TRC20 valido
+Inserisci un importo
+Richiesta inviata
+Richiesta inviata · In revisione
+Prelievo in revisione
+La tua richiesta è presso il nostro team di revisione. I prelievi vengono normalmente elaborati entro {0}–{1} ore.
+Di solito entro {0}–{1} ore
+ID richiesta
+Inviato al tuo wallet
+Riceverai
+Ricevi
+Stato
+In revisione
+
+# ---- Profile ----
+UUID:
+UUID copiato
+Numero di telefono copiato
+KYC verificato
+KYC non verificato
+KYC in revisione
+✓ KYC verificato
+Non verificato
+Verificato
+Verifica dell'identità
+Verifica la tua identità in pochi minuti
+Verifica KYC
+Cambia password di accesso
+Password attuale
+Inserisci la password attuale
+Nuova password
+Conferma nuova password
+Reinserisci la nuova password
+Aggiorna password
+Password di accesso aggiornata
+Le nuove password non coincidono
+Inserisci una nuova password
+Centro assistenza
+Chi siamo
+Info
+Informazioni su B-Infinity
+Esci
+Sei uscito
+Canale Telegram
+Assistenza Telegram
+Assistenza WhatsApp
+Aggiornamenti su Telegram
+Scrivi al nostro supporto
+Chat individuale con un operatore
+Assistenza B-Infinity
+Online · chat individuale
+Team di assistenza online {0}/{1}
+CHATTA CON NOI
+Ciao, qui è l'assistenza B-Infinity. Come possiamo aiutarti oggi?
+Grazie, un operatore ha ricevuto il tuo messaggio e risponderà a breve.
+Scrivi un messaggio
+Ciao
+Apri WhatsApp
+Apertura di WhatsApp…
+Apertura del canale Telegram di B-Infinity
+Il link {s} non è ancora disponibile
+Avviso ufficiale del servizio clienti:
+Lingua: {s}
+Prossimamente
+Centro missioni
+Attività, bonus e vantaggi aggiuntivi (centro attività)
+Io
+Tu
+Cambia
+Chiudi
+
+# ---- KYC ----
+Passo {0} di {1} · Dati personali
+Passo {0} di {1} · Dati del documento
+Nazionalità
+Nome
+Nome completo (deve corrispondere al documento d'identità)
+Come riportato sul documento
+Tipo di documento
+Carta d'identità
+Passaporto
+Patente di guida
+Numero del documento
+Inserisci il numero del documento
+Numero del documento corrispondente per completare la verifica.
+Fronte del documento
+Retro del documento
+Tocca per caricare
+Passo successivo
+Invia
+Invia per la revisione
+Inviato per la revisione
+Dopo l'invio, il nostro team esamina manualmente i documenti. La revisione si completa entro {0} ore.
+Revisione entro {0} ore
+Il nostro team esaminerà i documenti entro {0} ore. Dopo l'approvazione vedrai l'etichetta di verifica sul profilo.
+La tua identità è stata verificata. L'etichetta di verifica ora appare sul tuo profilo.
+Avvia KYC
+Inserisci il tuo nome completo
+Inserisci il numero del documento
+Carica entrambe le foto per continuare
+Verifica dell'identità:
+Devi fornire solo:
+
+# ---- Help center ----
+Come funziona B-Infinity
+Come diventare un utente effettivo di B-Infinity
+Quando ricarichi il tuo account B-Infinity con ${0}, diventi subito un membro valido.
+Gli utenti validi possono usare il trading di strategia in modo permanente e hanno diritto ai prelievi.
+Ottieni il diritto di creare un team della community.
+Abbonamento membro valido:
+Un abbonato valido è un utente che ha completato un abbonamento ed è ancora nel periodo di abbonamento attivo. Solo gli utenti con abbonamento valido sono inclusi nei dati del team e nelle relative statistiche di guadagno.
+Quali sono le fonti di reddito di B-Infinity?
+I guadagni di B-Infinity vanno di pari passo con quelli degli utenti, e ogni nostro guadagno proviene dal mercato. Con il sistema di strategia intelligente aiutiamo gli utenti a ottenere profitti nel mercato crypto, mentre anche B-Infinity riceve il rendimento corrispondente.
+Riscatto nel negozio punti:
+Consiglio di sicurezza:
+
+# ---- About us ----
+CHI SIAMO
+Panoramica di B-Infinity
+B-Infinity è una piattaforma di trading finanziario che offre accesso ai mercati finanziari globali con tecnologia moderna e un ambiente di trading semplice da usare. La piattaforma semplifica il trading riunendo informazioni di mercato, strumenti di trading e diversi strumenti finanziari in un unico posto.
+Ci concentriamo su ricerca di mercato, soluzioni di trading tecnologiche e sviluppo continuo della piattaforma per aiutare gli utenti a capire i movimenti del mercato e prendere decisioni più consapevoli. Crediamo che trasparenza, affidabilità e gestione responsabile del rischio siano essenziali per relazioni durature con i nostri utenti.
+La nostra missione
+La nostra missione è sviluppare una piattaforma di trading finanziario affidabile e tecnologica al servizio degli utenti sui mercati globali.
+Vogliamo offrire una piattaforma dove gli utenti accedono agli strumenti finanziari disponibili, seguono i movimenti del mercato e usano strumenti di trading moderni con maggiore comodità. Puntando su affidabilità, informazioni trasparenti e pratiche di trading responsabili, creiamo un ambiente in cui ognuno decide in base ai propri obiettivi e alla propria tolleranza al rischio.
+Crediamo che l'accesso alla tecnologia di trading moderna debba accompagnarsi a informazioni chiare, pratiche responsabili e all'impegno di tutelare gli interessi degli utenti nei limiti dei servizi offerti.
+Prodotti di trading
+La nostra offerta si concentra sui principali mercati finanziari, tra cui forex, criptovalute e indici di mercato globali selezionati, in base alla disponibilità dei prodotti e ai requisiti regionali applicabili.
+Trading di criptovalute
+La nostra offerta crypto include i principali asset digitali e coppie di trading, come:
+Le coppie disponibili e le condizioni di mercato possono variare in base alla disponibilità della piattaforma.
+Forex e indici globali
+Dove disponibile, gli utenti possono accedere a coppie forex e indici globali selezionati, per seguire mercati diversi e diversificare le proprie strategie.
+B-Infinity vuole offrire accesso a un'ampia gamma di mercati finanziari da un'unica piattaforma. Invece di gestire account separati su servizi diversi, la piattaforma offre un modo comodo per esplorare più strumenti in un solo posto.
+Vantaggi tecnologici e di trading
+B-Infinity usa tecnologia di trading moderna e strumenti di monitoraggio del mercato per analizzare i prezzi, individuare opportunità e supportare un'esecuzione efficiente.
+Il nostro approccio tecnologico comprende:
+Soluzioni di trading automatizzato:
+Regole di trading predefinite e processi di esecuzione sistematici per ridurre l'intervento manuale costante.
+Monitoraggio del mercato in tempo reale:
+Monitoraggio dei movimenti di mercato e delle variazioni di prezzo per individuare opportunità di trading.
+Gestione del rischio:
+Controlli di trading e processi di monitoraggio adeguati per gestire l'esposizione nei periodi di volatilità.
+Gestione della liquidità:
+Monitoraggio della liquidità disponibile per supportare un'esecuzione efficiente.
+Efficienza di esecuzione:
+Elaborazione affidabile degli ordini in condizioni di mercato variabili, in base alla liquidità e all'infrastruttura disponibili.
+I mercati finanziari sono per natura imprevedibili. Gli strumenti di trading automatizzato non possono garantire profitti né escludere perdite. Un approccio responsabile deve bilanciare la ricerca di opportunità con una chiara comprensione del rischio.
+Il nostro obiettivo
+Il nostro obiettivo è rendere il trading finanziario più accessibile, comprensibile ed efficiente grazie alla tecnologia e a un ambiente ben strutturato.
+Sappiamo che le condizioni di mercato possono cambiare rapidamente. Per questo il nostro approccio privilegia disciplina, esecuzione efficiente e consapevolezza del rischio, non promesse di rendimenti garantiti.
+B-Infinity si impegna per l'innovazione continua, servizi incentrati sull'utente e uno sviluppo responsabile della piattaforma. Vogliamo costruire una fiducia duratura comunicando con chiarezza, migliorando l'esperienza di trading e mettendo trasparenza e consapevolezza del rischio al centro.
+Con questi principi vogliamo contribuire a un ecosistema finanziario digitale più accessibile e informato.
+
+# ---- Maintenance ----
+Manutenzione programmata
+Stiamo aggiornando B-Infinity
+Ordini e depositi sono sospesi mentre miglioriamo i server. I tuoi asset sono al sicuro e nulla va perso.
+Tempo rimanente stimato
+Anteprima pagina di manutenzione
+Esci dall'anteprima di manutenzione
+Secondi
+
+# ---- Market (coin detail) ----
+Ultimo prezzo
+Capitalizzazione
+Volume {0}h
+Massimo {0}h
+Minimo {0}h
+Compra
+Vendi
+Scorri per comprare
+Scorri per vendere
+Scorri per comprare BTC
+Ordine eseguito
+Hai comprato
+Hai venduto
+Vedi
+Prezzo
+Profitto
+Preferiti
+In rialzo
+In ribasso
+ultima ora
+ultima settimana
+ultimo mese
+ultimo anno
+
+# ---- Messages ----
+Account creato con successo
+Effettua di nuovo l'accesso
+Effettua di nuovo l'accesso.
+Accesso non riuscito. Riprova.
+Impossibile raggiungere il server. Controlla la connessione e riprova.
+Qualcosa è andato storto. Riprova.
+Questo account non è attivo. Contatta l'assistenza.
+Impossibile effettuare l'ordine. Riprova.
+Codice di verifica errato
+Inserisci un numero di telefono valido
+Inserisci una password di accesso
+Inserisci una password fondi (solo numeri)
+Per la tua sicurezza, le password di accesso vengono reimpostate dal nostro team di assistenza. Chatta con il servizio clienti e verificheremo il tuo account.
+Password dimenticata
+Contatta il servizio clienti
+OK
+
+# ---- Short labels ----
+I miei partner
+Gamma di prodotti
+{0} generazioni
+Minimo {0}
+· Importo ordine
+TRC{0} e BEP{1}, accredito rapido
+Il portafoglio flessibile e il portafoglio asset strategia hanno scopi diversi. Usali in base alle tue esigenze.
+Scade tra {0}:{1}
+Invia solo {s} sulla rete {t} a questo indirizzo. Altri asset o reti andranno persi.

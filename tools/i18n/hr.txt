@@ -1,0 +1,674 @@
+# Croatian (Hrvatski) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Izradi račun
+Registrirajte se i započnite na B-Infinity
+Broj telefona
+Unesite broj telefona
+E-pošta
+Unesite valjanu e-poštu
+Lozinka za prijavu
+Bilo koji znakovi
+Lozinka za sredstva
+Samo brojke
+Kôd pozivnice
+Unesite kôd pozivnice
+Automatski ispunjeno iz poveznice pozivnice
+Kôd za potvrdu
+Unesite kôd
+Slažem se s
+Ugovorom o uslugama
+i
+Pravilima privatnosti
+Uvjeti korištenja
+Registriraj se
+Već imate račun?
+Prijavite se
+Prijava
+Lozinka
+Unesite lozinku
+Zapamti račun
+Zaboravili ste lozinku?
+Nemate račun?
+Prijavom prihvaćam uvjete B-Infinity
+Traži državu ili pozivni broj
+Odaberite državu / regiju
+Odaberite državljanstvo
+Gmail
+
+# ---- Header, navigation ----
+Početna
+Pretplata
+Strategija
+Partneri
+Imovina
+Profil
+Podrška
+Jezik
+Korisnička služba
+Učitavanje…
+Natrag na profil
+
+# ---- Home ----
+Aktivni saldo strategije · USDT
+danas
+{0}% danas
+Dobro došli na platformu B-Infinity
+Dobro došli u B-Infinity — dovršite KYC za otključavanje isplata
+Airdrop akcija: povrat od {0} USDT je aktivan
+Korisnik {0} {1}****{2} uplatio je {3} USDT
+UPLATA
+Uplata USDT {0}/{1}
+Brzo knjiženje TRC{0} i BEP{1}
+Mreža TRC{0}, brzo knjiženje
+TRGOVINA BODOVA
+Zamijenite bodove za nagrade
+PREPORUKA
+Pozovite prijatelje i zarađujte kroz {0} generacija
+BUDITE U TIJEKU
+Službene vijesti i obavijesti
+SIGURNOST
+Službeno osoblje nikada neće tražiti vašu lozinku, kôd za potvrdu ili privatni ključ novčanika.
+Uplata
+Dodajte USDT, USDC ili ETH putem mreže BEP{0}.
+Sredstva se knjiže {0}/{1}.
+Isplata
+U vaš kripto novčanik
+Dnevnik naloga
+Vaši nalozi strategije
+Preporučite prijatelje
+Kopirajte svoju poveznicu za preporuku
+Kopiraj poveznicu za preporuku
+Pozovi prijatelje · Kopiraj poveznicu
+Pouzdani partneri
+Od prvog dana
+AIRDROP AKCIJA
+Airdrop akcija
+Povrat za sve korisnike
+U znak zahvale zajednici B-Infinity vraća {0} USDT. Za sudjelovanje dovršite KYC i izvršite jednu uplatu prije {1}. listopada. Nagrade se knjiže u vaš fleksibilni novčanik.
+Pridruži se
+NOVO · {0}
+Pozovi
+DNEVNA STRATEGIJA
+Pokreni strategiju
+Preskoči
+Saznaj više
+Pozovite prijatelje i zarađujte zajedno
+Podijelite svoju poveznicu. Proviziju dobivate svaki put kad pozvani prijatelj uplati, te dnevnu timsku proviziju do {0}% kroz {1} generacija.
+ID preporuke
+Vaša poveznica za preporuku
+Kopiraj poveznicu
+Poveznica za preporuku kopirana u međuspremnik
+Kôd pozivnice kopiran
+Pridružite se B-Infinity
+IZVAN GRANICA.
+IZVAN MOGUĆEG.
+Uvodna animacija
+Video projekta bit će dodan iz administracijske ploče
+
+# ---- Subscription ----
+Razina članstva
+ČLANSTVO U STRATEGIJI
+BESPLATNA PROBA
+Besplatan ulaz
+Besplatna proba
+Besplatno
+Zaključano
+Aktivno
+Završeno
+Spremno za kupnju
+Ispunite uvjete za kupnju
+Stopa prinosa
+Nalozi
+{0}/dan
+{0} put
+Uvjeti nadogradnje
+Uvjeti nadogradnje: nema
+Bez uvjeta nadogradnje
+Ispunjeno {0} od {1}
+Uvjet
+Saldo računa
+Saldo računa ({0} ~ {1})
+Ukupne uplate
+Pozivanje partnera
+U tijeku
+✓ Ispunjeno
+Trenutni napredak
+Pogodnosti razine
+Pogodnosti probne razine
+Limit transakcije (USDT)
+Dnevni nalog
+Broj dnevnih naloga
+Ulazni iznos (USDT)
+GAS za isplatu
+Limit po isplati (USDT)
+Broj isplata mjesečno
+Probna strategija za korisnike. Bez uvjeta nadogradnje.
+Kupi {0}
+Najprije kupite {0}
+Najprije kupite {0}
+Aktivno · Na strategiju
+Besplatna proba završena
+Završi besplatnu probu
+Vi ste {0}
+Imate {0} aktivnih strategija
+Nadogradnja s {0} na {1}
+Veći prinos i brži poslužitelji
+Potvrdi kupnju
+Svi uvjeti su ispunjeni. Dodajte {0} svojim pretplatama: {1} dnevni nalog s prinosom {2}% ~ {3}%. Radi usporedno s vašim ostalim aktivnim paketima u strategiji.
+Najprije ispunite sve uvjete nadogradnje
+{0} aktiviran
+Članstvo
+Običan korisnik
+
+# ---- Strategy ----
+Dnevni nalozi strategije
+Današnja dobit strategije
+Današnji nalog
+Spremno {0} od {1}
+{0} nalog spreman
+{0} naloga spremno
+Svi nalozi završeni
+Aktivna strategija
+Vaše pretplate
+{0} paket · povucite
+{0} paketa · povucite
+Još nema otključane pretplate
+Otključajte pretplatu {0} - {1} za početak dnevnih naloga strategije.
+Pogledaj pretplate
+Dodajte {0} za prinos {1}% ~ {2}%, veći iznos naloga i brže poslužitelje.
+{0} je spreman za kupnju: dodajte ga za prinos {1}% ~ {2}%, veći iznos naloga i brže poslužitelje.
+Nedavni nalozi
+Prikaži sve
+Spremno za izradu
+Izradi
+Postavi nalog
+Jednokratni nalog
+Jednokratni probni nalog
+Sljedeći nalog dostupan za
+Sljedeći nalog za
+Sljedeći nalog za {s}
+{0}: sljedeći nalog za {s}
+Iznos naloga
+Proc. dobit
+Odaberite poslužitelj
+Odaberite poslužitelj
+Najprije odaberite poslužitelj
+Standard · ciklus {0} min
+Skraćeno za {0} sekundi
+Poslužitelj je zauzet, odaberite drugi
+Otključajte {0} za korištenje poslužitelja {1}
+Optimalno
+Umjereno
+Zauzeto
+Besplatni probni nalog već je izvršen
+Povezivanje s
+Izvršavanje strategije
+Knjiženje dobiti
+Nalog završen
+Dobit uspješno knjižena
+Knjiženo u fleksibilni novčanik
+Ciklus strategije
+Primijenjena stopa prinosa
+Pogledaj izvode
+Gotovo
+ID naloga
+Nalog strategije · {0} · Poslužitelj{1}
+Probni prihod
+Neto prihod
+Ukupni prihod
+Naknada platforme
+Datum početka
+Datum završetka
+Još nema naloga. Izradite prvi nalog u strategiji.
+
+# ---- Partners ----
+VELIČINA MREŽE
+Učinkoviti partneri
+Učinkoviti
+Ukupno učinkovitih partnera
+{0}% uplatitelji razine {1}
+Moj kôd pozivnice
+Statistika partnera
+Novi partneri danas
+Novi uplatitelji danas
+Ukupna osobna provizija partnera
+Ukupne uplate partnera
+Ukupno iskorištenih bodova
+Članovi po generacijama
+Generacija {0}
+Generacija
+Učinkoviti članovi (svi)
+Strukturni volumen
+Dnevna nagrada partnera
+Dnevne nagrade partnera u vaš novčanik
+Popis tima ·
+članova
+u timu
+Registriran
+Uplaćeni iznos
+Razina {0}
+Suradnja agencija
+Savez agencija
+Plaća
+Program fiksne plaće za vođe
+USDT/mj.
+{0} aktivnih partnera
+Dijeljenjem poveznice pozivnice računa B-Infinity i dovođenjem {0} partnera koji aktiviraju račun, B-Infinity vas promiče u Program plaće za vođe. Primat ćete fiksnu mjesečnu plaću od {1} USDT.
+Napomena:
+Partneri koji putem svoje poveznice dovedu više od {0} aktivnih članova ostvaruju pravo na višu mjesečnu plaću vođe s većom zaradom prema uspješnosti zapošljavanja.
+Mjesečni uvjet aktivnosti:
+Nakon primitka plaće za prvi mjesec, članovi moraju svaki mjesec pozvati najmanje {0} nova valjana partnera kako bi zadržali pravo na mjesečnu plaću vođe.
+Razumijem
+
+# ---- Six-tier distribution (Agency) ----
+Mehanizam provizija šesterorazinske distribucije
+Kako bi brzo promovirala aplikaciju B-Infinity, ojačala prepoznatljivost i ugled marke B-Infinity u kripto i AI industriji te privukla više korisnika, B-Infinity je uvela šesterorazinski distribucijski model. Model širi bazu korisnika nagrađivanjem agenata za dnevnu dobit od automatiziranog grid tradinga koju ostvaruju njihove mreže preporuka.
+Kako funkcionira šesterorazinski distribucijski sustav?
+Kada pozovete prijatelja A, a svaki sljedeći prijatelj pozove drugu osobu u lancu preporuka, možete izgraditi šesterorazinski tim od prijatelja A, B, C, D, E i F.
+Ako svih šest prijatelja obavi dnevni automatizirani grid trading i ostvari prihvatljivu dobit, možete primati agentsku proviziju sa svake razine prema sljedećim stopama:
+{0}. Razina {1} – provizija {2}%
+Razina {0} – prijatelj A
+Razina {0} – prijatelj B
+Razina {0} – prijatelj C
+Razina {0} – prijatelj D
+Razina {0} – prijatelj E
+Razina {0} – prijatelj F
+Zbroj šest stopa
+na svim razinama
+Mehanizam provizija šesterorazinske distribucije funkcionira ovako:
+Razina {0}:
+Kada svojom poveznicom za preporuku pozovete prijatelja A u B-Infinity, primate {0}% dnevne dobiti prijatelja A od automatiziranog grid tradinga kao proviziju za preporuku.
+Kada prijatelj A svojom poveznicom pozove prijatelja B u B-Infinity, primate {0}% dnevne dobiti prijatelja B od automatiziranog grid tradinga kao agentsku proviziju razine {1}.
+Kada prijatelj B svojom poveznicom pozove prijatelja C u B-Infinity, primate {0}% dnevne dobiti prijatelja C od automatiziranog grid tradinga kao agentsku proviziju razine {1}.
+Kada prijatelj C svojom poveznicom pozove prijatelja D u B-Infinity, primate {0}% dnevne dobiti prijatelja D od automatiziranog grid tradinga kao agentsku proviziju razine {1}.
+Kada prijatelj D svojom poveznicom pozove prijatelja E u B-Infinity, primate {0}% dnevne dobiti prijatelja E od automatiziranog grid tradinga kao agentsku proviziju razine {1}.
+Kada prijatelj E svojom poveznicom pozove prijatelja F u B-Infinity, primate {0}% dnevne dobiti prijatelja F od automatiziranog grid tradinga kao agentsku proviziju razine {1}.
+Zbroj šest stopa provizije iznosi {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+To znači da možete zarađivati provizije od prihvatljive dnevne dobiti od automatiziranog grid tradinga članova na svih šest razina preporuka, prema stopi koja vrijedi za pojedinu razinu.
+Važno pojašnjenje:
+Ukupna stopa provizije od {0}% zbroj je šest stopa po razinama. To ne znači da primate {1}% dobiti svakog člana. Na prihvatljivu dobit svakog člana primjenjuje se stopa njegove razine preporuke.
+O agentima platforme:
+Prijatelj
+
+# ---- Points mall ----
+Trgovina bodova
+Iskorištavanje u trgovini bodova
+UKUPNO OSTVARENIH BODOVA
+{0} / {1} PM
+{0} PM do zvjezdice {1} · {2} USDT/tjedan
+Dosegnuta najviša razina
+Još bez zvjezdice
+Zvjezdica {0}
+Sakupljač bodova zvjezdica {0}
+Zvjezdica
+Ovaj tjedan
+Partneri u timu
+Od razine {0}
+Ostvarite nagrade trgovine bodova
+Skupljajte bodove izgradnjom tima
+Gradite i širite svoju mrežu preporuka do {0} generacija i ostvarujte nagrade trgovine bodova (PM). Za svakog prihvatljivog člana dodanog u mrežu dobivate bodove izračunate prema njegovoj generacijskoj razini.
+Gradite i širite svoju mrežu preporuka do {0} generacijskih razina i ostvarujte nagrade trgovine bodova (PM). Za svakog prihvatljivog člana dodanog u mrežu dobivate bodove izračunate prema njegovoj generacijskoj razini.
+Kako korisnici skupljaju bodove:
+[Do generacije razine {0}]
+{0} bodova po osobi.
+{0}  bodova po osobi.
+Kako postati sakupljač bodova sa zvjezdicom u trgovini bodova:
+Potrebni bodovi:
+Tjedna plaća:
+Što je vaš tim veći, to više bodova skupljate i bliže ste višim razinama zvjezdica i tjednoj plaći.
+{0} bod.
+
+# ---- Assets ----
+Ukupna imovina · USDT
+Imovina aktivne strategije
+Fleksibilni novčanik (isplata)
+Kumulativna zarada
+Kumulativni prihod
+Kumulativno
+Današnja zarada
+Nadoplata
+Isplata
+Prijenos
+Kalendar prihoda
+Zarada {0}
+Ovaj mjesec
+Sastav prihoda
+Tjedan
+Mjesec
+Sve
+Strategija + partneri + admin
+Strategija, partneri, admin
+Strategija, partneri, nagrade
+Ukupna dobit
+Prihod od strategije
+Timska provizija
+Nagrade admina
+Današnja zarada uključuje {0} USDT od naloga strategije, {1} USDT od dnevne timske provizije i bonus admina od {2} USDT.
+Povijest izvoda
+Prihod od strategije
+Dnevna zarada od strategije
+Zarada od probnog prihoda
+Provizija partnera gen. {0}
+Nagrade partnera gen. {0} knjiže se dnevno
+Nagrada admina
+Bonus
+Fleksibilni → novčanik za uplate
+Prijenos na UUID {0}
+Primljeno od UUID {0}
+Isplata · {s}
+Uplata · {s}
+Knjiženo
+U obradi
+Na čekanju
+Odbijeno
+Drugom korisniku
+Između novčanika
+UUID primatelja
+UUID od {0} znamenki
+Iznos (USDT)
+Dostupno
+Maks.
+Najmanji prijenos drugom korisniku je {0} USDT.
+Najmanji prijenos između novčanika je {0} USDT.
+Najmanji prijenos: {0} USDT drugom korisniku, {1} USDT između novčanika
+Potvrdi prijenos
+Iz
+U
+Fleksibilni novčanik
+Novčanik za uplate
+Odaberite novčanik
+Prijenos uspješan
+Najmanji iznos prijenosa je {0} USDT
+Ne možete prenositi na vlastiti račun
+Unesite valjani UUID od 7 znamenki
+Nedovoljno sredstava
+Unesite lozinku za sredstva
+Dostupno {0} USDT
+{0} USDT strategija + {1} USDT isplata
+Raspodjela sredstava
+Vodič za fleksibilni novčanik:
+Sredstva u fleksibilnom novčaniku potječu od nagrada za trgovanje, zadatke, dnevnih, preporučnih, timskih i drugih nagrada u skladu s pravilima platforme.
+Saldo fleksibilnog novčanika može se isplatiti u bilo kojem trenutku (prema pravilima isplate B-Infinity).
+Sredstva iz fleksibilnog novčanika mogu se prenijeti u novčanik imovine strategije za određene funkcije i kupnje na platformi.
+Sredstva iz fleksibilnog novčanika možete u bilo kojem trenutku isplatiti u povezani kripto novčanik.
+Novčanik imovine aktivne strategije:
+Sredstva koja korisnik uplati dodjeljuju se novčaniku imovine aktivne strategije i mogu se koristiti za kupnju pretplata, članstva i trgovanje strategijom.
+B-Infinity zadržava pravo ažuriranja pravila novčanika prema potrebi. Mjerodavne su najnovije obavijesti platforme.
+
+# ---- Deposit ----
+Uplati USDT
+Unesite iznos uplate
+Min. {0} USDT
+Iznos
+Nastavi
+Upute za nadoplatu (digitalna imovina)
+Adresa za uplatu podržava samo trenutno odabranu mrežu i valutu.
+Kopirajte ili skenirajte navedenu adresu i izvršite uplatu u ispravnoj mreži i valuti.
+Nakon nadoplate na gornju adresu, transakciju moraju potvrditi čvorovi mreže prije nego što se sredstva knjiže na vaš račun.
+Najmanji iznos nadoplate je {0} USDT. Uplate zahtijevaju potvrdu u blockchain mreži i obično se knjiže u roku od {1}-{2} minuta.
+Uplata USDT TRC{0}
+Adresa za uplatu
+Adresa za uplatu kopirana
+Iznos za slanje
+adresa
+Mreža
+Šaljite samo putem mreže
+na ovu adresu. Ostala imovina ili mreže bit će izgubljene.
+Istječe za
+Adresa je istekla
+Generiraj novu adresu
+Platio/la sam
+Plaćanje otkriveno
+Čeka se potvrda mreže
+Potvrda mreže
+Mreža potvrdila
+Potvrde blockchaina završene
+Potvrđivanje
+Potvrđujemo vašu uplatu
+Primili smo signal plaćanja. Čvorovi mreže potvrđuju transakciju, obično u roku od {0}–{1} minuta.
+Sredstva knjižena
+Knjiži na račun
+Knjiženo na račun
+Uplata uspješna
+Dodano imovini aktivne strategije. Sada možete započeti današnji zadatak.
+Ukupno plaćeno
+Hash transakcije
+Prijenos na lancu
+Unesite iznos uplate
+Najmanja uplata je {0} USDT
+Opcije uplate se još učitavaju
+Nema dostupnih mreža za uplatu
+Plaćanje nije moguće provjeriti.
+Nije primljeno plaćanje prije isteka adrese
+Kopirano
+
+# ---- Withdraw ----
+Isplati USDT
+Isplata u novčanik
+Adresa novčanika · USDT putem BEP{0} i TRC{1}
+Zalijepi adresu
+Adresa primatelja
+Iznos isplate
+Iznos isplate po transakciji je od {0} USDT do {1} USDT.
+Iznos isplate po transakciji je od — USDT do {0} USDT.
+Upute za isplatu (digitalna imovina)
+Prije slanja zahtjeva za isplatu pažljivo provjerite iznos, naknade, adresu primatelja i blockchain mrežu. Transakcija potvrđena na lancu obično je nepovratna.
+Platforma naplaćuje GAS naknadu za isplatu od {0}%.
+Isplate se obično obrađuju u roku od {0} - {1} sati.
+Korisnička služba: ako imate problema s isplatom, obratite se centru korisničke službe. Nudimo online podršku {0}/{1}.
+Unesite valjanu TRC20 adresu
+Unesite iznos
+Zahtjev poslan
+Zahtjev poslan · U pregledu
+Isplata u pregledu
+Vaš zahtjev je kod našeg tima za pregled. Isplate se obično obrađuju u roku od {0}–{1} sati.
+Obično u roku od {0}–{1} sati
+ID zahtjeva
+Poslano u vaš novčanik
+Primit ćete
+Primate
+Status
+U pregledu
+
+# ---- Profile ----
+UUID:
+UUID kopiran
+Broj telefona kopiran
+KYC potvrđen
+KYC nije potvrđen
+KYC u pregledu
+✓ KYC potvrđen
+Nije potvrđeno
+Potvrđeno
+Provjera identiteta
+Potvrdite svoj identitet za nekoliko minuta
+KYC provjera
+Promijeni lozinku za prijavu
+Trenutna lozinka
+Unesite trenutnu lozinku
+Nova lozinka
+Potvrdite novu lozinku
+Ponovno unesite novu lozinku
+Ažuriraj lozinku
+Lozinka za prijavu ažurirana
+Nove lozinke se ne podudaraju
+Unesite novu lozinku
+Centar za pomoć
+O nama
+O aplikaciji
+O B-Infinity
+Odjava
+Odjavljeni ste
+Telegram kanal
+Podrška putem Telegrama
+Podrška putem WhatsAppa
+Novosti na Telegramu
+Pišite podršci
+Razgovor 1:1 sa savjetnikom
+Podrška B-Infinity
+Online · razgovor 1:1
+Tim podrške online {0}/{1}
+RAZGOVARAJTE S NAMA
+Pozdrav, ovdje podrška B-Infinity. Kako vam danas možemo pomoći?
+Hvala, savjetnik je primio vašu poruku i uskoro će odgovoriti.
+Upišite poruku
+Pozdrav
+Otvori WhatsApp
+Otvaranje WhatsAppa…
+Otvaranje Telegram kanala B-Infinity
+Poveznica {s} još nije dostupna
+Službena obavijest korisničke službe:
+Jezik: {s}
+Uskoro
+Centar misija
+Dodatne aktivnosti, bonusi i pogodnosti (centar zadataka)
+Ja
+Vi
+Promijeni
+Zatvori
+
+# ---- KYC ----
+Korak {0} od {1} · Osobni podaci
+Korak {0} od {1} · Podaci dokumenta
+Državljanstvo
+Ime
+Puno ime (mora odgovarati osobnom dokumentu)
+Kako piše u dokumentu
+Vrsta dokumenta
+Osobna iskaznica
+Putovnica
+Vozačka dozvola
+Broj dokumenta
+Unesite broj dokumenta
+Odgovarajući broj dokumenta za dovršetak provjere.
+Prednja strana dokumenta
+Stražnja strana dokumenta
+Dodirnite za prijenos
+Sljedeći korak
+Pošalji
+Pošalji na pregled
+Poslano na pregled
+Nakon slanja naš tim ručno pregledava vaše dokumente. Pregled se završava u roku od {0} sati.
+Pregled u roku od {0} sati
+Naš tim pregledat će vaše dokumente u roku od {0} sati. Nakon odobrenja na profilu će se prikazati oznaka provjere.
+Vaš identitet je potvrđen. Oznaka provjere sada se prikazuje na vašem profilu.
+Pokreni KYC
+Unesite puno ime
+Unesite broj dokumenta
+Za nastavak prenesite obje fotografije
+Provjera identiteta:
+Trebate dostaviti samo:
+
+# ---- Help center ----
+Kako funkcionira B-Infinity
+Kako postati učinkovit korisnik B-Infinity
+Kada nadoplatite račun B-Infinity s ${0}, odmah postajete valjani član.
+Valjani korisnici mogu trajno koristiti trgovanje strategijom i imaju pravo na isplate.
+Ostvarite pravo na osnivanje zajedničkog tima.
+Pretplata valjanog člana:
+Valjani pretplatnik je korisnik koji je uspješno dovršio pretplatu i još je u aktivnom razdoblju pretplate. U podatke tima i povezanu statistiku zarade ubrajaju se samo korisnici s valjanom pretplatom.
+Koji su izvori prihoda B-Infinity?
+Prihodi B-Infinity usklađeni su s prihodima korisnika, a sav naš prihod dolazi s tržišta. Inteligentnim sustavom strategije pomažemo korisnicima ostvariti dobit na kripto tržištu, a B-Infinity pritom ostvaruje odgovarajući prinos.
+Iskorištavanje u trgovini bodova:
+Sigurnosni savjet:
+
+# ---- About us ----
+O NAMA
+B-Infinity ukratko
+B-Infinity je platforma za financijsko trgovanje koja korisnicima omogućuje pristup globalnim financijskim tržištima putem moderne tehnologije i jednostavnog trgovačkog okruženja. Naša platforma pojednostavljuje trgovanje objedinjujući tržišne informacije, alate za trgovanje i različite financijske instrumente na jednom mjestu.
+Usredotočeni smo na istraživanje tržišta, tehnološka rješenja za trgovanje i stalni razvoj platforme kako bismo korisnicima pomogli razumjeti kretanja tržišta i donositi promišljenije odluke. Vjerujemo da su transparentnost, pouzdanost i odgovorno upravljanje rizicima ključni za dugoročne odnose s korisnicima.
+Naša misija
+Naša misija je razviti pouzdanu, tehnološki utemeljenu platformu za financijsko trgovanje za korisnike na globalnim tržištima.
+Želimo pružiti platformu na kojoj korisnici pristupaju dostupnim financijskim instrumentima, prate kretanja tržišta i lakše koriste moderne alate za trgovanje. Usredotočeni na pouzdanost, transparentne informacije i odgovorno trgovanje, stvaramo okruženje u kojem svatko odlučuje prema svojim ciljevima i toleranciji na rizik.
+Vjerujemo da pristup modernoj tehnologiji trgovanja mora pratiti jasne informacije, odgovorna praksa i predanost zaštiti interesa korisnika u okviru naših usluga.
+Proizvodi za trgovanje
+Naša ponuda usredotočena je na glavna financijska tržišta, uključujući devizno tržište, kriptovalute i odabrane globalne indekse, ovisno o dostupnosti proizvoda i regionalnim zahtjevima.
+Trgovanje kriptovalutama
+Naša kripto ponuda uključuje glavnu digitalnu imovinu i parove za trgovanje, kao što su:
+Dostupni parovi za trgovanje i tržišni uvjeti mogu se razlikovati ovisno o dostupnosti platforme.
+Devize i globalni indeksi
+Gdje je dostupno, korisnici mogu pristupiti odabranim valutnim parovima i glavnim globalnim indeksima, pratiti različita tržišta i diversificirati svoje strategije.
+B-Infinity želi omogućiti pristup širokom rasponu financijskih tržišta putem jedne platforme. Umjesto upravljanja zasebnim računima kod različitih usluga, naša platforma nudi praktičan način istraživanja više instrumenata na jednom mjestu.
+Tehnološke i trgovačke prednosti
+B-Infinity koristi modernu tehnologiju trgovanja i alate za praćenje tržišta za analizu kretanja cijena, prepoznavanje prilika i podršku učinkovitom izvršavanju.
+Naš tehnološki pristup uključuje:
+Automatizirana rješenja za trgovanje:
+Unaprijed definirana pravila trgovanja i sustavni postupci izvršavanja koji smanjuju potrebu za stalnim ručnim intervencijama.
+Praćenje tržišta u stvarnom vremenu:
+Praćenje kretanja tržišta i promjena cijena radi prepoznavanja prilika za trgovanje.
+Upravljanje rizicima:
+Odgovarajuće kontrole trgovanja i postupci praćenja za upravljanje izloženošću u razdobljima volatilnosti.
+Upravljanje likvidnošću:
+Praćenje dostupne tržišne likvidnosti radi podrške učinkovitom izvršavanju.
+Učinkovitost izvršavanja:
+Pouzdana obrada naloga u promjenjivim tržišnim uvjetima, ovisno o dostupnoj likvidnosti i infrastrukturi.
+Financijska tržišta su po prirodi nepredvidiva. Automatizirani alati za trgovanje ne mogu jamčiti dobit niti isključiti mogućnost gubitka. Odgovoran pristup mora uravnotežiti traženje prilika s jasnim razumijevanjem rizika.
+Naš cilj
+Naš je cilj tehnologijom i dobro strukturiranim trgovačkim okruženjem učiniti financijsko trgovanje dostupnijim, razumljivijim i učinkovitijim.
+Svjesni smo da se tržišni uvjeti mogu brzo promijeniti. Zato naš pristup naglašava disciplinirano trgovanje, učinkovito izvršavanje i svijest o riziku, a ne obećanja zajamčenog prinosa.
+B-Infinity je predana stalnim inovacijama, uslugama usmjerenima na korisnika i odgovornom razvoju platforme. Dugoročno povjerenje želimo graditi jasnom komunikacijom, poboljšanjem iskustva trgovanja te stavljanjem transparentnosti i svijesti o riziku u središte našeg pristupa.
+Ovim načelima želimo pridonijeti dostupnijem i informiranijem digitalnom financijskom ekosustavu.
+
+# ---- Maintenance ----
+Planirano održavanje
+Nadograđujemo B-Infinity
+Nalozi i uplate su pauzirani dok poboljšavamo poslužitelje. Vaša je imovina sigurna i ništa se ne gubi.
+Procijenjeno preostalo vrijeme
+Pregled stranice održavanja
+Izađi iz pregleda održavanja
+Sekunde
+
+# ---- Market (coin detail) ----
+Posljednja cijena
+Tržišna kapitalizacija
+Volumen {0}h
+Najviše {0}h
+Najniže {0}h
+Kupi
+Prodaj
+Povucite za kupnju
+Povucite za prodaju
+Povucite za kupnju BTC-a
+Nalog izvršen
+Kupili ste
+Prodali ste
+Pogledaj
+Cijena
+Dobit
+Favoriti
+Dobitnici
+Gubitnici
+zadnji sat
+zadnji tjedan
+zadnji mjesec
+zadnja godina
+
+# ---- Messages ----
+Račun uspješno izrađen
+Prijavite se ponovno
+Prijavite se ponovno.
+Prijava nije uspjela. Pokušajte ponovno.
+Poslužitelj nije dostupan. Provjerite vezu i pokušajte ponovno.
+Došlo je do pogreške. Pokušajte ponovno.
+Ovaj račun nije aktivan. Obratite se podršci.
+Nalog nije moguće postaviti. Pokušajte ponovno.
+Neispravan kôd za potvrdu
+Unesite valjani broj telefona
+Unesite lozinku za prijavu
+Unesite lozinku za sredstva (samo brojke)
+Radi vaše sigurnosti lozinke za prijavu resetira naš tim podrške. Pišite korisničkoj službi i provjerit ćemo vaš račun.
+Zaboravljena lozinka
+Kontaktirajte korisničku službu
+U redu
+
+# ---- Short labels ----
+Moji partneri
+Ponuda proizvoda
+{0} generacija
+Najmanje {0}
+· Iznos naloga
+TRC{0} i BEP{1}, brzo knjiženje
+Fleksibilni novčanik i novčanik imovine strategije imaju različite namjene. Koristite ih prema svojim potrebama.
+Istječe za {0}:{1}
+Na ovu adresu šaljite samo {s} putem mreže {t}. Ostala imovina ili mreže bit će izgubljene.

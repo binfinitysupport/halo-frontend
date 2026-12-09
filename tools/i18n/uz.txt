@@ -1,0 +1,674 @@
+# Uzbek (Oʻzbekcha, Latin) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Hisob yaratish
+B-Infinity’da boshlash uchun roʻyxatdan oʻting
+Telefon raqami
+Telefon raqamini kiriting
+Email
+Toʻgʻri email kiriting
+Kirish paroli
+Istalgan belgilar
+Mablagʻ paroli
+Faqat raqamlar
+Taklif kodi
+Taklif kodini kiriting
+Taklif havolasidan avtomatik toʻldirildi
+Tasdiqlash kodi
+Kodni kiriting
+Men roziman:
+Xizmat koʻrsatish shartnomasi
+va
+Maxfiylik siyosati
+Foydalanish shartlari
+Roʻyxatdan oʻtish
+Hisobingiz bormi?
+Hozir kiring
+Kirish
+Parol
+Parolni kiriting
+Hisobni eslab qolish
+Parolni unutdingizmi?
+Hisobingiz yoʻqmi?
+Kirish orqali B-Infinity shartlariga rozilik bildiraman
+Mamlakat yoki kodni qidirish
+Mamlakat / hududni tanlang
+Fuqarolikni tanlang
+Gmail
+
+# ---- Header, navigation ----
+Bosh sahifa
+Obuna
+Strategiya
+Hamkorlar
+Aktivlar
+Profil
+Yordam
+Til
+Mijozlarga xizmat
+Yuklanmoqda…
+Profilga qaytish
+
+# ---- Home ----
+Faol strategiya balansi · USDT
+bugun
+bugun {0}%
+B-Infinity platformasiga xush kelibsiz
+B-Infinity’ga xush kelibsiz — pul yechishni ochish uchun KYC’dan oʻting
+Airdrop aksiyasi: {0} USDT qaytarish faol
+Foydalanuvchi {0} {1}****{2} {3} USDT kiritdi
+DEPOZIT
+USDT depoziti {0}/{1}
+Tezkor oʻtkazish TRC{0} va BEP{1}
+TRC{0} tarmogʻi, tezkor oʻtkazish
+BALLAR DOʻKONI
+Ballarni mukofotlarga almashtiring
+TAVSIYA
+Doʻstlarni taklif qiling, {0} avlod boʻylab daromad oling
+XABARDOR BOʻLING
+Rasmiy yangiliklar va eʼlonlar
+XAVFSIZLIK
+Rasmiy xodimlar hech qachon parolingiz, tasdiqlash kodi yoki hamyon shaxsiy kalitini soʻramaydi.
+Depozit
+BEP{0} tarmogʻi orqali USDT, USDC yoki ETH qoʻshing.
+Mablagʻlar {0}/{1} hisobga oʻtkaziladi.
+Yechish
+Kripto hamyoningizga
+Buyurtmalar jurnali
+Strategiya buyurtmalaringiz
+Doʻstlarni taklif qiling
+Tavsiya havolangizni nusxalang
+Tavsiya havolasini nusxalash
+Doʻstlarni taklif qilish · Havolani nusxalash
+Ishonchli hamkorlar
+Birinchi kundan
+AIRDROP AKSIYASI
+Airdrop aksiyasi
+Barcha foydalanuvchilar uchun qaytarish
+Hamjamiyatga minnatdorchilik sifatida B-Infinity {0} USDT qaytaradi. Qatnashish uchun KYC’dan oʻting va {1}-oktabrgacha bitta depozit kiriting. Mukofotlar moslashuvchan hamyoningizga oʻtkaziladi.
+Qoʻshilish
+YANGI · {0}
+Taklif qilish
+KUNLIK STRATEGIYA
+Strategiyani boshlash
+Oʻtkazib yuborish
+Batafsil
+Doʻstlarni taklif qiling, birga daromad oling
+Havolangizni ulashing. Taklif qilingan doʻstingiz har safar depozit kiritganda komissiya olasiz, shuningdek {1} avlod boʻylab {0}% gacha kunlik jamoa komissiyasi.
+Tavsiya ID
+Tavsiya havolangiz
+Havolani nusxalash
+Tavsiya havolasi buferga nusxalandi
+Taklif kodi nusxalandi
+B-Infinity’ga qoʻshiling
+CHEGARALARDAN TASHQARI.
+IMKONIYATLARDAN TASHQARI.
+Kirish animatsiyasi
+Loyiha videosi admin panelidan qoʻshiladi
+
+# ---- Subscription ----
+Aʼzolik darajasi
+STRATEGIYA AʼZOLIGI
+BEPUL SINOV
+Bepul kirish
+Bepul sinov
+Bepul
+Qulflangan
+Faol
+Yakunlangan
+Sotib olishga tayyor
+Sotib olish uchun shartlarni bajaring
+Daromad stavkasi
+Buyurtmalar
+{0}/kun
+{0} marta
+Darajani oshirish shartlari
+Darajani oshirish shartlari: yoʻq
+Darajani oshirish shartlari yoʻq
+{1} tadan {0} tasi bajarildi
+Shart
+Hisob balansi
+Hisob balansi ({0} ~ {1})
+Jami depozitlar
+Hamkorlarni taklif qilish
+Jarayonda
+✓ Bajarildi
+Joriy natija
+Daraja imtiyozlari
+Sinov darajasi imtiyozlari
+Tranzaksiya limiti (USDT)
+Kunlik buyurtma
+Kunlik buyurtmalar soni
+Kirish summasi (USDT)
+Yechish uchun GAS
+Bir martalik yechish limiti (USDT)
+Oylik yechishlar soni
+Foydalanuvchilar uchun sinov strategiyasi. Darajani oshirish shartlari yoʻq.
+{0} sotib olish
+Avval {0} sotib oling
+Iltimos, avval {0} sotib oling
+Faol · Strategiyaga oʻtish
+Bepul sinov yakunlandi
+Bepul sinovni yakunlash
+Siz {0}siz
+Sizda {0} ta faol strategiya bor
+{0} dan {1} ga oshirish
+Yuqoriroq daromad va tezroq serverlar
+Xaridni tasdiqlash
+Barcha shartlar bajarildi. {0} ni obunalaringizga qoʻshing: {2}% ~ {3}% daromad bilan kuniga {1} ta buyurtma. Strategiyada boshqa faol rejalaringiz bilan birga ishlaydi.
+Avval darajani oshirishning barcha shartlarini bajaring
+{0} faollashtirildi
+Aʼzolik
+Oddiy foydalanuvchi
+
+# ---- Strategy ----
+Kunlik strategiya buyurtmalari
+Bugungi strategiya foydasi
+Bugungi buyurtma
+{1} tadan {0} tasi tayyor
+{0} ta buyurtma tayyor
+{0} ta buyurtma tayyor
+Barcha buyurtmalar bajarildi
+Faol strategiya
+Obunalaringiz
+{0} ta reja · suring
+{0} ta reja · suring
+Hali ochilgan obuna yoʻq
+Kunlik strategiya buyurtmalarini boshlash uchun {0} - {1} obunasini oching.
+Obunalarni koʻrish
+{1}% ~ {2}% daromad, kattaroq buyurtma summasi va tezroq serverlar uchun {0} ni qoʻshing.
+{0} sotib olishga tayyor: {1}% ~ {2}% daromad, kattaroq buyurtma summasi va tezroq serverlar uchun qoʻshing.
+Soʻnggi buyurtmalar
+Hammasini koʻrish
+Yaratishga tayyor
+Yaratish
+Hozir buyurtma berish
+Bir martalik buyurtma
+Bir martalik sinov buyurtmasi
+Keyingi buyurtma mavjud boʻladi:
+Keyingi buyurtma:
+Keyingi buyurtma: {s}
+{0}: keyingi buyurtma {s} dan keyin
+Buyurtma summasi
+Taxminiy foyda
+Serverni tanlang
+Server tanlang
+Avval server tanlang
+Standart · {0} daqiqalik sikl
+{0} soniyaga qisqartirildi
+Bu server band, boshqasini tanlang
+{1} serverlaridan foydalanish uchun {0} ni oching
+Optimal
+Oʻrtacha
+Band
+Bepul sinov buyurtmasi allaqachon bajarilgan
+Ulanmoqda:
+Strategiya bajarilmoqda
+Foyda qayd etilmoqda
+Buyurtma bajarildi
+Foyda muvaffaqiyatli qayd etildi
+Moslashuvchan hamyoningizga oʻtkazildi
+Strategiya sikli
+Qoʻllangan daromad stavkasi
+Hisobotlarni koʻrish
+Tayyor
+Buyurtma ID
+Strategiya buyurtmasi · {0} · Server{1}
+Sinov daromadi
+Sof daromad
+Umumiy daromad
+Platforma komissiyasi
+Boshlanish sanasi
+Tugash sanasi
+Hali buyurtmalar yoʻq. Birinchi buyurtmangizni Strategiyadan yarating.
+
+# ---- Partners ----
+TARMOQ HAJMI
+Samarali hamkorlar
+Samarali
+Jami samarali hamkorlar
+{0}% {1}-daraja depozitchilari
+Mening taklif kodim
+Hamkorlar statistikasi
+Bugungi yangi hamkorlar
+Bugungi yangi depozitchilar
+Hamkorlarning jami shaxsiy komissiyasi
+Hamkorlarning jami depozitlari
+Jami sarflangan ballar
+Avlodlar boʻyicha aʼzolar
+{0}-avlod
+Avlod
+Samarali aʼzolar (barchasi)
+Tuzilma hajmi
+Hamkorlarning kunlik mukofoti
+Hamkorlarning kunlik mukofotlari hamyoningizga
+Jamoa roʻyxati ·
+aʼzo
+jamoada
+Roʻyxatdan oʻtgan
+Depozit summasi
+{0}-daraja
+Agentlik hamkorligi
+Agentliklar ittifoqi
+Maosh
+Yetakchining belgilangan maosh dasturi
+USDT/oy
+{0} ta faol hamkor
+B-Infinity hisobingizning taklif havolasini ulashib, hisobini faollashtiradigan {0} ta hamkorni jalb qilsangiz, B-Infinity sizni Yetakchi maosh dasturiga koʻtaradi. Siz har oy {1} USDT belgilangan maosh olasiz.
+Eslatma:
+Taklif havolasi orqali {0} tadan ortiq faol aʼzo jalb qilgan hamkorlar jalb qilish natijalariga koʻra yuqoriroq daromadli oshirilgan oylik yetakchi maoshiga ega boʻladi.
+Oylik faollik talabi:
+Birinchi oylik maoshni olgandan soʻng, oylik yetakchi maoshini saqlab qolish uchun aʼzolar har oy kamida {0} ta yangi haqiqiy hamkorni taklif qilishi kerak.
+Tushunarli
+
+# ---- Six-tier distribution (Agency) ----
+Olti bosqichli tarqatish komissiyasi mexanizmi
+B-Infinity ilovasini tez ommalashtirish, kripto va AI sohalarida B-Infinity brendining tanilishi va obroʻsini mustahkamlash hamda koʻproq foydalanuvchilarni jalb qilish maqsadida B-Infinity olti bosqichli tarqatish modelini joriy qildi. Model agentlarni ularning tavsiya tarmoqlari yaratgan kunlik avtomatlashtirilgan grid trading foydasi uchun mukofotlash orqali foydalanuvchilar bazasini kengaytiradi.
+Olti bosqichli tarqatish tizimi qanday ishlaydi?
+Siz A doʻstni taklif qilsangiz va har bir keyingi doʻst tavsiya zanjirida boshqa odamni taklif qilsa, A, B, C, D, E va F doʻstlardan iborat olti bosqichli jamoa tuzishingiz mumkin.
+Agar olti doʻstning barchasi kunlik avtomatlashtirilgan grid trading’ni bajarib, maqbul foyda olsa, har bir bosqichdan quyidagi stavkalar boʻyicha agent komissiyasini olishingiz mumkin:
+{0}. {1}-bosqich – {2}% komissiya
+{0}-bosqich – A doʻst
+{0}-bosqich – B doʻst
+{0}-bosqich – C doʻst
+{0}-bosqich – D doʻst
+{0}-bosqich – E doʻst
+{0}-bosqich – F doʻst
+Olti stavka yigʻindisi
+barcha bosqichlarda
+Olti bosqichli tarqatish komissiyasi mexanizmi quyidagicha ishlaydi:
+{0}-bosqich:
+Tavsiya havolangiz orqali A doʻstni B-Infinity’ga taklif qilsangiz, A doʻstning kunlik avtomatlashtirilgan grid trading foydasining {0}% ini tavsiya komissiyasi sifatida olasiz.
+A doʻst oʻz havolasi orqali B doʻstni B-Infinity’ga taklif qilsa, B doʻstning kunlik avtomatlashtirilgan grid trading foydasining {0}% ini {1}-bosqich agent komissiyasi sifatida olasiz.
+B doʻst oʻz havolasi orqali C doʻstni B-Infinity’ga taklif qilsa, C doʻstning kunlik avtomatlashtirilgan grid trading foydasining {0}% ini {1}-bosqich agent komissiyasi sifatida olasiz.
+C doʻst oʻz havolasi orqali D doʻstni B-Infinity’ga taklif qilsa, D doʻstning kunlik avtomatlashtirilgan grid trading foydasining {0}% ini {1}-bosqich agent komissiyasi sifatida olasiz.
+D doʻst oʻz havolasi orqali E doʻstni B-Infinity’ga taklif qilsa, E doʻstning kunlik avtomatlashtirilgan grid trading foydasining {0}% ini {1}-bosqich agent komissiyasi sifatida olasiz.
+E doʻst oʻz havolasi orqali F doʻstni B-Infinity’ga taklif qilsa, F doʻstning kunlik avtomatlashtirilgan grid trading foydasining {0}% ini {1}-bosqich agent komissiyasi sifatida olasiz.
+Olti komissiya stavkasining yigʻindisi {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+Bu shuni anglatadiki, siz barcha olti tavsiya bosqichidagi aʼzolarning maqbul kunlik avtomatlashtirilgan grid trading foydasidan har bir bosqichga tegishli stavka boʻyicha komissiya olishingiz mumkin.
+Muhim izoh:
+{0}% umumiy komissiya stavkasi olti bosqich stavkalarining yigʻindisidir. Bu har bir aʼzo foydasining {1}% ini olasiz degani emas. Har bir aʼzoning maqbul foydasiga uning tavsiya bosqichi stavkasi qoʻllanadi.
+Platforma agentlari haqida:
+Doʻst
+
+# ---- Points mall ----
+Ballar doʻkoni
+Ballar doʻkonida sarflash
+JAMI TOPILGAN BALLAR
+{0} / {1} PM
+{1}-yulduzgacha {0} PM · {2} USDT/hafta
+Eng yuqori darajaga yetildi
+Hali yulduz emas
+{0}-yulduz
+{0}-yulduzli ball yigʻuvchi
+Yulduz
+Bu hafta
+Jamoa hamkorlari
+{0}-darajadan
+Ballar doʻkoni mukofotlarini oling
+Jamoa qurib ball yigʻing
+Ballar doʻkoni (PM) mukofotlarini olish uchun tavsiya tarmogʻingizni {0} avlodgacha quring va kengaytiring. Tarmogʻingizga qoʻshilgan har bir maqbul aʼzo uchun uning avlod darajasiga qarab hisoblangan ball olasiz.
+Ballar doʻkoni (PM) mukofotlarini olish uchun tavsiya tarmogʻingizni {0} avlod darajasigacha quring va kengaytiring. Tarmogʻingizga qoʻshilgan har bir maqbul aʼzo uchun uning avlod darajasiga qarab hisoblangan ball olasiz.
+Foydalanuvchilar qanday ball yigʻadi:
+[{0}-daraja avlodigacha]
+Har bir kishi uchun {0} ball.
+Har bir kishi uchun {0}  ball.
+Ballar doʻkonida yulduzli ball yigʻuvchi qanday boʻlish mumkin:
+Kerakli ballar:
+Haftalik maosh:
+Jamoangiz qanchalik katta boʻlsa, shunchalik koʻp ball yigʻasiz va yuqoriroq yulduz darajalari hamda haftalik maoshga yaqinlashasiz.
+{0} ball
+
+# ---- Assets ----
+Jami aktivlar · USDT
+Faol strategiya aktivlari
+Moslashuvchan hamyon (yechish)
+Jamlangan daromad
+Jamlangan tushum
+Jamlangan
+Bugungi daromad
+Toʻldirish
+Yechish
+Oʻtkazma
+Daromad taqvimi
+{0} daromadi
+Bu oy
+Daromad tarkibi
+Hafta
+Oy
+Hammasi
+Strategiya + hamkorlar + admin
+Strategiya, hamkorlar, admin
+Strategiya, hamkorlar, mukofotlar
+Umumiy foyda
+Strategiya daromadi
+Jamoa komissiyasi
+Admin mukofotlari
+Bugungi daromad strategiya buyurtmalaridan {0} USDT, kunlik jamoa komissiyasidan {1} USDT va {2} USDT admin bonusini oʻz ichiga oladi.
+Hisobotlar tarixi
+Strategiya daromadi
+Kunlik strategiya daromadi
+Sinov daromadi
+{0}-avlod hamkorlari komissiyasi
+{0}-avlod hamkorlari mukofotlari har kuni oʻtkaziladi
+Admin mukofoti
+Bonus
+Moslashuvchan → depozit hamyoni
+UUID {0} ga oʻtkazma
+UUID {0} dan qabul qilindi
+Yechish · {s}
+Depozit · {s}
+Oʻtkazildi
+Ishlanmoqda
+Kutilmoqda
+Rad etildi
+Boshqa foydalanuvchiga
+Hamyonlar oʻrtasida
+Qabul qiluvchi UUID
+{0} xonali UUID
+Summa (USDT)
+Mavjud
+Maks.
+Boshqa foydalanuvchiga eng kam oʻtkazma {0} USDT.
+Hamyonlar oʻrtasida eng kam oʻtkazma {0} USDT.
+Eng kam oʻtkazma: boshqa foydalanuvchiga {0} USDT, hamyonlar oʻrtasida {1} USDT
+Oʻtkazmani tasdiqlash
+Qayerdan
+Qayerga
+Moslashuvchan hamyon
+Depozit hamyoni
+Hamyonni tanlang
+Oʻtkazma muvaffaqiyatli
+Eng kam oʻtkazma summasi {0} USDT
+Oʻz hisobingizga oʻtkazib boʻlmaydi
+Toʻgʻri 7 xonali UUID kiriting
+Balans yetarli emas
+Mablagʻ parolingizni kiriting
+{0} USDT mavjud
+{0} USDT strategiya + {1} USDT yechish
+Mablagʻlar taqsimoti
+Moslashuvchan hamyon qoʻllanmasi:
+Moslashuvchan hamyondagi mablagʻlar savdo, vazifa, kunlik, tavsiya, jamoa va platforma qoidalariga mos boshqa mukofotlardan tushadi.
+Moslashuvchan hamyon balansini istalgan vaqtda yechish mumkin (B-Infinity yechish qoidalariga koʻra).
+Moslashuvchan hamyondagi mablagʻlarni platformaning muayyan funksiyalari va xaridlari uchun strategiya aktivlari hamyoniga oʻtkazish mumkin.
+Moslashuvchan hamyondan bogʻlangan kripto hamyoningizga istalgan vaqtda pul yechishingiz mumkin.
+Faol strategiya aktivlari hamyoni:
+Foydalanuvchi kiritgan mablagʻlar faol strategiya aktivlari hamyoniga ajratiladi va obuna, aʼzolik hamda strategiya savdosi uchun ishlatilishi mumkin.
+B-Infinity zarurat tugʻilganda hamyon qoidalarini yangilash huquqini oʻzida saqlab qoladi. Platformaning eng soʻnggi eʼlonlari amal qiladi.
+
+# ---- Deposit ----
+USDT kiritish
+Depozit summasini kiriting
+Min. {0} USDT
+Summa
+Davom etish
+Toʻldirish yoʻriqnomasi (raqamli aktivlar)
+Depozit manzili faqat tanlangan tarmoq va valyutani qoʻllab-quvvatlaydi.
+Berilgan manzilni nusxalang yoki skanerlang va toʻgʻri tarmoq hamda valyuta bilan depozit kiriting.
+Yuqoridagi manzilga toʻldirgandan soʻng, mablagʻ hisobingizga oʻtkazilishidan oldin tranzaksiyani tarmoq tugunlari tasdiqlashi kerak.
+Eng kam toʻldirish summasi {0} USDT. Depozitlar blokcheyn tarmogʻida tasdiqlanishi kerak va odatda {1}-{2} daqiqada hisobga oʻtkaziladi.
+USDT TRC{0} depoziti
+Depozit manzili
+Depozit manzili nusxalandi
+Yuboriladigan summa
+manzil
+Tarmoq
+Faqat ushbu tarmoq orqali yuboring:
+bu manzilga. Boshqa aktivlar yoki tarmoqlar yoʻqoladi.
+Muddati tugaydi:
+Manzil muddati tugadi
+Yangi manzil yaratish
+Toʻladim
+Toʻlov aniqlandi
+Tarmoq tasdigʻi kutilmoqda
+Tarmoq tasdigʻi
+Tarmoq tasdiqladi
+Blokcheyn tasdiqlari yakunlandi
+Tasdiqlanmoqda
+Depozitingiz tasdiqlanmoqda
+Toʻlov signalini oldik. Tarmoq tugunlari tranzaksiyani tasdiqlamoqda, odatda {0}–{1} daqiqada.
+Mablagʻ oʻtkazildi
+Hisobga oʻtkazish
+Hisobga oʻtkazildi
+Depozit muvaffaqiyatli
+Faol strategiya aktivlaringizga qoʻshildi. Endi bugungi vazifani boshlashingiz mumkin.
+Jami toʻlandi
+Tranzaksiya xeshi
+Blokcheyndagi oʻtkazma
+Depozit summasini kiriting
+Eng kam depozit {0} USDT
+Depozit variantlari hali yuklanmoqda
+Mavjud depozit tarmoqlari yoʻq
+Toʻlovni tekshirib boʻlmadi.
+Manzil muddati tugaguncha toʻlov kelmadi
+Nusxalandi
+
+# ---- Withdraw ----
+USDT yechish
+Hamyonga yechish
+Hamyon manzili · USDT BEP{0} va TRC{1} orqali
+Manzilni qoʻyish
+Qabul qiluvchi manzil
+Yechish summasi
+Har bir tranzaksiya uchun yechish summasi {0} USDT dan {1} USDT gacha.
+Har bir tranzaksiya uchun yechish summasi — USDT dan {0} USDT gacha.
+Yechish yoʻriqnomasi (raqamli aktivlar)
+Yechish soʻrovini yuborishdan oldin summa, komissiyalar, qabul qiluvchi manzil va blokcheyn tarmogʻini diqqat bilan tekshiring. Blokcheynda tasdiqlangan tranzaksiya odatda qaytarib boʻlmaydi.
+Platforma yechish uchun {0}% GAS komissiyasini oladi.
+Yechish soʻrovlari odatda {0} - {1} soatda koʻrib chiqiladi.
+Mijozlarga xizmat: yechishda muammoga duch kelsangiz, mijozlarga xizmat markaziga murojaat qiling. Biz {0}/{1} onlayn yordam koʻrsatamiz.
+Toʻgʻri TRC20 manzilini kiriting
+Summani kiriting
+Soʻrov yuborildi
+Soʻrov yuborildi · Koʻrib chiqilmoqda
+Yechish koʻrib chiqilmoqda
+Soʻrovingiz tekshiruv jamoamizda. Yechish soʻrovlari odatda {0}–{1} soatda koʻrib chiqiladi.
+Odatda {0}–{1} soatda
+Soʻrov ID
+Hamyoningizga yuborildi
+Siz olasiz
+Siz olasiz
+Holat
+Koʻrib chiqilmoqda
+
+# ---- Profile ----
+UUID:
+UUID nusxalandi
+Telefon raqami nusxalandi
+KYC tasdiqlangan
+KYC tasdiqlanmagan
+KYC koʻrib chiqilmoqda
+✓ KYC tasdiqlangan
+Tasdiqlanmagan
+Tasdiqlangan
+Shaxsni tasdiqlash
+Shaxsingizni bir necha daqiqada tasdiqlang
+KYC tasdiqlash
+Kirish parolini oʻzgartirish
+Joriy parol
+Joriy parolni kiriting
+Yangi parol
+Yangi parolni tasdiqlang
+Yangi parolni qayta kiriting
+Parolni yangilash
+Kirish paroli yangilandi
+Yangi parollar mos emas
+Yangi parol kiriting
+Yordam markazi
+Biz haqimizda
+Haqida
+B-Infinity haqida
+Chiqish
+Siz hisobdan chiqdingiz
+Telegram kanali
+Telegram orqali yordam
+WhatsApp orqali yordam
+Telegramdagi yangiliklar
+Yordam xizmatiga yozing
+Mutaxassis bilan shaxsiy chat
+B-Infinity yordami
+Onlayn · shaxsiy chat
+Yordam jamoasi onlayn {0}/{1}
+BIZ BILAN SUHBATLASHING
+Salom, bu B-Infinity yordam xizmati. Bugun sizga qanday yordam bera olamiz?
+Rahmat, mutaxassis xabaringizni oldi va tez orada javob beradi.
+Xabar yozing
+Salom
+WhatsApp’ni ochish
+WhatsApp ochilmoqda…
+B-Infinity Telegram kanali ochilmoqda
+{s} havolasi hali mavjud emas
+Mijozlarga xizmatning rasmiy xabari:
+Til: {s}
+Tez orada
+Missiyalar markazi
+Qoʻshimcha faoliyatlar, bonuslar va imtiyozlar (vazifalar markazi)
+Men
+Siz
+Oʻzgartirish
+Yopish
+
+# ---- KYC ----
+{1} dan {0}-qadam · Shaxsiy maʼlumotlar
+{1} dan {0}-qadam · Hujjat maʼlumotlari
+Fuqarolik
+Ism
+Toʻliq ism (shaxsni tasdiqlovchi hujjatga mos boʻlishi kerak)
+Hujjatda koʻrsatilganidek
+Hujjat turi
+ID karta
+Pasport
+Haydovchilik guvohnomasi
+Hujjat raqami
+Hujjat raqamini kiriting
+Tasdiqlashni yakunlash uchun tegishli hujjat raqami.
+Hujjatning old tomoni
+Hujjatning orqa tomoni
+Yuklash uchun bosing
+Keyingi qadam
+Yuborish
+Koʻrib chiqishga yuborish
+Koʻrib chiqishga yuborildi
+Yuborilgandan soʻng jamoamiz hujjatlaringizni qoʻlda tekshiradi. Tekshiruv {0} soat ichida yakunlanadi.
+{0} soat ichida tekshiriladi
+Jamoamiz hujjatlaringizni {0} soat ichida tekshiradi. Tasdiqlangach, profilingizda tasdiq belgisi paydo boʻladi.
+Shaxsingiz tasdiqlandi. Tasdiq belgisi endi profilingizda koʻrinadi.
+KYC’ni boshlash
+Toʻliq ismingizni kiriting
+Hujjat raqamini kiriting
+Davom etish uchun ikkala rasmni yuklang
+Shaxsni tasdiqlash:
+Faqat quyidagilarni taqdim etishingiz kerak:
+
+# ---- Help center ----
+B-Infinity qanday ishlaydi
+Qanday qilib B-Infinity’ning samarali foydalanuvchisi boʻlish mumkin
+B-Infinity hisobingizni ${0} ga toʻldirsangiz, darhol haqiqiy aʼzoga aylanasiz.
+Haqiqiy foydalanuvchilar strategiya savdosidan doimiy foydalanishi va pul yechishi mumkin.
+Hamjamiyat jamoasini tuzish huquqiga ega boʻling.
+Haqiqiy aʼzo obunasi:
+Haqiqiy obunachi — obunani muvaffaqiyatli rasmiylashtirgan va hali faol obuna davrida boʻlgan foydalanuvchi. Jamoa maʼlumotlari va tegishli daromad statistikasiga faqat haqiqiy obunaga ega foydalanuvchilar kiritiladi.
+B-Infinity daromad manbalari qanday?
+B-Infinity daromadi foydalanuvchilar daromadi bilan uygʻun boʻlib, barcha daromadimiz savdo bozoridan keladi. Aqlli strategiya tizimi orqali foydalanuvchilarga kripto bozorida foyda olishda yordam beramiz, B-Infinity esa tegishli daromad oladi.
+Ballar doʻkonida sarflash:
+Xavfsizlik maslahati:
+
+# ---- About us ----
+BIZ HAQIMIZDA
+B-Infinity qisqacha
+B-Infinity — zamonaviy texnologiyalar va qulay savdo muhiti orqali global moliya bozorlariga kirishni taʼminlaydigan moliyaviy savdo platformasi. Platformamiz bozor maʼlumotlari, savdo vositalari va turli moliyaviy instrumentlarni bir joyda jamlab, savdoni soddalashtiradi.
+Foydalanuvchilarga bozor harakatlarini tushunish va asosliroq qarorlar qabul qilishda yordam berish uchun bozor tadqiqotlari, texnologik savdo yechimlari va platformani doimiy rivojlantirishga eʼtibor qaratamiz. Shaffoflik, ishonchlilik va xavflarni masʼuliyat bilan boshqarish foydalanuvchilar bilan uzoq muddatli munosabatlarning asosi ekaniga ishonamiz.
+Bizning missiyamiz
+Missiyamiz — global bozorlardagi foydalanuvchilar uchun ishonchli, texnologiyaga asoslangan moliyaviy savdo platformasini yaratish.
+Foydalanuvchilar mavjud moliyaviy instrumentlardan foydalanadigan, bozor harakatlarini kuzatadigan va zamonaviy savdo vositalaridan qulayroq foydalanadigan platformani taqdim etmoqchimiz. Ishonchlilik, shaffof maʼlumot va masʼuliyatli savdoga eʼtibor qaratib, har kim oʻz maqsadlari va xavfga chidamliligiga qarab qaror qabul qiladigan muhit yaratamiz.
+Zamonaviy savdo texnologiyalariga kirish aniq maʼlumot, masʼuliyatli amaliyot va xizmatlarimiz doirasida foydalanuvchilar manfaatlarini himoya qilish majburiyati bilan birga boʻlishi kerak, deb hisoblaymiz.
+Savdo mahsulotlari
+Taklifimiz mahsulotlar mavjudligi va mintaqaviy talablarga qarab asosiy moliya bozorlari, jumladan valyuta bozori, kriptovalyutalar va tanlangan global indekslarga qaratilgan.
+Kriptovalyuta savdosi
+Kripto taklifimiz asosiy raqamli aktivlar va savdo juftliklarini oʻz ichiga oladi, masalan:
+Mavjud savdo juftliklari va bozor sharoitlari platforma mavjudligiga qarab farq qilishi mumkin.
+Valyuta va global indekslar
+Mavjud boʻlgan joylarda foydalanuvchilar tanlangan valyuta juftliklari va asosiy global indekslardan foydalanib, turli bozorlarni kuzatishi va strategiyalarini diversifikatsiya qilishi mumkin.
+B-Infinity bitta platforma orqali keng turdagi moliya bozorlariga kirishni taʼminlashni maqsad qilgan. Turli xizmatlarda alohida hisoblarni boshqarish oʻrniga, platformamiz bir nechta instrumentni bir joyda oʻrganishning qulay usulini taklif etadi.
+Texnologik va savdo afzalliklari
+B-Infinity narx harakatlarini tahlil qilish, imkoniyatlarni aniqlash va samarali ijroni qoʻllab-quvvatlash uchun zamonaviy savdo texnologiyalari va bozor monitoringi vositalaridan foydalanadi.
+Texnologik yondashuvimiz quyidagilarni oʻz ichiga oladi:
+Avtomatlashtirilgan savdo yechimlari:
+Doimiy qoʻlda aralashuv zaruratini kamaytiradigan oldindan belgilangan savdo qoidalari va tizimli ijro jarayonlari.
+Real vaqtda bozor monitoringi:
+Savdo imkoniyatlarini aniqlash uchun bozor harakatlari va narx oʻzgarishlarini kuzatish.
+Xavflarni boshqarish:
+Beqarorlik davrlarida tavakkalchilikni boshqarish uchun tegishli savdo nazorati va monitoring jarayonlari.
+Likvidlikni boshqarish:
+Samarali ijroni qoʻllab-quvvatlash uchun mavjud bozor likvidligini kuzatish.
+Ijro samaradorligi:
+Mavjud likvidlik va infratuzilmaga qarab, oʻzgaruvchan bozor sharoitlarida buyurtmalarni ishonchli qayta ishlash.
+Moliya bozorlari tabiatan oldindan aytib boʻlmaydigan. Avtomatlashtirilgan savdo vositalari foydani kafolatlay olmaydi yoki zarar ehtimolini yoʻqqa chiqara olmaydi. Masʼuliyatli yondashuv imkoniyatlarni izlash va xavfni aniq tushunish oʻrtasida muvozanat saqlashi kerak.
+Bizning maqsadimiz
+Maqsadimiz — texnologiya va yaxshi tuzilgan savdo muhiti orqali moliyaviy savdoni qulayroq, tushunarliroq va samaraliroq qilish.
+Bozor sharoitlari tez oʻzgarishi mumkinligini bilamiz. Shu sababli yondashuvimiz kafolatlangan daromad vaʼdasi oʻrniga intizomli savdo, samarali ijro va xavfni anglashga urgʻu beradi.
+B-Infinity doimiy innovatsiyalar, foydalanuvchiga yoʻnaltirilgan xizmat va platformani masʼuliyat bilan rivojlantirishga sodiq. Aniq muloqot, savdo tajribasini yaxshilash hamda shaffoflik va xavfni anglashni yondashuvimiz markaziga qoʻyish orqali uzoq muddatli ishonch qurmoqchimiz.
+Ushbu tamoyillar orqali qulayroq va xabardorroq raqamli moliyaviy ekotizimga hissa qoʻshmoqchimiz.
+
+# ---- Maintenance ----
+Rejali texnik xizmat
+B-Infinity’ni yangilamoqdamiz
+Serverlarni yaxshilayotganimizda buyurtmalar va depozitlar toʻxtatilgan. Aktivlaringiz xavfsiz va hech narsa yoʻqolmaydi.
+Taxminiy qolgan vaqt
+Texnik xizmat sahifasini oldindan koʻrish
+Texnik xizmat koʻrinishidan chiqish
+Soniya
+
+# ---- Market (coin detail) ----
+Soʻnggi narx
+Bozor kapitalizatsiyasi
+{0}s hajm
+{0}s eng yuqori
+{0}s eng past
+Sotib olish
+Sotish
+Sotib olish uchun suring
+Sotish uchun suring
+BTC sotib olish uchun suring
+Buyurtma bajarildi
+Siz sotib oldingiz
+Siz sotdingiz
+Koʻrish
+Narx
+Foyda
+Sevimlilar
+Oʻsuvchilar
+Tushuvchilar
+oxirgi soat
+oxirgi hafta
+oxirgi oy
+oxirgi yil
+
+# ---- Messages ----
+Hisob muvaffaqiyatli yaratildi
+Iltimos, qayta kiring
+Iltimos, qayta kiring.
+Kirish amalga oshmadi. Qayta urinib koʻring.
+Serverga ulanib boʻlmadi. Ulanishni tekshirib, qayta urinib koʻring.
+Xatolik yuz berdi. Qayta urinib koʻring.
+Bu hisob faol emas. Yordam xizmatiga murojaat qiling.
+Buyurtma berib boʻlmadi. Qayta urinib koʻring.
+Tasdiqlash kodi notoʻgʻri
+Toʻgʻri telefon raqamini kiriting
+Kirish parolini kiriting
+Mablagʻ parolini kiriting (faqat raqamlar)
+Xavfsizligingiz uchun kirish parollari yordam jamoamiz tomonidan tiklanadi. Mijozlarga xizmat bilan yozishing, hisobingizni tasdiqlaymiz.
+Parolni unutdim
+Mijozlarga xizmatga murojaat
+OK
+
+# ---- Short labels ----
+Mening hamkorlarim
+Mahsulotlar turi
+{0} avlod
+Kamida {0}
+· Buyurtma summasi
+TRC{0} va BEP{1}, tezkor oʻtkazish
+Moslashuvchan hamyon va strategiya aktivlari hamyoni turli maqsadlarga xizmat qiladi. Ulardan ehtiyojingizga qarab foydalaning.
+{0}:{1} dan keyin tugaydi
+Bu manzilga faqat {t} tarmogʻi orqali {s} yuboring. Boshqa aktivlar yoki tarmoqlar yoʻqoladi.

@@ -1,0 +1,674 @@
+# Polish (Polski) — one line per line of en.txt, same order.
+
+# ---- Sign in / register ----
+Utwórz konto
+Zarejestruj się, aby zacząć w B-Infinity
+Numer telefonu
+Wpisz numer telefonu
+E-mail
+Wpisz poprawny e-mail
+Hasło logowania
+Dowolne znaki
+Hasło środków
+Tylko cyfry
+Kod zaproszenia
+Wpisz kod zaproszenia
+Uzupełniono automatycznie z linku zaproszenia
+Kod weryfikacyjny
+Wpisz kod
+Akceptuję
+Umowę o świadczenie usług
+oraz
+Politykę prywatności
+Warunki korzystania
+Zarejestruj się
+Masz już konto?
+Zaloguj się
+Logowanie
+Hasło
+Wpisz hasło
+Zapamiętaj konto
+Nie pamiętasz hasła?
+Nie masz konta?
+Logując się, akceptuję warunki B-Infinity
+Szukaj kraju lub kodu
+Wybierz kraj / region
+Wybierz obywatelstwo
+Gmail
+
+# ---- Header, navigation ----
+Start
+Subskrypcja
+Strategia
+Partnerzy
+Aktywa
+Profil
+Pomoc
+Język
+Obsługa klienta
+Ładowanie…
+Wróć do profilu
+
+# ---- Home ----
+Aktywne saldo strategii · USDT
+dziś
+{0}% dziś
+Witamy na platformie B-Infinity
+Witamy w B-Infinity — przejdź KYC, aby odblokować wypłaty
+Akcja airdrop: zwrot {0} USDT trwa
+Użytkownik {0} {1}****{2} wpłacił {3} USDT
+WPŁATA
+Wpłata USDT {0}/{1}
+Szybkie zaksięgowanie TRC{0} i BEP{1}
+Sieć TRC{0}, szybkie zaksięgowanie
+SKLEP Z PUNKTAMI
+Wymieniaj punkty na nagrody
+POLECENIA
+Zapraszaj znajomych i zarabiaj w {0} pokoleniach
+BĄDŹ NA BIEŻĄCO
+Oficjalne wiadomości i ogłoszenia
+BEZPIECZEŃSTWO
+Oficjalni pracownicy nigdy nie poproszą o hasło, kod weryfikacyjny ani klucz prywatny portfela.
+Wpłać
+Dodaj USDT, USDC lub ETH przez sieć BEP{0}.
+Środki są księgowane {0}/{1}.
+Wypłać
+Do Twojego portfela krypto
+Dziennik zleceń
+Twoje zlecenia strategii
+Poleć znajomym
+Skopiuj link polecający
+Kopiuj link polecający
+Zaproś znajomych · Kopiuj link
+Zaufani partnerzy
+Od pierwszego dnia
+AKCJA AIRDROP
+Akcja airdrop
+Zwrot dla wszystkich użytkowników
+W podziękowaniu dla społeczności B-Infinity zwraca {0} USDT. Przejdź KYC i dokonaj wpłaty przed {1} paź., aby wziąć udział. Nagrody trafiają do Twojego portfela elastycznego.
+Dołącz teraz
+NOWOŚĆ · {0}
+Zaproś teraz
+CODZIENNA STRATEGIA
+Uruchom strategię
+Pomiń
+Dowiedz się więcej
+Zapraszaj znajomych i zarabiajcie razem
+Udostępnij swój link. Otrzymujesz prowizję za każdym razem, gdy zaproszony znajomy dokona wpłaty, oraz codzienną prowizję zespołową do {0}% w {1} pokoleniach.
+ID polecającego
+Twój link polecający
+Kopiuj link
+Link polecający skopiowano do schowka
+Kod zaproszenia skopiowany
+Dołącz do B-Infinity
+PONAD GRANICAMI.
+PONAD MOŻLIWOŚCIAMI.
+Animacja otwierająca
+Film projektu zostanie dodany z panelu administratora
+
+# ---- Subscription ----
+Poziom członkostwa
+CZŁONKOSTWO STRATEGII
+DARMOWY OKRES PRÓBNY
+Darmowy dostęp
+Darmowy okres próbny
+Za darmo
+Zablokowane
+Aktywne
+Ukończone
+Gotowe do zakupu
+Spełnij warunki, aby kupić
+Stopa zwrotu
+Zlecenia
+{0}/dzień
+{0} raz
+Warunki awansu
+Warunki awansu: brak
+Brak warunków awansu
+Spełniono {0} z {1}
+Warunek
+Saldo konta
+Saldo konta ({0} ~ {1})
+Suma wpłat
+Zapraszanie partnerów
+W toku
+✓ Spełniony
+Obecny postęp
+Korzyści poziomu
+Korzyści poziomu próbnego
+Limit transakcji (USDT)
+Zlecenie dzienne
+Zleceń dziennie
+Kwota wejściowa (USDT)
+GAS za wypłatę
+Limit jednej wypłaty (USDT)
+Wypłat miesięcznie
+Strategia próbna dla użytkownika. Brak warunków awansu.
+Kup {0}
+Najpierw kup {0}
+Najpierw kup {0}
+Aktywne · Przejdź do strategii
+Okres próbny zakończony
+Zakończ okres próbny
+Jesteś {0}
+Aktywne strategie: {0}
+Awans z {0} do {1}
+Wyższy zwrot i szybsze serwery
+Potwierdź zakup
+Wszystkie warunki spełnione. Dodaj {0} do subskrypcji: {1} zlecenie dziennie ze zwrotem {2}% ~ {3}%. Działa równolegle z innymi aktywnymi planami w Strategii.
+Najpierw spełnij wszystkie warunki awansu
+{0} aktywowany
+Członkostwo
+Zwykły użytkownik
+
+# ---- Strategy ----
+Codzienne zlecenia strategii
+Zysk ze strategii dziś
+Dzisiejsze zlecenie
+Gotowe {0} z {1}
+Gotowe zlecenia: {0}
+Gotowe zlecenia: {0}
+Wszystkie zlecenia wykonane
+Aktywna strategia
+Twoje subskrypcje
+Plany: {0} · przesuń
+Plany: {0} · przesuń
+Brak odblokowanych subskrypcji
+Odblokuj subskrypcję {0} - {1}, aby rozpocząć codzienne zlecenia strategii.
+Zobacz subskrypcje
+Dodaj {0}: zwrot {1}% ~ {2}%, wyższa kwota zlecenia i szybsze serwery.
+{0} jest gotowy do zakupu: dodaj go — zwrot {1}% ~ {2}%, wyższa kwota zlecenia i szybsze serwery.
+Ostatnie zlecenia
+Zobacz wszystkie
+Gotowe do utworzenia
+Utwórz
+Złóż zlecenie
+Zlecenie jednorazowe
+Jednorazowe zlecenie próbne
+Następne zlecenie dostępne za
+Następne zlecenie za
+Następne zlecenie za {s}
+{0}: następne zlecenie za {s}
+Kwota zlecenia
+Szac. zysk
+Wybierz serwer
+Wybierz serwer
+Najpierw wybierz serwer
+Standard · cykl {0} min
+Skrócono o {0} s
+Ten serwer jest zajęty, wybierz inny
+Odblokuj {0}, aby korzystać z serwerów {1}
+Optymalny
+Umiarkowany
+Zajęty
+Darmowe zlecenie próbne zostało już wykonane
+Łączenie z
+Wykonywanie strategii
+Księgowanie zysku
+Zlecenie ukończone
+Zysk zaksięgowany
+Zaksięgowano w portfelu elastycznym
+Cykl strategii
+Zastosowana stopa zwrotu
+Zobacz rozliczenia
+Gotowe
+ID zlecenia
+Zlecenie strategii · {0} · Serwer{1}
+Dochód próbny
+Dochód netto
+Dochód łączny
+Opłata platformy
+Data rozpoczęcia
+Data zakończenia
+Brak zleceń. Utwórz pierwsze zlecenie w Strategii.
+
+# ---- Partners ----
+WIELKOŚĆ SIECI
+Efektywni partnerzy
+Efektywni
+Łącznie efektywnych partnerów
+{0}% wpłacających poziomu {1}
+Mój kod zaproszenia
+Statystyki partnerów
+Nowi partnerzy dziś
+Nowi wpłacający dziś
+Łączna prowizja osobista partnerów
+Łączne wpłaty partnerów
+Łącznie wymienionych punktów
+Członkowie według pokoleń
+Pokolenie {0}
+Pokolenie
+Efektywni członkowie (wszyscy)
+Wolumen struktury
+Dzienna nagroda partnerska
+Dzienne nagrody partnerskie do portfela
+Lista zespołu ·
+członków
+w zespole
+Zarejestrowany
+Kwota wpłat
+Poziom {0}
+Współpraca agencyjna
+Sojusz agencji
+Pensja
+Program stałej pensji lidera
+USDT/mies.
+Aktywni partnerzy: {0}
+Udostępniając link zaproszenia do konta B-Infinity i pozyskując {0} partnerów, którzy aktywują konto, zostaniesz awansowany do Programu pensji lidera B-Infinity. Otrzymasz stałą miesięczną pensję w wysokości {1} USDT.
+Uwaga:
+Partnerzy, którzy pozyskają ponad {0} aktywnych członków przez swój link zaproszenia, mogą otrzymać wyższą miesięczną pensję lidera, zależną od wyników rekrutacji.
+Miesięczny wymóg aktywności:
+Po otrzymaniu pierwszej pensji członkowie muszą co miesiąc zapraszać co najmniej {0} nowych ważnych partnerów, aby zachować prawo do miesięcznej pensji lidera.
+Rozumiem
+
+# ---- Six-tier distribution (Agency) ----
+Sześciopoziomowy mechanizm prowizji dystrybucyjnej
+Aby szybko promować aplikację B-Infinity, wzmacniać rozpoznawalność i reputację marki B-Infinity w branży krypto i AI oraz przyciągać więcej użytkowników, B-Infinity przyjęło sześciopoziomowy model dystrybucji. Model ma poszerzać bazę użytkowników, nagradzając agentów za dzienne zyski z automatycznego grid tradingu generowane przez ich sieci poleceń.
+Jak działa sześciopoziomowy system dystrybucji?
+Gdy zaprosisz znajomego A, a każdy kolejny znajomy zaprosi następną osobę w łańcuchu poleceń, możesz zbudować sześciopoziomowy zespół ze znajomych A, B, C, D, E i F.
+Jeśli wszyscy sześciu znajomych wykona codzienny automatyczny grid trading i wygeneruje kwalifikujące się zyski, możesz otrzymywać prowizje agenta z każdego poziomu według stawek:
+{0}. Poziom {1} – prowizja {2}%
+Poziom {0} – Znajomy A
+Poziom {0} – Znajomy B
+Poziom {0} – Znajomy C
+Poziom {0} – Znajomy D
+Poziom {0} – Znajomy E
+Poziom {0} – Znajomy F
+Suma sześciu stawek
+na wszystkich poziomach
+Sześciopoziomowy mechanizm prowizji dystrybucyjnej działa następująco:
+Poziom {0}:
+Gdy zaprosisz znajomego A do B-Infinity przez swój link polecający, otrzymasz {0}% dziennych zysków z automatycznego grid tradingu znajomego A jako prowizję za polecenie.
+Gdy znajomy A zaprosi znajomego B do B-Infinity przez swój link polecający, otrzymasz {0}% dziennych zysków z automatycznego grid tradingu znajomego B jako prowizję agenta poziomu {1}.
+Gdy znajomy B zaprosi znajomego C do B-Infinity przez swój link polecający, otrzymasz {0}% dziennych zysków z automatycznego grid tradingu znajomego C jako prowizję agenta poziomu {1}.
+Gdy znajomy C zaprosi znajomego D do B-Infinity przez swój link polecający, otrzymasz {0}% dziennych zysków z automatycznego grid tradingu znajomego D jako prowizję agenta poziomu {1}.
+Gdy znajomy D zaprosi znajomego E do B-Infinity przez swój link polecający, otrzymasz {0}% dziennych zysków z automatycznego grid tradingu znajomego E jako prowizję agenta poziomu {1}.
+Gdy znajomy E zaprosi znajomego F do B-Infinity przez swój link polecający, otrzymasz {0}% dziennych zysków z automatycznego grid tradingu znajomego F jako prowizję agenta poziomu {1}.
+Suma sześciu stawek prowizji wynosi {0}% ({1}% + {2}% + {3}% + {4}% + {5}% + {6}%).
+Oznacza to, że możesz zarabiać prowizje od kwalifikujących się dziennych zysków z automatycznego grid tradingu członków wszystkich sześciu poziomów poleceń, według stawki właściwej dla każdego poziomu.
+Ważne wyjaśnienie:
+Łączna stawka prowizji {0}% to suma sześciu stawek poziomów. Nie oznacza, że otrzymujesz {1}% zysków każdego członka. Kwalifikujące się zyski każdego członka podlegają stawce jego poziomu poleceń.
+W sprawie agentów platformy:
+Znajomy
+
+# ---- Points mall ----
+Sklep z punktami
+Wymiana w sklepie z punktami
+ŁĄCZNIE ZDOBYTE PUNKTY
+{0} / {1} PM
+{0} PM do Gwiazdy {1} · {2} USDT/tydz.
+Osiągnięto najwyższy poziom
+Jeszcze nie Gwiazda
+Gwiazda {0}
+Kolekcjoner punktów Gwiazda {0}
+Gwiazda
+W tym tygodniu
+Partnerzy zespołu
+Z poziomu {0}
+Zdobywaj nagrody sklepu z punktami
+Zdobywaj punkty, budując zespół
+Buduj i rozwijaj sieć poleceń do {0} pokoleń, aby zdobywać nagrody sklepu z punktami (PM). Otrzymujesz punkty za każdego kwalifikującego się członka dodanego do sieci, naliczane według jego poziomu pokolenia.
+Buduj i rozwijaj sieć poleceń do {0} poziomów pokoleń, aby zdobywać nagrody sklepu z punktami (PM). Otrzymujesz punkty za każdego kwalifikującego się członka dodanego do sieci, naliczane według jego poziomu pokolenia.
+Jak zdobywać punkty:
+[Do pokolenia poziomu {0}]
+{0} pkt za osobę.
+{0}  pkt za osobę.
+Jak zostać kolekcjonerem punktów Gwiazda w sklepie z punktami:
+Wymagane punkty:
+Tygodniowa pensja:
+Im bardziej rośnie Twój zespół, tym więcej punktów zdobywasz i tym bliżej wyższych poziomów Gwiazdy oraz tygodniowych pensji.
+{0} pkt
+
+# ---- Assets ----
+Łączne aktywa · USDT
+Aktywa aktywnej strategii
+Portfel elastyczny (wypłata)
+Skumulowane zarobki
+Skumulowany dochód
+Skumulowane
+Dzisiejsze zarobki
+Doładowanie
+Wypłata
+Przelew
+Kalendarz dochodów
+Zarobki {0}
+Ten miesiąc
+Struktura dochodów
+Tydzień
+Miesiąc
+Wszystko
+Strategia + partnerzy + admin
+Strategia, partnerzy, admin
+Strategia, partnerzy, nagrody
+Łączny zysk
+Dochód ze strategii
+Prowizja zespołowa
+Nagrody admina
+Dzisiejsze zarobki obejmują {0} USDT ze zleceń strategii, {1} USDT z dziennej prowizji zespołowej i bonus admina {2} USDT.
+Historia rozliczeń
+Dochód ze strategii
+Dzienne zarobki ze strategii
+Zarobki z dochodu próbnego
+Prowizja partnerów pok. {0}
+Nagrody partnerów pok. {0} są księgowane codziennie
+Nagroda admina
+Bonus
+Elastyczny → portfel wpłat
+Przelew do UUID {0}
+Otrzymano od UUID {0}
+Wypłata · {s}
+Wpłata · {s}
+Zaksięgowano
+Przetwarzanie
+Oczekuje
+Odrzucono
+Do innego użytkownika
+Między portfelami
+UUID odbiorcy
+UUID z {0} cyfr
+Kwota (USDT)
+Dostępne
+Maks.
+Minimalny przelew do innego użytkownika to {0} USDT.
+Minimalny przelew między portfelami to {0} USDT.
+Minimalny przelew: {0} USDT do innego użytkownika, {1} USDT między portfelami
+Potwierdź przelew
+Z
+Do
+Portfel elastyczny
+Portfel wpłat
+Wybierz portfel
+Przelew wykonany
+Minimalna kwota przelewu to {0} USDT
+Nie możesz przelać środków na własne konto
+Wpisz poprawny 7-cyfrowy UUID
+Niewystarczające saldo
+Wpisz hasło środków
+Dostępne {0} USDT
+{0} USDT strategia + {1} USDT wypłata
+Podział środków
+Przewodnik po portfelu elastycznym:
+Środki w portfelu elastycznym pochodzą z nagród tradingowych, za zadania, dziennych, za polecenia, zespołowych i innych zgodnych z zasadami platformy.
+Saldo portfela elastycznego można wypłacić w dowolnym momencie (zgodnie z zasadami wypłat B-Infinity).
+Środki z portfela elastycznego można przelać do portfela aktywów strategii na wybrane funkcje i zakupy na platformie.
+Możesz w każdej chwili wypłacić środki z portfela elastycznego na powiązany portfel krypto.
+Portfel aktywów aktywnej strategii:
+Wpłacone przez użytkownika środki trafiają do portfela aktywów aktywnej strategii i mogą być używane do zakupu subskrypcji, członkostw i tradingu strategii.
+B-Infinity zastrzega sobie prawo do aktualizacji zasad portfela w razie potrzeby. Obowiązują najnowsze ogłoszenia platformy.
+
+# ---- Deposit ----
+Wpłać USDT
+Wpisz kwotę wpłaty
+Min. {0} USDT
+Kwota
+Dalej
+Instrukcja doładowania (aktywa cyfrowe)
+Adres wpłaty obsługuje tylko obecnie wybraną sieć i walutę.
+Skopiuj lub zeskanuj podany adres i dokonaj wpłaty we właściwej sieci i walucie.
+Po doładowaniu na powyższy adres transakcja musi zostać potwierdzona przez węzły sieci, zanim środki trafią na Twoje konto.
+Minimalna kwota doładowania to {0} USDT. Wpłaty wymagają potwierdzenia w sieci blockchain i zwykle są księgowane w ciągu {1}-{2} minut.
+Wpłata USDT TRC{0}
+Adres wpłaty
+Adres wpłaty skopiowany
+Kwota do wysłania
+adres
+Sieć
+Wysyłaj tylko przez sieć
+na ten adres. Inne aktywa lub sieci zostaną utracone.
+Wygasa za
+Adres wygasł
+Wygeneruj nowy adres
+Dokonałem płatności
+Wykryto płatność
+Oczekiwanie na potwierdzenie sieci
+Potwierdzenie sieci
+Sieć potwierdziła
+Potwierdzenia blockchain zakończone
+Potwierdzanie
+Potwierdzamy Twoją wpłatę
+Otrzymaliśmy sygnał płatności. Węzły sieci potwierdzają transakcję, zwykle w ciągu {0}–{1} minut.
+Środki zaksięgowane
+Zaksięguj na koncie
+Zaksięgowano na koncie
+Wpłata udana
+Dodano do aktywów aktywnej strategii. Możesz już rozpocząć dzisiejsze zadanie.
+Łącznie zapłacono
+Hash transakcji
+Przelew on-chain
+Wpisz kwotę wpłaty
+Minimalna wpłata to {0} USDT
+Opcje wpłaty wciąż się ładują
+Brak dostępnych sieci wpłat
+Nie udało się sprawdzić płatności.
+Nie otrzymano płatności przed wygaśnięciem adresu
+Skopiowano
+
+# ---- Withdraw ----
+Wypłać USDT
+Wypłata do portfela
+Adres portfela · USDT przez BEP{0} i TRC{1}
+Wklej adres
+Adres odbiorcy
+Kwota wypłaty
+Kwota wypłaty na transakcję wynosi od {0} USDT do {1} USDT.
+Kwota wypłaty na transakcję wynosi od — USDT do {0} USDT.
+Instrukcja wypłaty (aktywa cyfrowe)
+Przed wysłaniem wniosku o wypłatę dokładnie sprawdź kwotę, opłaty, adres odbiorcy i sieć blockchain. Po potwierdzeniu on-chain transakcja jest zwykle nieodwracalna.
+Platforma pobiera opłatę GAS za wypłatę w wysokości {0}%.
+Wypłaty są zwykle realizowane w ciągu {0} - {1} godzin.
+Obsługa klienta: w razie problemów z wypłatą skontaktuj się z centrum obsługi klienta. Zapewniamy wsparcie online {0}/{1}.
+Wpisz poprawny adres TRC20
+Wpisz kwotę
+Wniosek wysłany
+Wniosek wysłany · W weryfikacji
+Wypłata w weryfikacji
+Twój wniosek jest u naszego zespołu weryfikacji. Wypłaty są zwykle realizowane w ciągu {0}–{1} godzin.
+Zwykle w ciągu {0}–{1} godzin
+ID wniosku
+Wysłano do Twojego portfela
+Otrzymasz
+Otrzymujesz
+Status
+W weryfikacji
+
+# ---- Profile ----
+UUID:
+UUID skopiowany
+Numer telefonu skopiowany
+KYC zweryfikowane
+KYC niezweryfikowane
+KYC w weryfikacji
+✓ KYC zweryfikowane
+Niezweryfikowany
+Zweryfikowany
+Weryfikacja tożsamości
+Potwierdź tożsamość w kilka minut
+Weryfikacja KYC
+Zmień hasło logowania
+Obecne hasło
+Wpisz obecne hasło
+Nowe hasło
+Potwierdź nowe hasło
+Wpisz ponownie nowe hasło
+Zaktualizuj hasło
+Hasło logowania zaktualizowane
+Nowe hasła nie są zgodne
+Wpisz nowe hasło
+Centrum pomocy
+O nas
+Informacje
+O B-Infinity
+Wyloguj się
+Wylogowano
+Kanał Telegram
+Pomoc na Telegramie
+Pomoc na WhatsAppie
+Nowości na Telegramie
+Napisz do naszego wsparcia
+Czat indywidualny z konsultantem
+Wsparcie B-Infinity
+Online · czat indywidualny
+Zespół wsparcia online {0}/{1}
+NAPISZ DO NAS
+Cześć, tu wsparcie B-Infinity. Jak możemy dziś pomóc?
+Dziękujemy, konsultant otrzymał wiadomość i wkrótce odpowie.
+Wpisz wiadomość
+Cześć
+Otwórz WhatsApp
+Otwieranie WhatsAppa…
+Otwieranie kanału B-Infinity na Telegramie
+Link {s} nie jest jeszcze dostępny
+Oficjalne ogłoszenie obsługi klienta:
+Język: {s}
+Wkrótce
+Centrum misji
+Dodatkowe aktywności, bonusy i korzyści (centrum zadań)
+Ja
+Ty
+Zmień
+Zamknij
+
+# ---- KYC ----
+Krok {0} z {1} · Dane osobowe
+Krok {0} z {1} · Dane dokumentu
+Obywatelstwo
+Imię i nazwisko
+Pełne imię i nazwisko (zgodne z dokumentem tożsamości)
+Jak w dokumencie
+Rodzaj dokumentu
+Dowód osobisty
+Paszport
+Prawo jazdy
+Numer dokumentu
+Wpisz numer dokumentu
+Odpowiedni numer dokumentu, aby zakończyć weryfikację.
+Przód dokumentu
+Tył dokumentu
+Dotknij, aby przesłać
+Następny krok
+Wyślij
+Wyślij do weryfikacji
+Wysłano do weryfikacji
+Po wysłaniu nasz zespół ręcznie sprawdza dokumenty. Weryfikacja trwa do {0} godzin.
+Weryfikacja do {0} godzin
+Nasz zespół sprawdzi dokumenty w ciągu {0} godzin. Po zatwierdzeniu w profilu pojawi się oznaczenie weryfikacji.
+Twoja tożsamość została potwierdzona. Oznaczenie weryfikacji jest teraz widoczne w profilu.
+Rozpocznij KYC
+Wpisz pełne imię i nazwisko
+Wpisz numer dokumentu
+Prześlij oba zdjęcia, aby kontynuować
+Weryfikacja tożsamości:
+Wystarczy podać:
+
+# ---- Help center ----
+Jak działa B-Infinity
+Jak zostać efektywnym użytkownikiem B-Infinity
+Gdy doładujesz konto B-Infinity kwotą ${0}, od razu stajesz się ważnym członkiem.
+Ważni użytkownicy mogą na stałe korzystać z tradingu strategii i wypłacać środki.
+Zyskaj prawo do założenia zespołu społeczności.
+Ważna subskrypcja członka:
+Ważny subskrybent to użytkownik, który wykupił subskrypcję i wciąż jest w aktywnym okresie subskrypcji. Do danych zespołu i powiązanych statystyk zarobków wliczani są tylko użytkownicy z ważną subskrypcją.
+Jakie są źródła przychodów B-Infinity?
+Zarobki B-Infinity idą w parze z zarobkami użytkowników, a każdy nasz zarobek pochodzi z rynku. Dzięki inteligentnemu systemowi strategii pomagamy użytkownikom zarabiać na rynku krypto, a B-Infinity również otrzymuje odpowiedni zwrot.
+Wymiana w sklepie z punktami:
+Wskazówka bezpieczeństwa:
+
+# ---- About us ----
+O NAS
+B-Infinity w skrócie
+B-Infinity to platforma tradingu finansowego, która zapewnia dostęp do światowych rynków finansowych dzięki nowoczesnej technologii i przyjaznemu środowisku handlu. Nasza platforma upraszcza trading, łącząc informacje rynkowe, narzędzia handlowe i różne instrumenty finansowe w jednym miejscu.
+Skupiamy się na analizie rynku, technologicznych rozwiązaniach tradingowych i stałym rozwoju platformy, aby pomagać użytkownikom rozumieć ruchy rynku i podejmować lepsze decyzje. Uważamy, że przejrzystość, niezawodność i odpowiedzialne zarządzanie ryzykiem są kluczowe dla długotrwałych relacji z użytkownikami.
+Nasza misja
+Naszą misją jest rozwijanie niezawodnej, opartej na technologii platformy tradingu finansowego dla użytkowników na rynkach światowych.
+Chcemy oferować platformę, na której użytkownicy mają dostęp do instrumentów finansowych, śledzą ruchy rynku i wygodniej korzystają z nowoczesnych narzędzi. Stawiając na niezawodność, przejrzyste informacje i odpowiedzialny trading, tworzymy środowisko, w którym każdy decyduje zgodnie ze swoimi celami i tolerancją ryzyka.
+Uważamy, że dostęp do nowoczesnej technologii tradingowej powinien iść w parze z jasnymi informacjami, odpowiedzialnymi praktykami i ochroną interesów użytkowników w ramach naszych usług.
+Produkty tradingowe
+Nasza oferta obejmuje główne rynki finansowe, w tym rynek walutowy, kryptowaluty i wybrane światowe indeksy, w zależności od dostępności produktów i wymogów regionalnych.
+Handel kryptowalutami
+Nasza oferta krypto obejmuje główne aktywa cyfrowe i pary handlowe, takie jak:
+Dostępne pary i warunki rynkowe mogą się różnić w zależności od dostępności platformy.
+Rynek walutowy i indeksy światowe
+Tam, gdzie to możliwe, użytkownicy mają dostęp do wybranych par walutowych i głównych indeksów światowych, mogą śledzić różne rynki i dywersyfikować strategie.
+B-Infinity chce dawać dostęp do wielu rynków finansowych w jednej platformie. Zamiast prowadzić osobne konta w różnych serwisach, nasza platforma oferuje wygodny sposób poznawania wielu instrumentów w jednym miejscu.
+Przewagi technologiczne i tradingowe
+B-Infinity wykorzystuje nowoczesną technologię tradingową i narzędzia monitorowania rynku do analizy cen, wyszukiwania okazji i wsparcia sprawnej realizacji transakcji.
+Nasze technologiczne podejście obejmuje:
+Automatyczne rozwiązania tradingowe:
+Zdefiniowane z góry zasady handlu i systematyczne procesy realizacji, które ograniczają ciągłą ręczną ingerencję.
+Monitorowanie rynku w czasie rzeczywistym:
+Śledzenie ruchów rynku i zmian cen w celu wyszukiwania okazji handlowych.
+Zarządzanie ryzykiem:
+Odpowiednie kontrole handlowe i procesy monitorowania pomagające zarządzać ekspozycją w okresach zmienności.
+Zarządzanie płynnością:
+Monitorowanie dostępnej płynności w celu sprawnej realizacji transakcji.
+Sprawność realizacji:
+Niezawodna obsługa zleceń w zmiennych warunkach rynkowych, zależnie od dostępnej płynności i infrastruktury.
+Rynki finansowe są z natury nieprzewidywalne. Narzędzia automatycznego tradingu nie gwarantują zysków ani nie wykluczają strat. Odpowiedzialne podejście powinno łączyć szukanie okazji z jasnym rozumieniem ryzyka.
+Nasz cel
+Naszym celem jest uczynienie tradingu finansowego bardziej dostępnym, zrozumiałym i wydajnym dzięki technologii i dobrze zorganizowanemu środowisku.
+Wiemy, że warunki rynkowe mogą szybko się zmieniać. Dlatego stawiamy na dyscyplinę, sprawną realizację i świadomość ryzyka, a nie na obietnice gwarantowanych zysków.
+B-Infinity stawia na ciągłe innowacje, usługi skupione na użytkowniku i odpowiedzialny rozwój platformy. Chcemy budować trwałe zaufanie poprzez jasną komunikację, lepsze doświadczenie tradingowe oraz przejrzystość i świadomość ryzyka w centrum naszego podejścia.
+Kierując się tymi zasadami, chcemy przyczyniać się do bardziej dostępnego i świadomego cyfrowego ekosystemu finansowego.
+
+# ---- Maintenance ----
+Planowana konserwacja
+Aktualizujemy B-Infinity
+Zlecenia i wpłaty są wstrzymane, gdy ulepszamy serwery. Twoje aktywa są bezpieczne i nic nie zginie.
+Szacowany pozostały czas
+Podgląd strony konserwacji
+Zamknij podgląd konserwacji
+Sekundy
+
+# ---- Market (coin detail) ----
+Ostatnia cena
+Kapitalizacja
+Wolumen {0}h
+Maks. {0}h
+Min. {0}h
+Kup
+Sprzedaj
+Przesuń, aby kupić
+Przesuń, aby sprzedać
+Przesuń, aby kupić BTC
+Zlecenie zrealizowane
+Kupiono
+Sprzedano
+Zobacz
+Cena
+Zysk
+Ulubione
+Rosnące
+Spadające
+ostatnia godzina
+ostatni tydzień
+ostatni miesiąc
+ostatni rok
+
+# ---- Messages ----
+Konto zostało utworzone
+Zaloguj się ponownie
+Zaloguj się ponownie.
+Logowanie nie powiodło się. Spróbuj ponownie.
+Brak połączenia z serwerem. Sprawdź połączenie i spróbuj ponownie.
+Coś poszło nie tak. Spróbuj ponownie.
+To konto nie jest aktywne. Skontaktuj się z pomocą.
+Nie udało się złożyć zlecenia. Spróbuj ponownie.
+Nieprawidłowy kod weryfikacyjny
+Wpisz poprawny numer telefonu
+Wpisz hasło logowania
+Wpisz hasło środków (tylko cyfry)
+Ze względów bezpieczeństwa hasła logowania resetuje nasz zespół wsparcia. Napisz do obsługi klienta, a zweryfikujemy Twoje konto.
+Nie pamiętam hasła
+Skontaktuj się z obsługą klienta
+OK
+
+# ---- Short labels ----
+Moi partnerzy
+Oferta produktów
+Pokolenia: {0}
+Minimum {0}
+· Kwota zlecenia
+TRC{0} i BEP{1}, szybkie zaksięgowanie
+Portfel elastyczny i portfel aktywów strategii mają różne przeznaczenie. Korzystaj z nich zgodnie ze swoimi potrzebami.
+Wygasa za {0}:{1}
+Wysyłaj na ten adres tylko {s} w sieci {t}. Inne aktywa lub sieci zostaną utracone.
