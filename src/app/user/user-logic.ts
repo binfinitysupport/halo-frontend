@@ -3,6 +3,7 @@
 // Made by tools/convert.js from prototypes/b-infinity-prototype.html (the prototype's logic; React calls replaced by h()/ref()).
 // To change it, change the converter or the prototype and regenerate (see client/README.md).
 import { h, ref } from './user-h';
+import { environment } from '../../environments/environment';
 export class UserAppLogic {
     version = 0;
     props: any = {};
@@ -1231,7 +1232,7 @@ export class UserAppLogic {
                 transform: 'scale(' + sc + ')', transformOrigin: 'center'
             }
         }, el);
-        const referral = user.referralLink || `https://binfinity.app/reg?tid=${user.code}`;
+        const referral = user.referralLink || `${environment.appUrl}/reg?tid=${user.code}`;
         const copyReferral = () => this.copy(referral, 'Referral link has been successfully copied to clipboard');
         const navDefs = [
             [

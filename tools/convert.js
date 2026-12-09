@@ -205,7 +205,7 @@ patchOnce("if (!R.agree) return this.toast('Please agree to the Privacy Policy')
 patchOnce("const items = ['Welcome to B-Infinity", "const items = this.tickerItems(['Welcome to B-Infinity");
 patchOnce("'Airdrop event: 100,000 USDT giveback is live'];", "'Airdrop event: 100,000 USDT giveback is live']);");
 // Referral: the refer-a-friend popup and "copy link" use the referral link from the avengers API (refferalLink).
-patchOnce("const referral = `https://binfinity.app/reg?tid=${user.code}`;", "const referral = user.referralLink || `https://binfinity.app/reg?tid=${user.code}`;");
+patchOnce("const referral = `https://binfinity.app/reg?tid=${user.code}`;", "const referral = user.referralLink || `${environment.appUrl}/reg?tid=${user.code}`;"); // appUrl: the live domain (environments/)
 // Airdrop popup slides: the view model gets the four slide texts (see popupSlides() in user-app.component.ts).
 patchOnce("}), popup,", "}), popup, popupSlides: this.popupSlides(),");
 // ---- Client audit (round 2): subscription, strategy, home, login, profile, partners ----
@@ -301,6 +301,7 @@ logic = `// @ts-nocheck
 // Made by tools/convert.js from prototypes/b-infinity-prototype.html (the prototype's logic; React calls replaced by h()/ref()).
 // To change it, change the converter or the prototype and regenerate (see client/README.md).
 import { h, ref } from './user-h';
+import { environment } from '../../environments/environment';
 ` + logic.trim() + '\n';
 
 // ---------- Readable layout for user-logic.ts ----------
