@@ -18,9 +18,9 @@ import { AdminAuthService } from '../core/admin-auth.service';
     @if (variant() === 'side') {
       <aside class="sidebar">
         <div class="brand">
-          <div class="brand-mark">H</div>
+          <div class="brand-mark">B</div>
           <div class="brand-text">
-            <div class="brand-name">Halo</div>
+            <div class="brand-name">Beyond Infinity</div>
             <div class="brand-sub">ADMIN</div>
           </div>
         </div>
@@ -33,8 +33,8 @@ import { AdminAuthService } from '../core/admin-auth.service';
       <div class="overlay" (click)="closed.emit()"></div>
       <aside class="drawer">
         <div class="brand">
-          <div class="brand-mark">H</div>
-          <div class="grow brand-name">Halo Admin</div>
+          <div class="brand-mark">B</div>
+          <div class="grow brand-name">Beyond Infinity</div>
           <button class="close-x" (click)="closed.emit()" aria-label="Close menu">
             <app-icon name="close" [size]="16" [width]="2.4" />
           </button>

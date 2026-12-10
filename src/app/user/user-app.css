@@ -113,6 +113,9 @@
 .u-loading .loader { min-height: 0; background: transparent; border: 0; animation: none; }
 /* The top bar shows at once while a call runs (no fade, which can stay at 0 in a background tab). Scoped to the user app. */
 .u-root .progress-bar.on { opacity: 1; transition: none; }
+/* The order animation and its result page (UserAppComponent sets u-order-fx) are the prototype's own "working" screen:
+   no dark cover or top bar over them while the order call and the reload after it run. */
+.u-order-fx .u-loading, .u-order-fx .progress-bar { display: none; }
 /* Chrome on Android opens Google's "Touch to Search" panel at the bottom of the page when a tap lands on selectable text.
    The app is tap-only (addresses, codes, UUID and referral link have Copy buttons), so its text is not selectable;
    form fields stay selectable and editable. */

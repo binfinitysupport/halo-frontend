@@ -68,7 +68,7 @@ const MS_PER_HOUR = 3_600_000;
 
       <!-- Telegram links card: each link has its own Save button -->
       <div class="card-pad">
-        <div class="title">Telegram channels</div>
+        <div class="title">Support Links</div>
         @for (channel of channels; track channel.key) {
           <div class="tg-row">
             <div class="tg-label">{{ channel.label }}</div>
@@ -91,9 +91,10 @@ export class SettingsComponent {
   readonly hourPresets = MAINTENANCE_HOUR_PRESETS;
   readonly String = String; // lets the template call String(...)
   readonly channels = [
-    { key: 'official', label: 'Official channel' },
-    { key: 'support', label: 'Customer support' },
-    { key: 'community', label: 'Community group' },
+    { key: 'official', label: 'WhatsApp Support' },
+    { key: 'support', label: 'Telegram Support' },
+    { key: 'community', label: 'Telegram Channel' },
+    { key: 'forgotPassword', label: 'Forgot Password Channel' },
   ];
 
   data = signal<AdminSettings | null>(null); // the saved settings; null until loaded
@@ -104,7 +105,7 @@ export class SettingsComponent {
   minDeposit = '';
   minWithdrawal = '';
   hours = '2'; // maintenance duration being edited, as typed
-  links: Record<string, string> = { official: '', support: '', community: '' };
+  links: Record<string, string> = { official: '', support: '', community: '', forgotPassword: '' };
 
   constructor() {
     this.reload();
@@ -124,7 +125,12 @@ export class SettingsComponent {
         this.minDeposit = String(settings.minimumDeposit);
         this.minWithdrawal = String(settings.minimumWithdrawal);
         this.hours = String(settings.maintenanceDuration);
-        this.links = { official: settings.telegramLinkOne, support: settings.telegramLinkTwo, community: settings.telegramLinkThree };
+        this.links = {
+          official: settings.telegramLinkOne,
+          support: settings.telegramLinkTwo,
+          community: settings.telegramLinkThree,
+          forgotPassword: settings.telegramLinkFour ?? '',
+        };
       },
       error: (error) => this.error.set(errorMessage(error)),
     });
@@ -178,6 +184,7 @@ export class SettingsComponent {
       telegramLinkOne: (this.links['official'] ?? '').trim(),
       telegramLinkTwo: (this.links['support'] ?? '').trim(),
       telegramLinkThree: (this.links['community'] ?? '').trim(),
+      telegramLinkFour: (this.links['forgotPassword'] ?? '').trim(),
       minimumDeposit: this.minDeposit.trim(),
       minimumWithdrawal: this.minWithdrawal.trim(),
       maintenanceDuration: this.hoursAsNumber(),

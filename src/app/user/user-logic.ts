@@ -126,10 +126,14 @@ export class UserAppLogic {
         }));
         this.fxI = setInterval(() => {
             const t = Date.now() - this.fxT0;
-            if (t < 4300)
-                return this.setState({
-                    fxTick: t
-                });
+            if (t < 4300) {
+                const phase = (v) => v < 1700 ? 0 : v < 3200 ? 1 : 2;
+                if (phase(t) !== phase(this.state.fxTick || 0))
+                    this.setState({
+                        fxTick: t
+                    });
+                return;
+            }
             clearInterval(this.fxI);
             this.setState(s => {
                 const p = s.task.pending, u = {
@@ -531,7 +535,7 @@ export class UserAppLogic {
                 ...this.state
             };
         }
-        this.tick = setInterval(() => this.setState(s => {
+        this.tick = setInterval(() => (this.state.screen === 'detail' || this.state.screen === 'trade') && this.setState(s => {
             const p = {
                 ...s.prices
             };
@@ -1490,7 +1494,7 @@ export class UserAppLogic {
             },
             srv: tc ? {
                 name: VL(tc.i), amount: this.fmt(tc.amount) + ' USDT', est: ({
-                    1: '+1.12', 2: '+4.14', 3: '+10.8', 4: '+24.75'
+                    0: '+3', 1: '+1.12', 2: '+4.14', 3: '+10.8', 4: '+24.75'
                 })[tc.i] || ('+' + this.fmt(tc.amount * tc.y1 / 100) + ' ~ ' + this.fmt(tc.amount * tc.y2 / 100))
             } : {
                 name: '', amount: '', est: ''
@@ -1867,7 +1871,7 @@ export class UserAppLogic {
                     }
                 };
             }),
-            openChat: () => this.openLink('https://t.me/CometAGS_Channel', 'Telegram channel'), openLang: () => this.sheet('lang'), langFlag: lang.flag, langFlagUrl: this.flag(lang.flag), regFlagUrl: this.flag(R.iso), loginFlagUrl: this.flag(L.iso), kycFlagUrl: this.flag(K.iso),
+            openChat: () => this.openLink('https://t.me/BeyondInfinity_BI', 'Telegram channel'), openLang: () => this.sheet('lang'), langFlag: lang.flag, langFlagUrl: this.flag(lang.flag), regFlagUrl: this.flag(R.iso), loginFlagUrl: this.flag(L.iso), kycFlagUrl: this.flag(K.iso),
             // register
             reg: R, invite: s.invite, inviteLocked: s.inviteLocked, onInvite: (e) => this.setState({
                 invite: e.target.value
@@ -1938,7 +1942,7 @@ export class UserAppLogic {
                 this.setState({
                     sheet: null
                 });
-                this.openLink('https://t.me/CometAGS_Channel', 'Telegram channel');
+                this.openLink('https://t.me/BeyondInfinity_BI', 'Telegram channel');
             }),
             submitLogin, goRegisterMode: () => this.setState({
                 authMode: 'register'
@@ -2157,6 +2161,7 @@ export class UserAppLogic {
                     return;
                 e.currentTarget.setPointerCapture(e.pointerId);
                 this.dragStart = e.clientX - s.slideX;
+                this.dragX = s.slideX;
                 this.setState({
                     dragging: true
                 });
@@ -2164,18 +2169,24 @@ export class UserAppLogic {
             onKnobMove: (e) => {
                 if (!this.state.dragging)
                     return;
-                this.setState({
-                    slideX: Math.max(0, Math.min(maxX, e.clientX - this.dragStart))
-                });
+                const x = Math.max(0, Math.min(maxX, e.clientX - this.dragStart)), knob = e.currentTarget;
+                this.dragX = x;
+                knob.style.transform = 'translateX(' + x + 'px)';
+                knob.parentElement.firstElementChild.style.width = x + 64 + 'px';
             },
-            onKnobUp: () => {
+            onKnobUp: (e) => {
                 if (!this.state.dragging)
                     return;
-                if (this.state.slideX >= maxX - 24)
+                const x = this.dragX ?? this.state.slideX, knob = e.currentTarget;
+                this.dragX = null;
+                if (x >= maxX - 24)
                     execute();
                 else
                     this.setState({
                         slideX: 0, dragging: false
+                    }, () => {
+                        knob.style.transform = 'translateX(0px)';
+                        knob.parentElement.firstElementChild.style.width = '64px';
                     });
             },
             successCoin: h('div', {
@@ -2442,9 +2453,14 @@ export class UserAppLogic {
                     net: i
                 })
             })),
-            depAmt: DP.amt, depCoin: NET.coin, depMin: NET.min + ' ' + NET.coin, onDepAmt: (e) => this.upd('dep', {
-                amt: e.target.value.replace(/[^\d.]/g, '')
-            }),
+            depAmt: DP.amt, depCoin: NET.coin, depMin: NET.min + ' ' + NET.coin, onDepAmt: (e) => {
+                const amt = e.target.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1');
+                if (e.target.value !== amt)
+                    e.target.value = amt;
+                this.upd('dep', {
+                    amt
+                });
+            },
             depChips: NET.chips.map(v => ({
                 label: String(v), bg: DP.amt === String(v) ? '#fff' : 'transparent', color: DP.amt === String(v) ? '#0A0A0A' : '#fff', pick: () => this.upd('dep', {
                     amt: String(v)

@@ -1,7 +1,8 @@
 // Side panel with one user's details, opened from the Users page.
 // The user comes in as `user` (a row of the Users list, POST {journeyApiUrl}/adminAvengers {screen: "Users"}).
 // Tab "Profile & wallets": account facts, a form to credit/debit a wallet, and Reset password / Freeze buttons
-// (Freeze calls POST {journeyApiUrl}/adminUpdateUserStatus).
+// (Reset password opens a pop-up that calls POST {journeyApiUrl}/adminChangePassword; Freeze calls
+// POST {journeyApiUrl}/adminUpdateUserStatus).
 // Tab "Team": the team stats, who invited the user, and the team levels.
 // After a change it emits `changed` so the Users list reloads (and the drawer gets the new values).
 import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
@@ -13,6 +14,7 @@ import { TeamLevel, UserRow } from '../core/models';
 import { KYC_LABEL, KYC_TAG, dateOnly, dialCodeOf, fmt, initials, tagStyle } from '../core/format';
 import { IconComponent } from './icon.component';
 import { pointsFromMembers, starLabelOf } from '../core/points';
+import { ResetPasswordModalComponent } from './reset-password-modal.component';
 
 type Tab = 'profile' | 'team';
 type WalletKey = 'flexible' | 'active';
@@ -27,7 +29,7 @@ const WALLETS: Record<WalletKey, { name: string; field: 'flexBalance' | 'activeB
 @Component({
   selector: 'app-user-drawer',
   standalone: true,
-  imports: [IconComponent, NgStyle],
+  imports: [IconComponent, NgStyle, ResetPasswordModalComponent],
   template: `
     <!-- Dark background; clicking it closes the drawer -->
     <div class="overlay" style="z-index:50" (click)="closed.emit()"></div>
@@ -195,6 +197,10 @@ const WALLETS: Record<WalletKey, { name: string; field: 'flexBalance' | 'activeB
         }
       </div>
     </aside>
+
+    @if (resetPasswordOpen()) {
+      <app-reset-password-modal [userId]="user().uuid" (closed)="resetPasswordOpen.set(false)" />
+    }
   `,
 })
 export class UserDrawerComponent implements OnInit {
@@ -262,14 +268,17 @@ export class UserDrawerComponent implements OnInit {
     ];
   });
 
-  // The user's Points mall total: members of team levels L1 … L6 × 3, 2, 2, 2, 1, 1 PM (see core/points.ts).
+  // The user's Points mall total, as the user app counts it: only valid members (isDeposited from the API) of team
+  // levels L1 … L6, × 3, 2, 2, 2, 1, 1 PM (see core/points.ts).
   points = computed(() => {
-    const membersPerGeneration = [0, 0, 0, 0, 0, 0];
+    const validMembersPerGeneration = [0, 0, 0, 0, 0, 0];
     for (const teamLevel of this.user().levels) {
       const generation = Number(teamLevel.level.replace(/\D/g, '')); // "L2" -> 2
-      if (generation >= 1 && generation <= 6) membersPerGeneration[generation - 1] += teamLevel.members;
+      if (generation >= 1 && generation <= 6) {
+        validMembersPerGeneration[generation - 1] += teamLevel.memberList.filter((member) => member.valid).length;
+      }
     }
-    return pointsFromMembers(membersPerGeneration);
+    return pointsFromMembers(validMembersPerGeneration);
   });
 
   // The boxes at the top of the Profile tab.
@@ -285,6 +294,7 @@ export class UserDrawerComponent implements OnInit {
       { label: 'Status', value: user.status === 'frozen' ? 'Frozen' : 'Active' },
       { label: 'Points mall', value: `${fmt(this.points(), 0)} PM` },
       { label: 'Star level', value: starLabelOf(this.points()) },
+      { label: 'Fund code', value: user.fundCode || '—' },
     ];
   });
 
@@ -347,11 +357,9 @@ export class UserDrawerComponent implements OnInit {
     });
   }
 
-  // Reset password button: the backend sends the user a reset link.
+  // Reset password button: opens the pop-up where the admin sets the new password (see ResetPasswordModalComponent).
+  resetPasswordOpen = signal(false);
   resetPassword(): void {
-    this.api.post<{ sentTo: string }>(`/users/${this.user().id}/reset-password`).subscribe({
-      next: (result) => this.ui.toast(`Password reset link sent to ${result.sentTo}`),
-      error: (error) => this.ui.toast(errorMessage(error)),
-    });
+    this.resetPasswordOpen.set(true);
   }
 }

@@ -36,6 +36,8 @@ const toTeamMember = (member: AdminTeamMember): TeamMember => ({
   deposited: member.Deposited,
   joined: member.Joined,
   active: member.Status,
+  // The API's isDeposited. Until the backend sends it, a member with a deposit above 0 counts as valid.
+  valid: member.isDeposited ?? member.Deposited > 0,
 });
 
 // One API user -> the row the page shows.
@@ -60,6 +62,7 @@ const toUserRow = (user: AdminUser): UserRow => ({
   joined: user.joined,
   invitedBy: user.invitedBy ? { phone: user.invitedBy.phone, countryIso: user.invitedBy.countryIso, uuid: user.invitedBy.UUID } : null,
   adjustments: user.adminBonus.map(toAdjustment).sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+  fundCode: user.passcode ?? '',
   // Each level's totals, plus the members of that level from genData (matched by level name).
   levels: user.levels.map((level) => ({
     level: level.level,

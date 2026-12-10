@@ -1,5 +1,6 @@
 // Points mall rules (the same as the user app's Points mall screen, from prototypes/b-infinity-prototype.html).
-// A user earns points (PM) for every member of their team: 3, 2, 2, 2, 1 and 1 PM per member of generations 1 to 6.
+// A user earns points (PM) for every valid member of their team (a member who has deposited): 3, 2, 2, 2, 1 and 1 PM
+// per valid member of generations 1 to 6.
 // The points total unlocks Star collector levels, each with a weekly salary.
 
 /** PM per member of generation 1 … 6. */

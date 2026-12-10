@@ -225,9 +225,14 @@ patchOnce("note:'Reduced by 30 minutes', cycle:90,", "note:'Reduced by 30 second
 patchOnce("note:'Reduced by 60 minutes', cycle:60,", "note:'Reduced by 15 seconds', cycle:'15 sec',");
 patchOnce("['Strategy cycle', res.cycle + ' min']", "['Strategy cycle', String(res.cycle)]");
 // Transfer sheet: Available and MAX use the Flexible wallet (flexibleWallet from the history API), as in the prototype.
-// Order sheet "Est. profit": a fixed value per level (Level1 1.12, Level2 4.14, Level3 10.8, Level4 24.75 USDT).
+// Deposit amount box: numbers only (digits and one decimal point). The cleaned text is also written back into the box,
+// because a typed letter leaves the saved amount unchanged and Angular then does not redraw the box (the letter stayed).
+patchOnce("onDepAmt: (e) => this.upd('dep', {amt: e.target.value.replace(/[^\\d.]/g, '')})",
+  "onDepAmt: (e) => { const amt = e.target.value.replace(/[^\\d.]/g, '').replace(/(\\..*)\\./g, '$1'); if (e.target.value !== amt) e.target.value = amt; this.upd('dep', {amt}); }");
+// Order sheet "Est. profit": a fixed value per level (BI Core free trial 3, Level1 1.12, Level2 4.14, Level3 10.8,
+// Level4 24.75 USDT).
 patchOnce("est: '+' + this.fmt(tc.amount * tc.y1 / 100) + ' ~ ' + this.fmt(tc.amount * tc.y2 / 100)}",
-  "est: ({1:'+1.12', 2:'+4.14', 3:'+10.8', 4:'+24.75'})[tc.i] || ('+' + this.fmt(tc.amount * tc.y1 / 100) + ' ~ ' + this.fmt(tc.amount * tc.y2 / 100))}");
+  "est: ({0:'+3', 1:'+1.12', 2:'+4.14', 3:'+10.8', 4:'+24.75'})[tc.i] || ('+' + this.fmt(tc.amount * tc.y1 / 100) + ' ~ ' + this.fmt(tc.amount * tc.y2 / 100))}");
 patchOnce("inAmt:'9.12 ~ 9.60'", "inAmt:'10.8'");
 patchOnce("inAmt:'23.1 ~ 24.75'", "inAmt:'24.75'");
 // Deposits are shown as the API sends them, not rounded to a whole number (1.50 → "1.5", not "2"):
@@ -236,8 +241,9 @@ patchOnce("activeShort: this.fmt(W.active, 0)", "activeShort: this.fmtAmount(W.a
 patchOnce("cur: c.money ? this.fmt(c.cur, 0) : String(c.cur)", "cur: c.money ? this.fmtAmount(c.cur) : String(c.cur)");
 // Customer support: the support icon in every screen's header and "Contact customer care" in the Forgot password popup
 // open the B-Infinity Telegram channel (instead of the prototype's chat sheet).
-patchOnce("openChat: () => this.sheet('chat')", "openChat: () => this.openLink('https://t.me/CometAGS_Channel', 'Telegram channel')");
-patchOnce("'Contact customer care', () => this.sheet('chat'))", "'Contact customer care', () => { this.setState({sheet: null}); this.openLink('https://t.me/CometAGS_Channel', 'Telegram channel'); })");
+const SUPPORT_CHANNEL_URL = 'https://t.me/BeyondInfinity_BI';
+patchOnce("openChat: () => this.sheet('chat')", `openChat: () => this.openLink('${SUPPORT_CHANNEL_URL}', 'Telegram channel')`);
+patchOnce("'Contact customer care', () => this.sheet('chat'))", `'Contact customer care', () => { this.setState({sheet: null}); this.openLink('${SUPPORT_CHANNEL_URL}', 'Telegram channel'); })`);
 // Subscription top-right text: "You have N active Strategy", where N counts only the activated levels (B1–B4).
 // The free trial (plan 0) is not a real strategy, so it is not counted; with no level activated it shows "You are <plan>".
 patchOnce("curLevelName: owned.length > 1 ? owned.length + ' plans active' : VL(curLevel),", "curLevelName: owned.filter(i => i > 0).length > 0 ? 'You have ' + owned.filter(i => i > 0).length + ' active Strategy' : 'You are ' + VL(curLevel),");
@@ -294,6 +300,25 @@ patchOnce("ptsStats: [['This week', '+18 PM']", "ptsStats: [['This week', '+' + 
 patchOnce("['From Level 1', MEM[0] * RATE[0] + ' PM']", "['From Level 1', VALID[0] * RATE[0] + ' PM']");
 // Partners "Total Points Redemption": the same points total as the Points mall (valid members of generations 1–6 × 3, 2, 2, 2, 1, 1).
 patchOnce("{k:'Total Points Redemption', v:'300 pts'}", "{k:'Total Points Redemption', v: gens.reduce((a, g, i) => a + (g.valid || 0) * ([3, 2, 2, 2, 1, 1][i] || 0), 0).toLocaleString('en-US') + ' pts'}");
+
+// ---------- Smoother on slow phones (Android). The screens look the same; only fewer full re-renders. ----------
+// Every setState re-renders the whole app (about 3 ms on a laptop, several times that on a mid-range Android phone).
+// 1. The demo prices change every 1.6 s, but only the coin Detail and Trade screens show them: tick only there.
+patchOnce('this.tick = setInterval(() => this.setState(s => { const p = {...s.prices};',
+  "this.tick = setInterval(() => (this.state.screen === 'detail' || this.state.screen === 'trade') && this.setState(s => { const p = {...s.prices};");
+// 2. The order animation re-rendered every 70 ms for 4.3 s, but fxTick only picks one of three captions
+//    (< 1700 ms, < 3200 ms, after): re-render when the caption changes. The beam, glow and coin are CSS animations.
+patchOnce('if (t < 4300) return this.setState({fxTick: t});',
+  'if (t < 4300) { const phase = (v) => v < 1700 ? 0 : v < 3200 ? 1 : 2; if (phase(t) !== phase(this.state.fxTick || 0)) this.setState({fxTick: t}); return; }');
+// 3. Slide to buy/sell: the knob followed the finger through a full re-render per pointer move. Now the move sets
+//    the knob's and the fill's style directly; the state is set once, on release (same transitions as before).
+//    In the markup the fill is the first child of the slider, the knob (the element with the handlers) the last.
+patchOnce('this.dragStart = e.clientX - s.slideX; this.setState({dragging: true}); },',
+  'this.dragStart = e.clientX - s.slideX; this.dragX = s.slideX; this.setState({dragging: true}); },');
+patchOnce('onKnobMove: (e) => { if (!this.state.dragging) return; this.setState({slideX: Math.max(0, Math.min(maxX, e.clientX - this.dragStart))}); },',
+  "onKnobMove: (e) => { if (!this.state.dragging) return; const x = Math.max(0, Math.min(maxX, e.clientX - this.dragStart)), knob = e.currentTarget; this.dragX = x; knob.style.transform = 'translateX(' + x + 'px)'; knob.parentElement.firstElementChild.style.width = x + 64 + 'px'; },");
+patchOnce('onKnobUp: () => { if (!this.state.dragging) return; if (this.state.slideX >= maxX - 24) execute(); else this.setState({slideX: 0, dragging: false}); },',
+  "onKnobUp: (e) => { if (!this.state.dragging) return; const x = this.dragX ?? this.state.slideX, knob = e.currentTarget; this.dragX = null; if (x >= maxX - 24) execute(); else this.setState({slideX: 0, dragging: false}, () => { knob.style.transform = 'translateX(0px)'; knob.parentElement.firstElementChild.style.width = '64px'; }); },");
 if (/DCLogic/.test(logic)) throw new Error('DCLogic left');
 // The header every generated logic file starts with (@ts-nocheck: the prototype code is plain JavaScript).
 logic = `// @ts-nocheck
@@ -498,8 +523,9 @@ function patchHtmlOnce(from, to) {
 // Deposit QR popup: the QR image from the confirm API replaces the drawn code (the drawn one stays as the fallback).
 patchHtmlOnce('<svg width="172" height="172" viewBox="0 0 29 29" shape-rendering="crispEdges"><path [attr.d]="vm.depQr.path" fill="#0A0A0A"></path></svg>', '@if (vm.depQr.qrImage) {<img [src]="vm.depQr.qrImage" alt="Deposit QR code" width="172" height="172" style="display:block;width:172px;height:172px"/>} @else {<svg width="172" height="172" viewBox="0 0 29 29" shape-rendering="crispEdges"><path [attr.d]="vm.depQr.path" fill="#0A0A0A"></path></svg>}');
 patchHtmlOnce('<span style="color:rgba(255,255,255,.5)">Available @if (uShow(vm.flexStr)) {<span class="sc-interp">{{ vm.flexStr }}</span>}</span></div><div style="height:50px;border-radius:14px;background:#18191C;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center"><input [value]="vm.wd.amt"', '<span style="color:rgba(255,255,255,.5)">Available @if (uShow(vm.withdrawBalanceStr)) {<span class="sc-interp">{{ vm.withdrawBalanceStr }}</span>}</span></div><div style="height:50px;border-radius:14px;background:#18191C;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center"><input [value]="vm.wd.amt"');
-// Deposit sheet: the minimum in the instructions comes from the deposits API (vm.depMin), not the prototype's fixed "70 USDT".
-patchHtmlOnce('The minimum recharge amount is 70 USDT. Deposits require', 'The minimum recharge amount is {{ vm.depMin }}. Deposits require');
+// Deposit sheet: the amount box's placeholder is a fixed "Min. 70 USDT" (not the selected network's minimum). Instruction 4
+// keeps the prototype's fixed "70 USDT". Text only: the Continue check still uses each network's minimum from the API.
+patchHtmlOnce('placeholder="Min. {{ vm.depMin }}"', 'placeholder="Min. 70 USDT"');
 // Strategy, no subscription yet (e.g. only the free bonus claimed): point at the B1 - B4 subscriptions, not "BI Core".
 patchHtmlOnce('Unlock BI Core to start daily strategy orders.', 'Unlock B1 - B4 Subscription to start daily strategy orders.');
 // Withdraw sheet: the minimum in the instructions comes from the withdrawal API (vm.withdrawMinStr), not the prototype's "20 USDT".
@@ -791,6 +817,9 @@ ${scopedAppCss}
 .u-loading .loader { min-height: 0; background: transparent; border: 0; animation: none; }
 /* The top bar shows at once while a call runs (no fade, which can stay at 0 in a background tab). Scoped to the user app. */
 .u-root .progress-bar.on { opacity: 1; transition: none; }
+/* The order animation and its result page (UserAppComponent sets u-order-fx) are the prototype's own "working" screen:
+   no dark cover or top bar over them while the order call and the reload after it run. */
+.u-order-fx .u-loading, .u-order-fx .progress-bar { display: none; }
 /* Chrome on Android opens Google's "Touch to Search" panel at the bottom of the page when a tap lands on selectable text.
    The app is tap-only (addresses, codes, UUID and referral link have Copy buttons), so its text is not selectable;
    form fields stay selectable and editable. */

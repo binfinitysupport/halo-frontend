@@ -174,10 +174,12 @@ interface AvengersGameData {
 }
 
 // What the purchase call returns: the server's message and the level and amount bought.
+// orderId is empty when the server sends none.
 export interface PurchaseResult {
   message: string;
   level: string;
   purchaseAmount: number;
+  orderId: string;
 }
 
 // The "data" part of the activateGame response (POST /activateGame): the order result and when each level was activated.
@@ -684,13 +686,15 @@ export class JourneyApi {
   async purchaseNow(level: string): Promise<PurchaseResult> {
     const session = readSession();
     if (!session) throw new UserApiError('Please log in again.', 401);
-    const response = await this.authorizedRequest<{ message: string; data: { Level: string; purchaseAmount: number | string } }>(
-      'POST', '/purchaseNow', { userId: Number(session.userId), Level: level }
-    );
+    const response = await this.authorizedRequest<{
+      message: string;
+      data: { Level: string; purchaseAmount: number | string; orderId?: string | number };
+    }>('POST', '/purchaseNow', { userId: Number(session.userId), Level: level });
     return {
       message: response.message || 'Purchased',
       level: response.data?.Level || level,
       purchaseAmount: Number(response.data?.purchaseAmount) || 0,
+      orderId: String(response.data?.orderId ?? ''),
     };
   }
 

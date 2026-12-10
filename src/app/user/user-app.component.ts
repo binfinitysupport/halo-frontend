@@ -23,7 +23,7 @@ import { UMorphDirective } from './user-morph.directive';
 import { ProgressBarComponent, LoaderComponent } from '../components/loader.component';
 import { LoadingService } from '../core/loading';
 import { PageTranslator, savedLanguage } from './user-i18n';
-import { userApi, journeyApi, AssetsHistory, DepositOption, HistoryTransaction, JourneySession, KycRecord, PayinStatus, StrategyInfo, StrategyOrder, SubscriptionInfo, TeamInfo, TeamUser, connectLoadingIndicator, formatBillDate, toScreenBill, toScreenUser, toScreenUserFromSession } from './user-api';
+import { userApi, journeyApi, ActivateGameResult, AssetsHistory,DepositOption, HistoryTransaction, JourneySession, KycRecord, PayinStatus, StrategyInfo, StrategyOrder, SubscriptionInfo, TeamInfo, TeamUser, connectLoadingIndicator, formatBillDate, toScreenBill, toScreenUser, toScreenUserFromSession } from './user-api';
 
 // The prototype screens are designed 402px wide. On phones (≤ 600px) the screen is zoomed to the phone's width;
 // on wider screens it is shown as a centred 402px column at normal size.
@@ -76,6 +76,8 @@ const isWelcomeBonus = (row: any): boolean => /welcome/i.test(String(row.descrip
 const YIELD_RATE_BY_LEVEL: Record<string, number> = { free: 0, Level1: 1.6, Level2: 1.8, Level3: 2, Level4: 2.25 };
 // The platform fee per level, in percent of the order's total income (net income = total income − platform fee).
 const FEE_RATE_BY_LEVEL: Record<string, number> = { free: 0, Level1: 0.5, Level2: 1, Level3: 1, Level4: 1 };
+// The BI Core free trial order's income (USDT): its total income and profit, with no platform fee.
+const TRIAL_INCOME = 3;
 // The order amount per level (USDT). It is static for each level, not the account balance.
 const ORDER_AMOUNT_BY_LEVEL: Record<string, number> = { Level1: 70, Level2: 230, Level3: 540, Level4: 1100 };
 
@@ -132,6 +134,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   depositOptions: DepositOption[] | null = null;
   private depositTimer: ReturnType<typeof setInterval> | undefined;  // checks a waiting deposit every few seconds
   private placingOrder = false; // true while an Order now call is running (a second tap is ignored)
+  private orderAnimationTimers: ReturnType<typeof setTimeout>[] = []; // the order animation's caption steps and end
   // True once the profile has been read; the KYC screen then uses the KYC data from it instead of calling the API again.
   private profileLoaded = false;
   // The recent orders from the last strategy load. Order logs ("View all") reuses them instead of calling the API again.
@@ -297,6 +300,8 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
 
   // Every Deposit button in the journey opens the deposit sheet (the generated code calls sheet('deposit')).
   // The networks and the minimum come from the deposits API, so the API is called first and the sheet opens after it.
+  // The sheet always opens with an empty amount, so an amount from an earlier deposit (finished, or closed before
+  // paying) is not shown again.
   override sheet(name: string, ctx?: any): void {
     if (name === 'withdraw') return this.openWithdrawSheet(ctx);
     if (name !== 'deposit') return super.sheet(name, ctx);
@@ -305,6 +310,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
         const known = options.filter((option) => DEPOSIT_NETWORK_IDS.includes(option.optionId));
         if (!known.length) return this.toast('No deposit networks are available');
         this.depositOptions = known;
+        this.setState((state: any) => ({ dep: { ...state.dep, amt: '' } }));
         super.sheet(name, ctx);
       })
       .catch((error) => this.toast(error.message));
@@ -695,17 +701,36 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   // activateGame API. On success the level is locked from its activation time, and the "Profit booked" page shows:
   // Total income = TotalIncome, profit = userIncome, platform fee = TotalIncome − profit, order ID = orderId.
   // The wallet is not changed locally; the Strategy data is reloaded from the server afterwards.
+  // The BI Core free trial is not an activateGame order: it calls purchaseNow with level "free", and its result is
+  // fixed: order amount 0, platform fee 0, yield rate 0%, total income and profit 3 USDT (TRIAL_INCOME).
+  // While the call runs, the prototype's order animation plays (see playOrderAnimation); the result page shows when
+  // both are done. If the call fails, the animation stops and the servers sheet is back, with the API's message.
   override placeOrder(order: any, task: any): void {
     if (this.placingOrder) return;
     if (!task?.server) return this.toast('Select a server first');
-    const level = order.p.trial ? 'free' : 'Level' + order.i;
+    const isTrial = !!order.p.trial;
+    const level = isTrial ? 'free' : 'Level' + order.i;
     const serverName = String(task.server).split(' · ')[1];   // "Server2"
     const server = task.group + '-' + serverName;              // "GS-0-Server2"
     this.placingOrder = true;
-    journeyApi.activateGame(level, server)
+    const sheetBefore = this.state.sheet;
+    const animation = this.playOrderAnimation(serverName);
+    let resultShown = false;
+    const call: Promise<ActivateGameResult> = isTrial
+      ? journeyApi.purchaseNow('free').then((purchase) => ({
+          orderId: purchase.orderId || '—',
+          totalIncome: TRIAL_INCOME,
+          userIncome: TRIAL_INCOME,
+          freeTrialAvailable: false,
+          levelActivatedAt: {},
+        }))
+      : journeyApi.activateGame(level, server);
+    call
+      .then((result) => animation.then(() => result))
       .then((result) => {
         this.placingOrder = false;
-        const lockedFrom = order.p.trial ? Date.now() : (result.levelActivatedAt[level] ?? Date.now());
+        resultShown = true;
+        const lockedFrom = isTrial ? Date.now() : (result.levelActivatedAt[level] ?? Date.now());
         const profit = result.userIncome;
         const fee = Math.round((result.totalIncome - profit) * 10000) / 10000;
         this.setState((state: any) => ({
@@ -728,8 +753,35 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       })
       .catch((error) => {
         this.placingOrder = false;
+        if (!resultShown) this.stopOrderAnimation(sheetBefore);
         this.toast(error.message);
       });
+  }
+
+  // The prototype's order animation (its startFx): a full-screen beam, glow and coin (CSS animations in fxEl) with the
+  // captions "Connecting to <server>" → "Executing strategy" (1.7 s) → "Booking profit" (3.2 s); it ends at 4.3 s.
+  // fxTick only picks the caption, so it is set at those two moments. Resolves when the 4.3 s are over.
+  private playOrderAnimation(server: string): Promise<void> {
+    this.stopOrderAnimationTimers();
+    this.setState((state: any) => ({ sheet: null, fxTick: 0, task: { ...state.task, phase: 'fx', pending: { server } } }));
+    return new Promise((resolve) => {
+      this.orderAnimationTimers = [
+        setTimeout(() => this.setState({ fxTick: 1700 }), 1700),
+        setTimeout(() => this.setState({ fxTick: 3200 }), 3200),
+        setTimeout(resolve, 4300),
+      ];
+    });
+  }
+
+  // The order failed: leave the animation and show the screen as it was before Order now.
+  private stopOrderAnimation(sheet: string | null): void {
+    this.stopOrderAnimationTimers();
+    this.setState((state: any) => ({ sheet, fxTick: 0, task: { ...state.task, phase: null, pending: null } }));
+  }
+
+  private stopOrderAnimationTimers(): void {
+    this.orderAnimationTimers.forEach(clearTimeout);
+    this.orderAnimationTimers = [];
   }
 
   // Every Withdraw button opens the withdraw sheet. The available balance and the saved address come from the
@@ -1021,6 +1073,21 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     return this.amountFormat.format(Number(n) || 0);
   }
 
+  // Every state change asks Angular to update the screen, as React does after setState in the prototype. Taps run
+  // outside Angular's zone here, so a timer started by a tap (a toast hiding, the splash steps after login, the order
+  // animation's captions) changed the state without an update: it showed only at the next background tick (up to
+  // 1.6 s late). markForCheck schedules one update (at most one per frame), also from outside the zone.
+  // (?.: the prototype logic may set state while it is constructed, before changeDetector exists.)
+  override setState(patch: any, callback?: () => void): void {
+    super.setState(patch, callback);
+    this.changeDetector?.markForCheck();
+  }
+
+  override forceUpdate(): void {
+    super.forceUpdate();
+    this.changeDetector?.markForCheck();
+  }
+
   // The view model the template reads (vm.something). Rebuilt only when the state has changed.
   get vm(): any {
     if (this.vmVersion !== this.version) {
@@ -1071,6 +1138,9 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
       for (const callback of callbacks) callback();
     }
     this.placeResultCoin();
+    // The order animation or its result page is showing: the API loader stays hidden over it (see .u-order-fx).
+    const phase = this.state.task?.phase;
+    this.host.nativeElement.classList.toggle('u-order-fx', phase === 'fx' || phase === 'done');
     // A language was picked in the Language sheet: show the page in it (and remember it).
     if (this.state.lang !== this.translator.current) this.translator.use(this.state.lang);
   }
@@ -1080,6 +1150,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     this.translator.detach();
     window.removeEventListener('resize', this.fitScreen);
     this.stopDepositWatch();
+    this.stopOrderAnimationTimers();
     this.componentWillUnmount();
   }
 

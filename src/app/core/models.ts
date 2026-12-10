@@ -45,6 +45,7 @@ export interface AdminTeamMember {
   Deposited: number;
   Joined: string; // ISO date-time
   Status: boolean; // true = active
+  isDeposited?: boolean; // true = a valid member (has deposited); counted for Points mall. Older responses omit it.
 }
 
 /** The members of one team level, as genData[] of the Users response. */
@@ -61,6 +62,7 @@ export interface TeamMember {
   deposited: number;
   joined: string;
   active: boolean;
+  valid: boolean; // has deposited (the API's isDeposited); only valid members earn Points mall points
 }
 
 /** One team level as the user drawer shows it: the totals plus the members of that level. */
@@ -78,6 +80,7 @@ export interface AdminUser {
   UUID: string;
   user: string; // display name (sometimes the email)
   email: string;
+  passcode?: string; // the user's fund code, shown in the drawer
   level: string; // "Level3", "N/A" or "free"
   balance: number; // shown in the Balance column
   flexibleWallet: number;
@@ -120,6 +123,7 @@ export interface UserRow {
   invitedBy: { phone: string; countryIso: string; uuid: string } | null;
   levels: TeamLevel[];
   adjustments: Adjustment[]; // newest first
+  fundCode: string; // the API's passcode; empty when it sends none
 }
 
 /** One row of adminAvengers {screen: "getKycReview"} (the response's `data` array). */
@@ -259,9 +263,10 @@ export interface ContentData {
 /** One settings row of GET {journeyApiUrl}/getAdminData (the response's data[0]). The save call sends the same fields back. */
 export interface AdminSettings {
   isUnderMaintainance: boolean; // maintenance mode
-  telegramLinkOne: string; // official channel
-  telegramLinkTwo: string; // customer support
-  telegramLinkThree: string; // community group
+  telegramLinkOne: string; // WhatsApp Support
+  telegramLinkTwo: string; // Telegram Support
+  telegramLinkThree: string; // Telegram Channel
+  telegramLinkFour?: string | null; // Forgot Password Channel
   minimumDeposit: string;
   minimumWithdrawal: string;
   maintenanceDuration: number; // hours

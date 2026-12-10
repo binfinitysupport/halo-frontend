@@ -1285,7 +1285,7 @@
       </div>
       <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.6);margin:18px 0 10px">Enter Deposit amount</div>
       <div style="height:58px;border-radius:16px;background:#18191C;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px;padding:0 16px">
-        <input [value]="vm.depAmt" (input)="vm.onDepAmt($event); uSync()" inputmode="decimal" placeholder="Min. {{ vm.depMin }}" style="flex:1;min-width:0;background:transparent;border:0;outline:none;color:#fff;font:800 22px Manrope,sans-serif">
+        <input [value]="vm.depAmt" (input)="vm.onDepAmt($event); uSync()" inputmode="decimal" placeholder="Min. 70 USDT" style="flex:1;min-width:0;background:transparent;border:0;outline:none;color:#fff;font:800 22px Manrope,sans-serif">
         <div style="font-size:14px;font-weight:800;color:rgba(255,255,255,.6)">@if (uShow(vm.depCoin)) {<span class="sc-interp">{{ vm.depCoin }}</span>}</div>
       </div>
       <div style="display:flex;gap:8px;margin-top:10px">
@@ -1299,7 +1299,7 @@
           <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">1</div><div>The deposit address only supports the currently selected chain and currency.</div></div>
           <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">2</div><div>Please copy the address or scan the provided address and initiate the deposit using the correct chain and currency.</div></div>
           <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">3</div><div>After you recharge to the above address, it needs to be confirmed by the entire network node before the funds are credited to your account.</div></div>
-          <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">4</div><div>The minimum recharge amount is {{ vm.depMin }}. Deposits require confirmation through the blockchain network and are typically credited within 3-5 minutes.</div></div>
+          <div style="display:flex;gap:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)"><div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(10,99,241,.2);color:#8DB6FF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px">4</div><div>The minimum recharge amount is 70 USDT. Deposits require confirmation through the blockchain network and are typically credited within 3-5 minutes.</div></div>
         </div>
       </div>
       
