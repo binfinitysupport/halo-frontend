@@ -40,6 +40,12 @@ export class UserAppLogic {
             return (this as any).toast(name + ' link is not available yet');
         window.open(url, '_blank', 'noopener');
     }
+    // The support link for the header support icon ('header') or "Contact customer care" in the Forgot password popup ('forgot').
+    // UserAppComponent overrides this with the links from the getSupportLink API.
+    supportLink(which: 'header' | 'forgot'): string | undefined {
+        void which;
+        return undefined;
+    }
     base = [
         {
             id: 'btc', sym: 'BTC', name: 'Bitcoin', price: 67412.2, chg: 2.84, glyph: '₿', cap: '$1.33T', vol: '$38.2B'
@@ -1871,7 +1877,7 @@ export class UserAppLogic {
                     }
                 };
             }),
-            openChat: () => this.openLink('https://t.me/BeyondInfinity_BI', 'Telegram channel'), openLang: () => this.sheet('lang'), langFlag: lang.flag, langFlagUrl: this.flag(lang.flag), regFlagUrl: this.flag(R.iso), loginFlagUrl: this.flag(L.iso), kycFlagUrl: this.flag(K.iso),
+            openChat: () => this.openLink(this.supportLink('header'), 'Customer support'), openLang: () => this.sheet('lang'), langFlag: lang.flag, langFlagUrl: this.flag(lang.flag), regFlagUrl: this.flag(R.iso), loginFlagUrl: this.flag(L.iso), kycFlagUrl: this.flag(K.iso),
             // register
             reg: R, invite: s.invite, inviteLocked: s.inviteLocked, onInvite: (e) => this.setState({
                 invite: e.target.value
@@ -1942,7 +1948,7 @@ export class UserAppLogic {
                 this.setState({
                     sheet: null
                 });
-                this.openLink('https://t.me/BeyondInfinity_BI', 'Telegram channel');
+                this.openLink(this.supportLink('forgot'), 'Customer care');
             }),
             submitLogin, goRegisterMode: () => this.setState({
                 authMode: 'register'

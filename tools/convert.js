@@ -49,7 +49,10 @@ let logic = prototypeLogic
   openLink(url: string | undefined, name: string): void {
     if (!url) return (this as any).toast(name + ' link is not available yet');
     window.open(url, '_blank', 'noopener');
-  }`)
+  }
+  // The support link for the header support icon ('header') or "Contact customer care" in the Forgot password popup ('forgot').
+  // UserAppComponent overrides this with the links from the getSupportLink API.
+  supportLink(which: 'header' | 'forgot'): string | undefined { void which; return undefined; }`)
   .replace(/React\.createElement/g, 'h')
   .replace(/React\.createRef\(\)/g, 'ref()')
   .replace(/\bsuper\(props\);/, 'this.props = props;');
@@ -240,10 +243,9 @@ patchOnce("inAmt:'23.1 ~ 24.75'", "inAmt:'24.75'");
 patchOnce("activeShort: this.fmt(W.active, 0)", "activeShort: this.fmtAmount(W.active)");
 patchOnce("cur: c.money ? this.fmt(c.cur, 0) : String(c.cur)", "cur: c.money ? this.fmtAmount(c.cur) : String(c.cur)");
 // Customer support: the support icon in every screen's header and "Contact customer care" in the Forgot password popup
-// open the B-Infinity Telegram channel (instead of the prototype's chat sheet).
-const SUPPORT_CHANNEL_URL = 'https://t.me/BeyondInfinity_BI';
-patchOnce("openChat: () => this.sheet('chat')", `openChat: () => this.openLink('${SUPPORT_CHANNEL_URL}', 'Telegram channel')`);
-patchOnce("'Contact customer care', () => this.sheet('chat'))", `'Contact customer care', () => { this.setState({sheet: null}); this.openLink('${SUPPORT_CHANNEL_URL}', 'Telegram channel'); })`);
+// open the links from the getSupportLink API (instead of the prototype's chat sheet). See supportLink().
+patchOnce("openChat: () => this.sheet('chat')", "openChat: () => this.openLink(this.supportLink('header'), 'Customer support')");
+patchOnce("'Contact customer care', () => this.sheet('chat'))", "'Contact customer care', () => { this.setState({sheet: null}); this.openLink(this.supportLink('forgot'), 'Customer care'); })");
 // Subscription top-right text: "You have N active Strategy", where N counts only the activated levels (B1–B4).
 // The free trial (plan 0) is not a real strategy, so it is not counted; with no level activated it shows "You are <plan>".
 patchOnce("curLevelName: owned.length > 1 ? owned.length + ' plans active' : VL(curLevel),", "curLevelName: owned.filter(i => i > 0).length > 0 ? 'You have ' + owned.filter(i => i > 0).length + ' active Strategy' : 'You are ' + VL(curLevel),");

@@ -23,7 +23,7 @@ import { UMorphDirective } from './user-morph.directive';
 import { ProgressBarComponent, LoaderComponent } from '../components/loader.component';
 import { LoadingService } from '../core/loading';
 import { PageTranslator, savedLanguage } from './user-i18n';
-import { userApi, journeyApi, ActivateGameResult, AssetsHistory,DepositOption, HistoryTransaction, JourneySession, KycRecord, PayinStatus, StrategyInfo, StrategyOrder, SubscriptionInfo, TeamInfo, TeamUser, connectLoadingIndicator, formatBillDate, toScreenBill, toScreenUser, toScreenUserFromSession } from './user-api';
+import { userApi, journeyApi, ActivateGameResult, AssetsHistory, DepositOption, SupportLinks, HistoryTransaction, JourneySession, KycRecord, PayinStatus, StrategyInfo, StrategyOrder, SubscriptionInfo, TeamInfo, TeamUser, connectLoadingIndicator, formatBillDate, toScreenBill, toScreenUser, toScreenUserFromSession } from './user-api';
 
 // The prototype screens are designed 402px wide. On phones (≤ 600px) the screen is zoomed to the phone's width;
 // on wider screens it is shown as a centred 402px column at normal size.
@@ -78,6 +78,8 @@ const YIELD_RATE_BY_LEVEL: Record<string, number> = { free: 0, Level1: 1.6, Leve
 const FEE_RATE_BY_LEVEL: Record<string, number> = { free: 0, Level1: 0.5, Level2: 1, Level3: 1, Level4: 1 };
 // The BI Core free trial order's income (USDT): its total income and profit, with no platform fee.
 const TRIAL_INCOME = 3;
+// Used by the header support icon and "Contact customer care" until the getSupportLink API answers (or if it fails).
+const FALLBACK_SUPPORT_URL = 'https://t.me/BeyondInfinity_BI';
 // The order amount per level (USDT). It is static for each level, not the account balance.
 const ORDER_AMOUNT_BY_LEVEL: Record<string, number> = { Level1: 70, Level2: 230, Level3: 540, Level4: 1100 };
 
@@ -141,6 +143,8 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
   private strategyOrdersCache: StrategyOrder[] | null = null;
   // The history data from the last Assets load. Billing history ("View all") reuses it instead of calling the API again.
   private historyCache: AssetsHistory | null = null;
+  // The links from the getSupportLink API, read once when the app loads (null until it answers).
+  private supportLinks: SupportLinks | null = null;
 
   // Runs once when Angular creates the component.
   constructor() {
@@ -155,6 +159,10 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
 
   // Runs once the screens exist: restores a saved sign-in and loads its home data.
   private connectToBackend(): void {
+    // The support links come first: they are used on the screens before login. If the call fails, the fallback link is used.
+    journeyApi.loadSupportLinks()
+      .then((links) => (this.supportLinks = links))
+      .catch(() => (this.supportLinks = null));
     // A sign-in saved in sessionStorage brings the user straight back to the home screen.
     const session = journeyApi.savedSession();
     if (session?.role === 'admin') {
@@ -165,6 +173,12 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
         .then(() => super.go('home'))
         .catch((error) => this.toast(error.message));
     }
+  }
+
+  // The header support icon opens telegramLinkTwo; "Contact customer care" in the Forgot password popup opens telegramLinkFour.
+  override supportLink(which: 'header' | 'forgot'): string {
+    const link = which === 'header' ? this.supportLinks?.telegramSupport : this.supportLinks?.forgotPassword;
+    return link || FALLBACK_SUPPORT_URL;
   }
 
   // Loads the home screen from the avengers API: the balances, the referral link and the banner and popup texts.

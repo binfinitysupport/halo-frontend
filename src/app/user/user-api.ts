@@ -548,6 +548,12 @@ function readSession(): JourneySession | null {
   }
 }
 
+// The links from GET /getSupportLink that the app uses before login ('' when the API sends none).
+export interface SupportLinks {
+  telegramSupport: string; // telegramLinkTwo: the support icon in every screen's header
+  forgotPassword: string;  // telegramLinkFour: "Contact customer care" in the Forgot password popup
+}
+
 // The "data" part of the profile response (POST /avengers with screen "profile").
 interface AvengersProfileData {
   phoneNumber: string;          // digits only, without the country code
@@ -654,6 +660,16 @@ export class JourneyApi {
       'POST', '/avengers', { screen: 'home', userId: session.userId }
     );
     return toHomeScreenData(response.data);
+  }
+
+  // The support links (GET /getSupportLink, no token). Called once when the app loads, before login.
+  async loadSupportLinks(): Promise<SupportLinks> {
+    const response = await sendJourneyGet('/getSupportLink');
+    const data = response.data || {};
+    return {
+      telegramSupport: String(data.telegramLinkTwo || ''),
+      forgotPassword: String(data.telegramLinkFour || ''),
+    };
   }
 
   // The deposit networks and the minimum deposit (POST /avengers with screen "deposits").
