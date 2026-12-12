@@ -556,8 +556,8 @@ interface AvengersProfileData {
   todaysEarnings: number | string;
   cumulativeIncome: number | string;
   telegramLinkOne?: string;     // Profile › Support › WhatsApp support
-  telegramLinkTwo?: string;     // Profile › Support › Stay updated: Telegram channel
-  telegramLinkThree?: string;   // Profile › Support › Telegram support
+  telegramLinkTwo?: string;     // Profile › Support › Telegram support
+  telegramLinkThree?: string;   // Profile › Support › Stay updated: Telegram channel
   kycData?: AvengersKycRecord | null; // the submitted KYC; { status: "Not Submited" } when there is none
 }
 
@@ -588,8 +588,8 @@ export interface ProfileInfo {
   cumulativeIncome: number;
   kyc: KycRecord;
   whatsappSupport: string;  // telegramLinkOne: the WhatsApp support tile ('' when the API sends none)
-  telegramChannel: string;  // telegramLinkTwo: "Official news and announcements" ('' when the API sends none)
-  telegramSupport: string;  // telegramLinkThree: "Message our support desk" ('' when the API sends none)
+  telegramSupport: string;  // telegramLinkTwo: "Message our support desk" ('' when the API sends none)
+  telegramChannel: string;  // telegramLinkThree: "Official news and announcements" ('' when the API sends none)
 }
 
 export class JourneyApi {
@@ -809,8 +809,8 @@ export class JourneyApi {
         certificateNumber: String(data.kycData?.certificateNumber || ''),
       },
       whatsappSupport: String(data.telegramLinkOne || ''),
-      telegramChannel: String(data.telegramLinkTwo || ''),
-      telegramSupport: String(data.telegramLinkThree || ''),
+      telegramSupport: String(data.telegramLinkTwo || ''),
+      telegramChannel: String(data.telegramLinkThree || ''),
     };
   }
 
