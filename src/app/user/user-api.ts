@@ -624,7 +624,7 @@ export class JourneyApi {
 
   // Logs in with phone + country, or with email, and keeps the token.
   async login(credentials: LoginCredentials): Promise<JourneySession> {
-    const json = await postToJourneyApi('/login', credentials);
+    const json = await postToJourneyApi('/login', { ...credentials, isLogin: true });
     const details = json.data ?? {};
     if (!details.token) throw new UserApiError('Login failed. Please try again.', 0);
     if (details.isActiveUser === false) {
