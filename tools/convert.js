@@ -273,17 +273,15 @@ patchOnce("{k:\"Today's new members\", v: String(TV.todayMembers)}", "{k:\"Today
 patchOnce("['Team members', String(MEM.reduce", "['Team Partners', String(MEM.reduce");
 // Order logs: a Trial Income row's rate is already text ("100%", see UserAppComponent.orderLog); other rows are numbers.
 patchOnce("rate: o.rate.toFixed(4) + '%',", "rate: typeof o.rate === 'number' ? o.rate.toFixed(4) + '%' : String(o.rate),");
-// Subscription "Account balance" condition: the amounts of the bought levels below a level are frozen, so a level's
-// progress is the balance minus those amounts. Example: 250 USDT with Level1 (70) bought shows Level2 as 180 / 230,
-// while Level1 itself still shows 250 / 70.
+// Subscription "Account balance" condition: the amounts of the other bought levels are frozen, so a level's progress
+// is the balance minus those amounts. Levels can be bought in any order, so every other owned level counts, not only
+// the lower ones. Example: 1170 USDT with Level1 (70) and Level4 (1100) bought shows Level1 as 70 / 70, Level4 as
+// 1100 / 1100 and Level2 as 0 / 230.
 patchOnce("const condsOf = (p) => p.trial ? [] : [[p.balRange ? 'Account balance (' + p.balRange + ')' : 'Account balance', uBal, p.bal,",
-  "const freeBal = (p) => Math.max(0, uBal - PL.reduce((sum, q, j) => sum + (j > 0 && j < PL.indexOf(p) && isOwned(j) ? q.bal : 0), 0));\n    const condsOf = (p) => p.trial ? [] : [[p.balRange ? 'Account balance (' + p.balRange + ')' : 'Account balance', freeBal(p), p.bal,");
-// Subscription: a level can be bought only after the level before it (Level2 stays Locked until Level1 is bought,
-// even when the balance is enough). The button reads "Buy <previous level> first".
-patchOnce("eligible = (i) => !PL[i].pending && condsOf(PL[i]).every(c => c.met);",
-  "prevOk = (i) => i <= 1 || isOwned(i - 1), eligible = (i) => !PL[i].pending && prevOk(i) && condsOf(PL[i]).every(c => c.met);");
-patchOnce(": eligible(pi) ? 'Buy ' + VL(pi) : 'Complete conditions to buy',", ": !prevOk(pi) ? 'Buy ' + VL(pi - 1) + ' first' : eligible(pi) ? 'Buy ' + VL(pi) : 'Complete conditions to buy',");
-patchOnce("if (eligible(pi) && !isOwned(pi) && pi !== curLevel + 1) return this.toast('Please buy previous level');", "if (!isOwned(pi) && !prevOk(pi)) return this.toast('Please buy ' + VL(pi - 1) + ' first');");
+  "const freeBal = (p) => Math.max(0, uBal - PL.reduce((sum, q, j) => sum + (j > 0 && j !== PL.indexOf(p) && isOwned(j) ? q.bal : 0), 0));\n    const condsOf = (p) => p.trial ? [] : [[p.balRange ? 'Account balance (' + p.balRange + ')' : 'Account balance', freeBal(p), p.bal,");
+// Subscription: any level can be bought once its conditions are met (the prototype's "Please buy previous level" rule
+// is removed). Which levels are active comes from the game API's activatedLevels (see UserAppComponent).
+patchOnce("if (eligible(pi) && !isOwned(pi) && pi !== curLevel + 1) return this.toast('Please buy previous level');", "");
 // Subscription carousel: tapping a card or a B0–B4 step scrolls smoothly to that card. While it slides, the scroll
 // handler would pick each card it passes (B1 → B2 went 2, 1, 2), so the page below jumped back and forth. Now the
 // handler waits until the slide reaches the chosen card (or 900 ms pass, or the user drags) before it follows the scroll.

@@ -1315,7 +1315,7 @@ export class UserAppLogic {
             },
         ];
         const uBal = s.gameInfo ? s.gameInfo.amount : totalAssets, uDep = s.bills.filter(b => b.type === 'Recharge').reduce((x, b) => x + b.amt, 0), uGen = s.gameInfo ? s.gameInfo.invites : gens[0].v;
-        const freeBal = (p) => Math.max(0, uBal - PL.reduce((sum, q, j) => sum + (j > 0 && j < PL.indexOf(p) && isOwned(j) ? q.bal : 0), 0));
+        const freeBal = (p) => Math.max(0, uBal - PL.reduce((sum, q, j) => sum + (j > 0 && j !== PL.indexOf(p) && isOwned(j) ? q.bal : 0), 0));
         const condsOf = (p) => p.trial ? [] : [
             [
                 p.balRange ? 'Account balance (' + p.balRange + ')' : 'Account balance', freeBal(p), p.bal, I.wallet, true
@@ -1329,7 +1329,7 @@ export class UserAppLogic {
         }));
         const owned = (s.owned || [
             0
-        ]).slice().sort((a, b) => a - b), isOwned = (i) => owned.includes(i), curLevel = owned[owned.length - 1], prevOk = (i) => i <= 1 || isOwned(i - 1), eligible = (i) => !PL[i].pending && prevOk(i) && condsOf(PL[i]).every(c => c.met);
+        ]).slice().sort((a, b) => a - b), isOwned = (i) => owned.includes(i), curLevel = owned[owned.length - 1], eligible = (i) => !PL[i].pending && condsOf(PL[i]).every(c => c.met);
         const pi = s.planIdx, sp = PL[pi], spConds = condsOf(sp), metN = spConds.filter(c => c.met).length;
         const LOCK = 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4', CHECK = 'M5 12l5 5 9-10', STAR = 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z';
         const rnd4 = (k) => (Math.sin(k * 12.9898 + Date.now() / 1600) * .5 + .5) * 9;
@@ -1652,15 +1652,13 @@ export class UserAppLogic {
             ].map(([k, v, icon], i, arr) => ({
                 k, v, icon, line: i === arr.length - 1 ? 'transparent' : 'rgba(255,255,255,.06)'
             })),
-            planCtaLabel: isOwned(pi) ? (sp.trial ? (s.gameInfo ? (s.gameInfo.freeTrialAvailable ? 'Complete free trial' : 'Free trial completed') : (OA[pi] ? 'Free trial completed' : 'Active · Go to Strategy')) : 'Active · Go to Strategy') : !prevOk(pi) ? 'Buy ' + VL(pi - 1) + ' first' : eligible(pi) ? 'Buy ' + VL(pi) : 'Complete conditions to buy',
+            planCtaLabel: isOwned(pi) ? (sp.trial ? (s.gameInfo ? (s.gameInfo.freeTrialAvailable ? 'Complete free trial' : 'Free trial completed') : (OA[pi] ? 'Free trial completed' : 'Active · Go to Strategy')) : 'Active · Go to Strategy') : eligible(pi) ? 'Buy ' + VL(pi) : 'Complete conditions to buy',
             planCtaBg: isOwned(pi) ? (sp.trial && s.gameInfo && s.gameInfo.freeTrialAvailable ? '#fff' : 'transparent') : eligible(pi) ? '#0A63F1' : 'linear-gradient(150deg,#163F80 0%,#0B2A5E 100%)', planCtaBorder: isOwned(pi) ? 'rgba(255,255,255,.2)' : 'transparent', planCtaColor: sp.trial && s.gameInfo && s.gameInfo.freeTrialAvailable ? '#0A0A0A' : '#fff',
             planCta: () => {
                 if (sp.trial && s.gameInfo && s.gameInfo.freeTrialAvailable)
                     return this.purchasePlan(pi);
                 if (isOwned(pi))
                     return this.go('markets');
-                if (!isOwned(pi) && !prevOk(pi))
-                    return this.toast('Please buy ' + VL(pi - 1) + ' first');
                 if (!eligible(pi)) {
                     this.toast('Complete all upgrade conditions first');
                     return this.sheet('deposit');

@@ -457,13 +457,14 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
     super.go(screen, extra);
   }
 
-  // Keeps the Subscription data from the game API: the owned plans follow the current level.
+  // Keeps the Subscription data from the game API. The owned plans are the free trial (0) and exactly the levels in
+  // activatedLevels (any order, e.g. ["Level1", "Level4"] → B1 and B4). If the API sends no activatedLevels, every level
+  // up to currectLevel is owned (the old rule).
   private applySubscriptionInfo(info: SubscriptionInfo): void {
-    const level = levelIndexOf(info.currentLevel);
-    this.setState({
-      gameInfo: info,
-      owned: Array.from({ length: level + 1 }, (_, index) => index), // the free trial (0) and every level up to the current one
-    });
+    const owned = info.activatedLevels
+      ? [0, ...new Set(info.activatedLevels.map(levelIndexOf).filter((index) => index > 0))].sort((a, b) => a - b)
+      : Array.from({ length: levelIndexOf(info.currentLevel) + 1 }, (_, index) => index);
+    this.setState({ gameInfo: info, owned });
   }
 
   // Keeps the Strategy data from the strategy API: the active balance, today's profit, the order cycle of each plan and

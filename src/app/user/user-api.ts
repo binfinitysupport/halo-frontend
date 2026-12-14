@@ -169,6 +169,7 @@ export interface WithdrawalInfo {
 interface AvengersGameData {
   isFreeTrialAvailable: boolean; // true: the Bi Core free trial is still available
   currectLevel: string;          // the current plan, e.g. "free" or "Level1"
+  activatedLevels?: string[];    // the levels the user has activated, in any order, e.g. ["Level1", "Level4"]
   invites: number | string;      // partner invitations
   amount: number | string;       // the account amount used for the plan conditions
 }
@@ -207,6 +208,7 @@ export interface ActivateGameResult {
 export interface SubscriptionInfo {
   freeTrialAvailable: boolean;
   currentLevel: string;
+  activatedLevels: string[] | null; // e.g. ["Level1", "Level4"]; null when the API sends no activatedLevels
   invites: number;
   amount: number;
 }
@@ -749,6 +751,7 @@ export class JourneyApi {
     return {
       freeTrialAvailable: response.data.isFreeTrialAvailable === true,
       currentLevel: String(response.data.currectLevel || 'free'),
+      activatedLevels: Array.isArray(response.data.activatedLevels) ? response.data.activatedLevels.map(String) : null,
       invites: Number(response.data.invites) || 0,
       amount: Number(response.data.amount) || 0,
     };
