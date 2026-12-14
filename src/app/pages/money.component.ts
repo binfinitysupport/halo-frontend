@@ -9,7 +9,7 @@ import { NgStyle } from '@angular/common';
 import { forkJoin } from 'rxjs';
 import { ApiService, errorMessage } from '../core/api.service';
 import { UiStore } from '../core/ui.store';
-import { AdminDeposit, AdminDepositsData, AdminWithdrawal, DepositRow, WithdrawalRow } from '../core/models';
+import { AdminDeposit, AdminDepositsData, AdminPayinStatus, AdminWithdrawal, DepositRow, WithdrawalRow } from '../core/models';
 import { TX_TAG, fmt, maskedPhoneWithDial, tagStyle } from '../core/format';
 import { IconComponent } from '../components/icon.component';
 
@@ -228,6 +228,7 @@ export class MoneyComponent {
     return {
       id: deposit.transactionId,
       txId: deposit.transactionId,
+      trackId: String(deposit.track_id ?? ''),
       userId: deposit.userId,
       phone: maskedPhoneWithDial(deposit.countryCode, deposit.phone),
       rawPhone: deposit.phone.replace(/\D/g, ''),
@@ -255,11 +256,20 @@ export class MoneyComponent {
     };
   }
 
-  // Deposits: asks the backend for the latest status from the payment gateway (and spins the icon).
+  // Deposits, Retry: asks the payment gateway for the deposit's status with GET {journeyApiUrl}/payin-status/{track_id}
+  // (the same call the user app makes), spins the icon, then reloads the list so a credited deposit shows "Credited".
   sync(deposit: DepositRow): void {
     this.reloadSpins.update((spins) => ({ ...spins, [deposit.id]: (spins[deposit.id] || 0) + 1 }));
-    this.api.post<{ status: string }>(`/transactions/${deposit.id}/sync`).subscribe({
-      next: (result) => this.ui.toast(`${deposit.txId} status refreshed · ${result.status}`),
+    if (!deposit.trackId) {
+      this.ui.toast(`${deposit.txId} has no track ID`);
+      return;
+    }
+    this.api.adminGet<AdminPayinStatus>(`/payin-status/${encodeURIComponent(deposit.trackId)}`).subscribe({
+      next: (payin) => {
+        const confirmed = (payin?.txs ?? []).some((tx) => tx.status === 'confirmed');
+        this.ui.toast(`${deposit.txId} · ${confirmed ? 'payment confirmed' : `status: ${payin?.status || 'unknown'}`}`);
+        this.changed();
+      },
       error: (error) => this.ui.toast(errorMessage(error)),
     });
   }

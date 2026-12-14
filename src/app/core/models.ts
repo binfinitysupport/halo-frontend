@@ -178,6 +178,13 @@ export interface AdminDeposit {
   time: string; // as the server sends it, e.g. "2026-12-05 06:50 AM"
 }
 
+/** The `data` of GET {journeyApiUrl}/payin-status/{track_id}: the payment gateway's status of one deposit. */
+export interface AdminPayinStatus {
+  order_id: string;
+  status: string; // e.g. "waiting" while the payment is pending
+  txs?: { status: string; amount: number; tx_hash: string }[]; // a tx with status "confirmed" means the payment is final
+}
+
 /** The `data` of GET {journeyApiUrl}/adminGetDeposits. */
 export interface AdminDepositsData {
   deposits: AdminDeposit[];
@@ -214,6 +221,7 @@ export interface WithdrawalRow {
 export interface DepositRow {
   id: string; // transactionId
   txId: string;
+  trackId: string; // the gateway's track_id, used by the Retry button (payin-status)
   userId: string; // shown in the UUID column
   phone: string; // shown: dial code and masked number, e.g. "+91 868****261"
   rawPhone: string; // digits only, used by the search box
