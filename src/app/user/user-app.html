@@ -1599,7 +1599,7 @@
       </div>
       <div style="font-size:19px;font-weight:800;letter-spacing:-.4px;margin-top:8px;animation:hRise .7s cubic-bezier(.2,.8,.2,1) .42s both">Profit booked successfully</div>
       <div style="font-size:32px;font-weight:800;letter-spacing:-1.2px;margin-top:2px;color:#16C784;animation:hRise .7s cubic-bezier(.2,.8,.2,1) .5s both">@if (uShow(vm.res.profitStr)) {<span class="sc-interp">{{ vm.res.profitStr }}</span>}</div>
-      <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.6);margin-top:2px;animation:hRise .7s cubic-bezier(.2,.8,.2,1) .56s both">Credited to your Flexible wallet</div>
+      <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.6);margin-top:2px;animation:hRise .7s cubic-bezier(.2,.8,.2,1) .56s both">{{ vm.res.creditedText }}</div>
     </div>
     <div style="margin-top:12px;padding:2px 14px;border-radius:18px;background:#18191C;animation:hRise .7s cubic-bezier(.2,.8,.2,1) .62s both">
       @for (r of vm.resRows; track $index) {

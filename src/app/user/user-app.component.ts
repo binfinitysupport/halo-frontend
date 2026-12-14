@@ -756,6 +756,7 @@ export class UserAppComponent extends UserAppLogic implements AfterViewInit, Aft
               name: PLAN_NAMES[order.i], group: task.group, server: serverName, ping: task.ping, cycle: task.cycle,
               amount: ORDER_AMOUNT_BY_LEVEL[level] ?? 0, total: result.totalIncome, fee, rate: YIELD_RATE_BY_LEVEL[level] ?? 0,
               profit, id: result.orderId,
+              trial: isTrial, // the result card's "credited to" line has its own text for the free trial
             },
           },
         }));

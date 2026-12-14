@@ -1540,7 +1540,7 @@ export class UserAppLogic {
                 }
             }, this.glow(260), this.ring(230, 10), this.coin3d(140, 'Ξ', 3.5, 'blue')) : null,
             res: res ? {
-                profitStr: '+' + this.fmt(res.profit) + ' USDT'
+                profitStr: '+' + this.fmt(res.profit) + ' USDT', creditedText: res.trial ? '1.5 USDT credited to your Asset Strategy wallet and another 1.5 USDT credited to your Flexible Wallet' : 'Credited to your Flexible wallet'
             } : {
                 profitStr: ''
             },

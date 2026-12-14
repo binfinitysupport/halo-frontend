@@ -236,6 +236,10 @@ patchOnce("onDepAmt: (e) => this.upd('dep', {amt: e.target.value.replace(/[^\\d.
 // Level4 24.75 USDT).
 patchOnce("est: '+' + this.fmt(tc.amount * tc.y1 / 100) + ' ~ ' + this.fmt(tc.amount * tc.y2 / 100)}",
   "est: ({0:'+3', 1:'+1.12', 2:'+4.14', 3:'+10.8', 4:'+24.75'})[tc.i] || ('+' + this.fmt(tc.amount * tc.y1 / 100) + ' ~ ' + this.fmt(tc.amount * tc.y2 / 100))}");
+// Order result: the line under the profit. The BI Core free trial (result.trial, set by UserAppComponent.placeOrder)
+// splits its 3 USDT between the two wallets; every other level keeps the prototype's text.
+patchOnce("res ? {profitStr: '+' + this.fmt(res.profit) + ' USDT'}",
+  "res ? {profitStr: '+' + this.fmt(res.profit) + ' USDT', creditedText: res.trial ? '1.5 USDT credited to your Asset Strategy wallet and another 1.5 USDT credited to your Flexible Wallet' : 'Credited to your Flexible wallet'}");
 patchOnce("inAmt:'9.12 ~ 9.60'", "inAmt:'10.8'");
 patchOnce("inAmt:'23.1 ~ 24.75'", "inAmt:'24.75'");
 // Deposits are shown as the API sends them, not rounded to a whole number (1.50 → "1.5", not "2"):
@@ -528,6 +532,8 @@ patchHtmlOnce('<span style="color:rgba(255,255,255,.5)">Available @if (uShow(vm.
 // Deposit sheet: the amount box's placeholder is a fixed "Min. 70 USDT" (not the selected network's minimum). Instruction 4
 // keeps the prototype's fixed "70 USDT". Text only: the Continue check still uses each network's minimum from the API.
 patchHtmlOnce('placeholder="Min. {{ vm.depMin }}"', 'placeholder="Min. 70 USDT"');
+// Order result: the line under the profit comes from res.creditedText (the free trial has its own text).
+patchHtmlOnce('Credited to your Flexible wallet</div>', '{{ vm.res.creditedText }}</div>');
 // Strategy, no subscription yet (e.g. only the free bonus claimed): point at the B1 - B4 subscriptions, not "BI Core".
 patchHtmlOnce('Unlock BI Core to start daily strategy orders.', 'Unlock B1 - B4 Subscription to start daily strategy orders.');
 // Withdraw sheet: the minimum in the instructions comes from the withdrawal API (vm.withdrawMinStr), not the prototype's "20 USDT".
